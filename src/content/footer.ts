@@ -21,6 +21,7 @@ export const footerContent: Record<Locale, FooterContent> = {
           { label: 'Главная', href: '/' },
           { label: 'Практики', href: '/practices' },
           { label: 'Эксперты', href: '/experts' },
+          { label: 'Программы Форума Новых Идей', href: '/forum-programs' },
         ],
       },
       {
@@ -52,6 +53,7 @@ export const footerContent: Record<Locale, FooterContent> = {
           { label: 'Home', href: '/' },
           { label: 'Practices', href: '/practices' },
           { label: 'Experts', href: '/experts' },
+          { label: 'Forum of New Ideas', href: '/forum-programs' },
         ],
       },
       {

@@ -1,0 +1,197 @@
+import { Navigate, useParams } from 'react-router-dom';
+import { Seo } from '@/app/Seo';
+import { forumProgramsContent, getForumProgram } from '@/content/forumPrograms';
+import { primaryNav } from '@/content/navigation';
+import { localizedTo, useLocale } from '@/i18n';
+import { PageHero } from '@/components/ui/PageHero';
+import { Breadcrumbs } from '@/components/ui/Breadcrumbs';
+import { Container } from '@/components/ui/Container';
+import { BodyText, Heading } from '@/components/ui/Typography';
+import { CallToAction } from '@/components/ui/CallToAction';
+import { ThinLine } from '@/components/ui/ThinLine';
+import { SectionLabel } from '@/components/ui/SectionLabel';
+
+const copy = {
+  ru: {
+    ctaTitle: 'Обсудим программу подробнее',
+    ctaText:
+      'Напишите, для какой администрации или команды нужна программа — ответим с предложением формата и адаптации УТП.',
+  },
+  en: {
+    ctaTitle: 'Let’s discuss the program',
+    ctaText:
+      'Tell us which administration or team needs the program — we’ll reply with a format proposal and curriculum adaptation.',
+  },
+} as const;
+
+export function ForumProgramPage() {
+  const locale = useLocale();
+  const { slug = '' } = useParams<{ slug: string }>();
+  const program = getForumProgram(locale, slug);
+  const hub = forumProgramsContent[locale];
+  const nav = primaryNav[locale];
+  const t = copy[locale];
+
+  if (!program) {
+    return <Navigate to={localizedTo('/forum-programs', locale)} replace />;
+  }
+
+  return (
+    <>
+      <Seo
+        title={`${program.shortTitle} — ${hub.meta.label}`}
+        description={program.summary}
+        path={`/forum-programs/${program.slug}`}
+      />
+      <PageHero
+        label={`${program.number} / ${hub.meta.label}`}
+        title={program.title}
+        subtitle={program.summary}
+      >
+        <Breadcrumbs
+          items={[
+            { label: nav[0].label, to: '/' },
+            { label: hub.meta.label, to: '/forum-programs' },
+            { label: program.shortTitle },
+          ]}
+        />
+      </PageHero>
+
+      {program.facts && program.facts.length > 0 && (
+        <section className="border-b border-ivory/10 bg-graphite-deep pb-12 text-ivory md:pb-16">
+          <Container>
+            <dl className="grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
+              {program.facts.map((fact) => (
+                <div key={fact.label}>
+                  <dt className="font-mono text-label uppercase tracking-[0.14em] text-champagne/70">
+                    {fact.label}
+                  </dt>
+                  <dd className="mt-2 font-sans text-body-mobile text-ivory md:text-body">{fact.value}</dd>
+                </div>
+              ))}
+            </dl>
+          </Container>
+        </section>
+      )}
+
+      <section className="bg-ivory py-section-y-sm md:py-section-y-md">
+        <Container className="max-w-3xl">
+          {program.status === 'draft' && (
+            <p className="mb-10 border-l-2 border-champagne/50 pl-5 font-mono text-sm uppercase tracking-[0.12em] text-stone">
+              {hub.draftNote}
+            </p>
+          )}
+
+          {program.audience && program.audience.length > 0 && (
+            <div className="mb-12">
+              <Heading as="h2" className="text-graphite-deep">
+                {hub.audienceLabel}
+              </Heading>
+              <ul className="mt-5 space-y-3">
+                {program.audience.map((item) => (
+                  <li
+                    key={item}
+                    className="flex gap-3 font-sans text-body-mobile text-graphite-deep/80 md:text-body"
+                  >
+                    <span className="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-champagne" aria-hidden />
+                    <span>{item}</span>
+                  </li>
+                ))}
+              </ul>
+            </div>
+          )}
+
+          <div className="space-y-10">
+            {program.sections.map((section, index) => (
+              <div key={section.heading}>
+                {(index > 0 || (program.audience && program.audience.length > 0)) && (
+                  <ThinLine className="mb-10" />
+                )}
+                <Heading as="h2" className="text-graphite-deep">
+                  {section.heading}
+                </Heading>
+                <div className="mt-4 space-y-4">
+                  {section.body.map((paragraph) => (
+                    <BodyText key={paragraph} className="text-graphite-deep/80">
+                      {paragraph}
+                    </BodyText>
+                  ))}
+                </div>
+              </div>
+            ))}
+          </div>
+
+          {program.links && program.links.length > 0 && (
+            <div className="mt-12 space-y-3">
+              {program.links.map((link) => (
+                <a
+                  key={link.href}
+                  href={link.href}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="block font-mono text-xs uppercase tracking-[0.14em] text-champagne transition-colors hover:text-graphite-deep"
+                >
+                  {link.label} →
+                </a>
+              ))}
+            </div>
+          )}
+        </Container>
+      </section>
+
+      {program.modules && program.modules.length > 0 && (
+        <section className="bg-taupe/30 py-section-y-sm md:py-section-y-md">
+          <Container>
+            <SectionLabel label={program.curriculumLabel} theme="taupe" />
+            <Heading as="h2" className="max-w-3xl text-graphite-deep">
+              {program.curriculumLabel}
+            </Heading>
+            {program.curriculumIntro && (
+              <BodyText className="mt-4 max-w-2xl text-graphite-deep/75">{program.curriculumIntro}</BodyText>
+            )}
+
+            <div className="mt-12 space-y-6">
+              {program.modules.map((module) => (
+                <article
+                  key={module.number}
+                  className="border border-graphite-deep/10 bg-ivory/70 p-6 md:p-8"
+                >
+                  <div className="flex flex-wrap items-baseline justify-between gap-3">
+                    <div className="flex flex-wrap items-baseline gap-x-4 gap-y-1">
+                      <span className="font-mono text-label uppercase tracking-[0.14em] text-champagne">
+                        {module.number}
+                      </span>
+                      <Heading as="h3" className="text-graphite-deep">
+                        {module.title}
+                      </Heading>
+                    </div>
+                    {module.hours && (
+                      <span className="font-mono text-label uppercase tracking-[0.12em] text-stone">
+                        {module.hours}
+                      </span>
+                    )}
+                  </div>
+                  <ol className="mt-5 space-y-2.5">
+                    {module.topics.map((topic, i) => (
+                      <li
+                        key={`${module.number}-${i}`}
+                        className="flex gap-3 font-sans text-body-mobile leading-relaxed text-graphite-deep/80 md:text-body"
+                      >
+                        <span className="mt-0.5 shrink-0 font-mono text-xs text-champagne/80">
+                          {module.number}.{i + 1}
+                        </span>
+                        <span>{topic}</span>
+                      </li>
+                    ))}
+                  </ol>
+                </article>
+              ))}
+            </div>
+          </Container>
+        </section>
+      )}
+
+      <CallToAction title={t.ctaTitle} text={t.ctaText} />
+    </>
+  );
+}

@@ -89,13 +89,15 @@ export function Header() {
             RADAR EXECUTIVE
           </Link>
 
-          <nav aria-label={navAriaLabel} className="hidden items-center gap-8 lg:flex">
+          <nav aria-label={navAriaLabel} className="hidden items-center gap-5 xl:gap-7 lg:flex">
             {nav.map((item) => (
               <NavLink
                 key={item.to}
                 to={localizedTo(item.to, locale)}
                 end={item.to === '/'}
-                className={navLinkClass}
+                className={({ isActive }) =>
+                  cn(navLinkClass({ isActive }), item.to === '/forum-programs' && 'max-w-[11rem] leading-snug')
+                }
               >
                 {item.label}
               </NavLink>

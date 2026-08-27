@@ -6,6 +6,7 @@ type SeoContent = {
   home: SeoEntry;
   practices: SeoEntry;
   experts: SeoEntry;
+  forumPrograms: SeoEntry;
   notFound: SeoEntry;
 };
 
@@ -25,6 +26,11 @@ export const seoContent: Record<Locale, SeoContent> = {
       title: 'Эксперты РАДАР EXECUTIVE — команда практик',
       description:
         'Команда практик РАДАР EXECUTIVE: директора разработки по бизнес-моделированию, образовательным системам, продукту, эффективности, маркетингу и лидерской устойчивости.',
+    },
+    forumPrograms: {
+      title: 'Программы Форума Новых Идей — РАДАР EXECUTIVE',
+      description:
+        'Программы Форума Новых Идей: обучение руководителей интеграции вернувшихся с СВО, эффективное управление территориями и другие образовательные форматы.',
     },
     notFound: {
       title: 'Страница не найдена — РАДАР EXECUTIVE',
@@ -46,6 +52,11 @@ export const seoContent: Record<Locale, SeoContent> = {
       title: 'Experts — the RADAR EXECUTIVE team',
       description:
         'The RADAR EXECUTIVE practice team: strategic development directors for business modeling, educational systems, product, performance, marketing, and leadership resilience.',
+    },
+    forumPrograms: {
+      title: 'Forum of New Ideas Programs — RADAR EXECUTIVE',
+      description:
+        'Forum of New Ideas programs: workplace integration training for leaders, effective territory management, and other educational formats.',
     },
     notFound: {
       title: 'Page not found — RADAR EXECUTIVE',

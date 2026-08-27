@@ -11,7 +11,19 @@ const PORT = 4173;
 const BASE = `http://127.0.0.1:${PORT}`;
 
 // Все публичные маршруты, которые нужно превратить в статический HTML (RU + EN).
-const ROUTES = ['/', '/practices', '/experts', '/en', '/en/practices', '/en/experts'];
+const PROGRAM_SLUGS = ['svo-workplace', 'territory-management', 'corporate-mini-mba'];
+const ROUTES = [
+  '/',
+  '/practices',
+  '/experts',
+  '/forum-programs',
+  ...PROGRAM_SLUGS.map((slug) => `/forum-programs/${slug}`),
+  '/en',
+  '/en/practices',
+  '/en/experts',
+  '/en/forum-programs',
+  ...PROGRAM_SLUGS.map((slug) => `/en/forum-programs/${slug}`),
+];
 
 async function startPreview() {
   const server = await preview({

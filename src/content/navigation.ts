@@ -6,10 +6,12 @@ export const primaryNav: Record<Locale, NavLink[]> = {
     { label: 'Главная', to: '/' },
     { label: 'Практики', to: '/practices' },
     { label: 'Эксперты', to: '/experts' },
+    { label: 'Программы Форума Новых Идей', to: '/forum-programs' },
   ],
   en: [
     { label: 'Home', to: '/' },
     { label: 'Practices', to: '/practices' },
     { label: 'Experts', to: '/experts' },
+    { label: 'Forum of New Ideas', to: '/forum-programs' },
   ],
 };
