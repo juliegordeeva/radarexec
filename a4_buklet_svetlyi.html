@@ -1,0 +1,344 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Светлый A4 буклет</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@600;700&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #f7f5f0;
+      --paper: #fffdf9;
+      --ink: #1f2e45;
+      --muted: #5e6a7d;
+      --line: #d9d2c3;
+      --gold: #b59352;
+      --gold-soft: #e6d6b3;
+      --blue: #294a74;
+      --card: #ffffff;
+      --shadow: 0 10px 30px rgba(31,46,69,0.08);
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      background: linear-gradient(180deg, #f3f0e8 0%, #f8f6f1 100%);
+      font-family: 'Inter', sans-serif;
+      color: var(--ink);
+    }
+    .page {
+      width: 210mm;
+      min-height: 297mm;
+      margin: 0 auto;
+      background: var(--paper);
+      padding: 16mm 14mm 14mm 14mm;
+      position: relative;
+      overflow: hidden;
+    }
+    .page:before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background:
+        radial-gradient(circle at top right, rgba(181,147,82,0.10), transparent 24%),
+        linear-gradient(135deg, rgba(41,74,116,0.03), transparent 35%);
+      pointer-events: none;
+    }
+    .topline {
+      position: relative;
+      z-index: 1;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 10.5pt;
+      color: var(--muted);
+      margin-bottom: 8mm;
+    }
+    .topline .tag {
+      border: 1px solid var(--line);
+      padding: 6px 12px;
+      border-radius: 999px;
+      background: rgba(255,255,255,0.85);
+    }
+    .hero {
+      position: relative;
+      z-index: 1;
+      padding: 10mm 9mm;
+      border: 1px solid rgba(181,147,82,0.35);
+      background: linear-gradient(135deg, rgba(255,255,255,0.96), rgba(247,244,237,0.96));
+      box-shadow: var(--shadow);
+      border-radius: 22px;
+    }
+    .eyebrow {
+      text-transform: uppercase;
+      letter-spacing: 0.18em;
+      font-size: 8.5pt;
+      color: var(--gold);
+      font-weight: 700;
+      margin-bottom: 6mm;
+    }
+    h1 {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 28pt;
+      line-height: 0.98;
+      margin: 0 0 5mm 0;
+      color: var(--ink);
+      max-width: 150mm;
+    }
+    .subtitle {
+      font-size: 12pt;
+      line-height: 1.45;
+      color: var(--blue);
+      font-weight: 600;
+      max-width: 160mm;
+      margin-bottom: 5mm;
+    }
+    .lead {
+      font-size: 10.8pt;
+      line-height: 1.55;
+      color: var(--muted);
+      max-width: 162mm;
+    }
+    .trust {
+      margin-top: 7mm;
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 10px;
+    }
+    .trust div {
+      background: var(--card);
+      border: 1px solid rgba(41,74,116,0.08);
+      border-left: 4px solid var(--gold);
+      border-radius: 14px;
+      padding: 10px 12px;
+      font-size: 9.2pt;
+      line-height: 1.4;
+      color: var(--ink);
+    }
+    .grid {
+      position: relative;
+      z-index: 1;
+      display: grid;
+      grid-template-columns: 1.08fr 0.92fr;
+      gap: 10mm;
+      margin-top: 8mm;
+    }
+    .section {
+      background: rgba(255,255,255,0.86);
+      border: 1px solid rgba(31,46,69,0.08);
+      border-radius: 18px;
+      padding: 7mm;
+      box-shadow: var(--shadow);
+    }
+    h2 {
+      margin: 0 0 4mm 0;
+      font-size: 14pt;
+      line-height: 1.2;
+      color: var(--ink);
+    }
+    p {
+      margin: 0;
+      font-size: 10pt;
+      line-height: 1.55;
+      color: var(--muted);
+    }
+    .stats {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 10px;
+      margin-top: 5mm;
+    }
+    .stat {
+      border-radius: 14px;
+      padding: 12px;
+      background: linear-gradient(180deg, #fffefb, #f8f3e8);
+      border: 1px solid rgba(181,147,82,0.22);
+    }
+    .stat b {
+      display: block;
+      font-size: 18pt;
+      color: var(--blue);
+      margin-bottom: 3px;
+    }
+    .list {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 8px;
+      margin-top: 4mm;
+    }
+    .item {
+      padding: 10px 12px;
+      border-radius: 12px;
+      background: #fff;
+      border: 1px solid rgba(41,74,116,0.08);
+      font-size: 9.8pt;
+      line-height: 1.4;
+    }
+    .program {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+      margin-top: 4mm;
+    }
+    .program .col {
+      background: linear-gradient(180deg, #ffffff, #faf7f1);
+      border: 1px solid rgba(31,46,69,0.08);
+      border-radius: 14px;
+      padding: 12px;
+    }
+    .program h3 {
+      margin: 0 0 8px 0;
+      font-size: 10.5pt;
+      color: var(--blue);
+    }
+    .program ul {
+      margin: 0;
+      padding-left: 18px;
+      color: var(--muted);
+      font-size: 9.3pt;
+      line-height: 1.45;
+    }
+    .cta-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 10px;
+      margin-top: 4mm;
+    }
+    .cta {
+      min-height: 62px;
+      border-radius: 14px;
+      padding: 11px 12px;
+      background: linear-gradient(180deg, #fff, #f7f4ee);
+      border: 1px solid rgba(181,147,82,0.18);
+      font-size: 9.2pt;
+      line-height: 1.4;
+      color: var(--ink);
+    }
+    .footer {
+      position: relative;
+      z-index: 1;
+      margin-top: 8mm;
+      border-top: 1px solid var(--line);
+      padding-top: 5mm;
+      display: grid;
+      grid-template-columns: 1.1fr 0.9fr;
+      gap: 8mm;
+    }
+    .footer .small {
+      font-size: 9pt;
+      line-height: 1.5;
+      color: var(--muted);
+    }
+    .contacts {
+      text-align: right;
+      font-size: 9pt;
+      color: var(--ink);
+    }
+    .contacts b { color: var(--blue); }
+    @media print {
+      body { background: #fff; }
+      .page { margin: 0; box-shadow: none; }
+    }
+  </style>
+</head>
+<body>
+  <div class="page">
+    <div class="topline">
+      <div>Светлый A4 буклет / корпоративная рассылка / печатная раздача</div>
+      <div class="tag">premium / federal / strategy / impact</div>
+    </div>
+
+    <section class="hero">
+      <div class="eyebrow">7-дневный внедренческий интенсив</div>
+      <h1>Выездная лаборатория по проектированию инклюзивных пространств и успешной интеграции участников СВО</h1>
+      <div class="subtitle">Практический формат для бизнеса, ГМУ-команд, регионов, сервисных отраслей, туризма, культурных и общественных пространств.</div>
+      <div class="lead">Не лекционный курс, а выездной внедренческий формат, который помогает команде заказчика перейти от обсуждения темы к диагностике среды, проектированию решений и плану внедрения.</div>
+      <div class="trust">
+        <div><strong>Ведущие:</strong> Алексей Козуляев, Юлия Гордеева</div>
+        <div><strong>Академический партнер:</strong> Финансовый университет при Правительстве Российской Федерации</div>
+        <div><strong>Образовательная площадка:</strong> Медиа Группа РуФилмс и Школа аудиовизуального перевода</div>
+        <div><strong>Лицензия:</strong> № Л035-01298-77/00642525</div>
+      </div>
+    </section>
+
+    <div class="grid">
+      <div>
+        <section class="section">
+          <h2>Почему это актуально сейчас</h2>
+          <p>Интеграция участников СВО становится для работодателей, территорий и управленческих команд не только социальной, но и организационной задачей. Возникает запрос на корректную адаптацию среды, сервисов, коммуникации, командных процессов и управленческих решений. Выездная лаборатория позволяет работать с этими задачами не теоретически, а на конкретной площадке заказчика.</p>
+          <div class="stats">
+            <div class="stat"><b>7 дней</b>Интенсивный формат с быстрым выходом к решениям</div>
+            <div class="stat"><b>5 + 2</b>Обучение и стратегическая сессия внедрения</div>
+            <div class="stat"><b>Аудит</b>Среды, процессов и сервисного контура</div>
+            <div class="stat"><b>Внедрение</b>План 30 / 60 / 90 и приоритизация шагов</div>
+          </div>
+        </section>
+
+        <section class="section" style="margin-top:10px;">
+          <h2>Что получает заказчик</h2>
+          <div class="list">
+            <div class="item">Обученную управленческую команду.</div>
+            <div class="item">Диагностику пространства и процессов.</div>
+            <div class="item">Карту инклюзивных барьеров и точек роста.</div>
+            <div class="item">Рекомендации по физической, цифровой и сервисной адаптации.</div>
+            <div class="item">Решения по интеграции участников СВО.</div>
+            <div class="item">Дорожную карту внедрения.</div>
+          </div>
+        </section>
+      </div>
+
+      <div>
+        <section class="section">
+          <h2>Как устроена лаборатория</h2>
+          <div class="program">
+            <div class="col">
+              <h3>5 дней интенсивного обучения</h3>
+              <ul>
+                <li>Новая управленческая реальность</li>
+                <li>Инклюзивное пространство: аудит и проектирование</li>
+                <li>Команда, коммуникация, психологическая безопасность</li>
+                <li>Инклюзивный сервис и отраслевые кейсы</li>
+                <li>Управленческие решения, ESG и модели внедрения</li>
+              </ul>
+            </div>
+            <div class="col">
+              <h3>2 дня стратегической сессии</h3>
+              <ul>
+                <li>Анализ пространства и процессов на площадке</li>
+                <li>Карта барьеров и точек роста</li>
+                <li>Приоритизация решений</li>
+                <li>План внедрения 30 / 60 / 90</li>
+                <li>Сборка проектных шагов и зон ответственности</li>
+              </ul>
+            </div>
+          </div>
+        </section>
+
+        <section class="section" style="margin-top:10px;">
+          <h2>Переход от презентации к демонстрации</h2>
+          <div class="cta-grid">
+            <div class="cta">Готовы провести выездной мастер-класс на 1,5 часа.</div>
+            <div class="cta">Готовы провести анализ готовности бизнеса и ГМУ-команды к проектированию инклюзивной среды.</div>
+            <div class="cta">Готовы выступить модераторами ESG-форума и собрать практическую повестку.</div>
+            <div class="cta">Готовы разработать дорожную карту «10 шагов» по проектированию инклюзивных пространств.</div>
+          </div>
+        </section>
+      </div>
+    </div>
+
+    <footer class="footer">
+      <div class="small">
+        <strong>Статусный и практический продукт</strong><br>
+        Релевантен бизнесу, ГМУ и АСИ. Не про теорию, а про внедрение. После презентации у заказчика остается понятный следующий шаг: мастер-класс, аудит, стратегическая сессия или дорожная карта.
+      </div>
+      <div class="contacts">
+        <b>Формат подачи:</b><br>
+        корпоративная рассылка / форумные материалы / печатный A4 one-pager<br><br>
+        <b>Тип файла:</b><br>
+        редактируемый HTML + Markdown
+      </div>
+    </footer>
+  </div>
+</body>
+</html>
