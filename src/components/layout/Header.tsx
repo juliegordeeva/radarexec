@@ -1,11 +1,11 @@
 import { useEffect, useRef, useState } from 'react';
 import { Link, NavLink, useLocation } from 'react-router-dom';
-import { CTA_MAILTO } from '@/lib/contact';
 import { primaryNav } from '@/content/navigation';
+import { buildMailto } from '@/content/emailCta';
 import { ui } from '@/content/ui';
 import { LOCALES, localizedTo, stripLocale, useLocale, type Locale } from '@/i18n';
 import { Button } from '@/components/ui/Button';
-import { cn } from '@/lib/utils';
+import { cn, scrollToSection } from '@/lib/utils';
 
 function LanguageSwitcher({ className }: { className?: string }) {
   const locale = useLocale();
@@ -37,6 +37,55 @@ function LanguageSwitcher({ className }: { className?: string }) {
   );
 }
 
+function HeaderNavItem({
+  to,
+  label,
+  className,
+  linkRef,
+}: {
+  to: string;
+  label: string;
+  className: string;
+  linkRef?: React.Ref<HTMLAnchorElement>;
+}) {
+  const locale = useLocale();
+  const hashIndex = to.indexOf('#');
+  const hasHash = hashIndex >= 0;
+  const hash = hasHash ? to.slice(hashIndex) : '';
+  const pathOnly = hasHash ? to.slice(0, hashIndex) || '/' : to;
+
+  if (hasHash && (pathOnly === '/' || pathOnly === '')) {
+    return (
+      <a
+        ref={linkRef}
+        href={hash}
+        className={className}
+        onClick={(e) => {
+          e.preventDefault();
+          if (window.location.pathname === '/' || window.location.pathname.endsWith('/')) {
+            scrollToSection(hash);
+          } else {
+            window.location.assign(`/${hash}`);
+          }
+        }}
+      >
+        {label}
+      </a>
+    );
+  }
+
+  return (
+    <NavLink
+      ref={linkRef}
+      to={localizedTo(to, locale)}
+      end={to === '/'}
+      className={({ isActive }) => cn(className, isActive && 'text-champagne')}
+    >
+      {label}
+    </NavLink>
+  );
+}
+
 export function Header() {
   const [menuOpen, setMenuOpen] = useState(false);
   const toggleRef = useRef<HTMLButtonElement>(null);
@@ -45,10 +94,11 @@ export function Header() {
   const locale = useLocale();
   const t = ui[locale];
   const nav = primaryNav[locale];
+  const brand = locale === 'ru' ? 'РАДАР EXECUTIVE' : 'RADAR EXECUTIVE';
 
   useEffect(() => {
     setMenuOpen(false);
-  }, [location.pathname]);
+  }, [location.pathname, location.hash]);
 
   useEffect(() => {
     if (!menuOpen) return;
@@ -70,11 +120,10 @@ export function Header() {
     };
   }, [menuOpen]);
 
-  const navLinkClass = ({ isActive }: { isActive: boolean }) =>
-    cn(
-      'font-mono text-xs uppercase tracking-[0.14em] transition-colors hover:text-champagne',
-      isActive ? 'text-champagne' : 'text-stone-light',
-    );
+  const desktopClass =
+    'font-mono text-xs uppercase tracking-[0.14em] transition-colors hover:text-champagne text-stone-light';
+  const mobileClass =
+    'min-h-[44px] py-2 text-left font-mono text-sm uppercase tracking-[0.14em] text-ivory';
 
   const navAriaLabel = locale === 'ru' ? 'Основная навигация' : 'Main navigation';
 
@@ -86,27 +135,18 @@ export function Header() {
             to={localizedTo('/', locale)}
             className="font-mono text-sm uppercase tracking-[0.2em] text-ivory"
           >
-            RADAR EXECUTIVE
+            {brand}
           </Link>
 
           <nav aria-label={navAriaLabel} className="hidden items-center gap-5 xl:gap-7 lg:flex">
             {nav.map((item) => (
-              <NavLink
-                key={item.to}
-                to={localizedTo(item.to, locale)}
-                end={item.to === '/'}
-                className={({ isActive }) =>
-                  cn(navLinkClass({ isActive }), item.to === '/forum-programs' && 'max-w-[11rem] leading-snug')
-                }
-              >
-                {item.label}
-              </NavLink>
+              <HeaderNavItem key={item.to} to={item.to} label={item.label} className={desktopClass} />
             ))}
           </nav>
 
           <div className="hidden items-center gap-6 lg:flex">
             <LanguageSwitcher />
-            <Button variant="secondary" theme="dark" href={CTA_MAILTO}>
+            <Button variant="secondary" theme="dark" href={buildMailto(locale, 'general')}>
               {t.headerCta}
             </Button>
           </div>
@@ -130,23 +170,22 @@ export function Header() {
           className="fixed inset-x-0 bottom-0 top-[73px] z-40 flex flex-col gap-2 overflow-y-auto bg-graphite-deep px-8 py-10 text-ivory lg:hidden"
         >
           {nav.map((item, i) => (
-            <NavLink
+            <HeaderNavItem
               key={item.to}
-              to={localizedTo(item.to, locale)}
-              end={item.to === '/'}
-              ref={i === 0 ? firstLinkRef : undefined}
-              className={({ isActive }) =>
-                cn(
-                  'min-h-[44px] py-2 text-left font-mono text-sm uppercase tracking-[0.14em]',
-                  isActive ? 'text-champagne' : 'text-ivory',
-                )
-              }
-            >
-              {item.label}
-            </NavLink>
+              to={item.to}
+              label={item.label}
+              className={mobileClass}
+              linkRef={i === 0 ? firstLinkRef : undefined}
+            />
           ))}
           <LanguageSwitcher className="mt-4 py-2" />
-          <Button variant="secondary" theme="dark" href={CTA_MAILTO} fullWidth className="mt-2">
+          <Button
+            variant="secondary"
+            theme="dark"
+            href={buildMailto(locale, 'general')}
+            fullWidth
+            className="mt-2"
+          >
             {t.headerCta}
           </Button>
         </div>

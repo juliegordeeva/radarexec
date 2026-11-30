@@ -1,5 +1,6 @@
 import type { FooterColumn, Locale } from './types';
-import { CTA_MAILTO, CONTACT_EMAIL, CONSENT_PAGE_URL, PRIVACY_PAGE_URL } from '@/lib/contact';
+import { CONTACT_EMAIL, CONSENT_PAGE_URL, PRIVACY_PAGE_URL } from '@/lib/contact';
+import { buildMailto } from './emailCta';
 
 type FooterContent = {
   brand: string;
@@ -8,20 +9,19 @@ type FooterContent = {
   legal: string;
 };
 
-// Внутренние ссылки (external не указан) получают языковой префикс в компоненте Footer.
 export const footerContent: Record<Locale, FooterContent> = {
   ru: {
     brand: 'РАДАР EXECUTIVE',
     description:
-      'Экспертное партнёрское бюро для собственников, руководителей, директоров и топ-команд.',
+      'Исследования рынка, стратегические сессии, адаптация команд и базы знаний для собственников и топ-команд.',
     columns: [
       {
         title: 'Разделы',
         links: [
-          { label: 'Главная', href: '/' },
           { label: 'Практики', href: '/practices' },
+          { label: 'Исследование рынка', href: '/practices/market-research' },
           { label: 'Эксперты', href: '/experts' },
-          { label: 'Программы Форума Новых Идей', href: '/forum-programs' },
+          { label: 'Программы', href: '/forum-programs' },
         ],
       },
       {
@@ -34,8 +34,8 @@ export const footerContent: Record<Locale, FooterContent> = {
       {
         title: 'Контакт',
         links: [
-          { label: 'Обсудить задачу', href: CTA_MAILTO, external: true },
-          { label: CONTACT_EMAIL, href: CTA_MAILTO, external: true },
+          { label: 'Написать бюро', href: buildMailto('ru', 'general'), external: true },
+          { label: CONTACT_EMAIL, href: buildMailto('ru', 'general'), external: true },
           { label: '@Prof_jouls', href: 'https://t.me/Prof_jouls', external: true },
         ],
       },
@@ -45,15 +45,15 @@ export const footerContent: Record<Locale, FooterContent> = {
   en: {
     brand: 'RADAR EXECUTIVE',
     description:
-      'An expert partnership bureau for owners, executives, directors, and leadership teams.',
+      'Market research, strategy facilitation, onboarding and knowledge transfer for owners and leadership teams.',
     columns: [
       {
         title: 'Sections',
         links: [
-          { label: 'Home', href: '/' },
           { label: 'Practices', href: '/practices' },
+          { label: 'Market research', href: '/practices/market-research' },
           { label: 'Experts', href: '/experts' },
-          { label: 'Forum of New Ideas', href: '/forum-programs' },
+          { label: 'Forum programmes', href: '/forum-programs' },
         ],
       },
       {
@@ -66,8 +66,8 @@ export const footerContent: Record<Locale, FooterContent> = {
       {
         title: 'Contact',
         links: [
-          { label: 'Discuss your task', href: CTA_MAILTO, external: true },
-          { label: CONTACT_EMAIL, href: CTA_MAILTO, external: true },
+          { label: 'Email the bureau', href: buildMailto('en', 'general'), external: true },
+          { label: CONTACT_EMAIL, href: buildMailto('en', 'general'), external: true },
           { label: '@Prof_jouls', href: 'https://t.me/Prof_jouls', external: true },
         ],
       },

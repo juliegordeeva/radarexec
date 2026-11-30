@@ -1,7 +1,6 @@
 import { Container } from './Container';
 import { Heading, BodyText } from './Typography';
-import { Button } from './Button';
-import { CTA_MAILTO } from '@/lib/contact';
+import { EmailCta } from './EmailCta';
 import { ui } from '@/content/ui';
 import { useLocale } from '@/i18n';
 
@@ -11,7 +10,6 @@ interface CallToActionProps {
   buttonLabel?: string;
 }
 
-/** Единый финальный призыв обсудить задачу (mailto). */
 export function CallToAction({ title, text, buttonLabel }: CallToActionProps) {
   const locale = useLocale();
   const label = buttonLabel ?? ui[locale].headerCta;
@@ -23,9 +21,7 @@ export function CallToAction({ title, text, buttonLabel }: CallToActionProps) {
           {title}
         </Heading>
         {text && <BodyText className="max-w-2xl text-stone-light">{text}</BodyText>}
-        <Button variant="primary" theme="dark" href={CTA_MAILTO}>
-          {label}
-        </Button>
+        <EmailCta context="general" label={label} theme="dark" placement="call-to-action" />
       </Container>
     </section>
   );

@@ -26,29 +26,37 @@ export function TeamPreview() {
         </Reveal>
 
         <ul className="mt-12 grid gap-8 sm:grid-cols-2 lg:grid-cols-3">
-          {c.experts.map((expert, i) => (
-            <Reveal key={expert.id} visible={isInView} delay={i * 60}>
-              <li className="flex items-center gap-4">
-                {expert.photo && (
-                  <img
-                    src={assetUrl(expert.photo)}
-                    alt={`${expert.name} — ${expert.specialization}`}
-                    className="size-16 shrink-0 rounded-sm border border-champagne/20 object-cover"
-                    style={{ objectPosition: expert.photoPosition ?? 'top' }}
-                    loading="lazy"
-                  />
-                )}
-                <div>
-                  <p className="font-display text-subheadline-mobile font-medium text-graphite-deep">
-                    {expert.name}
-                  </p>
-                  <p className="mt-1 font-sans text-sm text-graphite-deep/70">
-                    {expert.specialization}
-                  </p>
-                </div>
-              </li>
-            </Reveal>
-          ))}
+          {c.experts.map((expert, i) => {
+            const proof = expert.experience?.[0];
+            return (
+              <Reveal key={expert.id} visible={isInView} delay={i * 60}>
+                <li className="flex gap-5">
+                  {expert.photo && (
+                    <img
+                      src={assetUrl(expert.photo)}
+                      alt={`${expert.name} — ${expert.specialization}`}
+                      className="size-24 shrink-0 rounded-sm border border-champagne/20 object-cover md:size-28"
+                      style={{ objectPosition: expert.photoPosition ?? 'top' }}
+                      loading="lazy"
+                    />
+                  )}
+                  <div>
+                    <p className="font-display text-subheadline-mobile font-medium text-graphite-deep">
+                      {expert.name}
+                    </p>
+                    <p className="mt-1 font-sans text-sm text-graphite-deep/80">
+                      {expert.specialization}
+                    </p>
+                    {proof && (
+                      <p className="mt-2 font-sans text-sm leading-relaxed text-graphite-deep/60">
+                        {proof}
+                      </p>
+                    )}
+                  </div>
+                </li>
+              </Reveal>
+            );
+          })}
         </ul>
 
         <Reveal visible={isInView} delay={200}>

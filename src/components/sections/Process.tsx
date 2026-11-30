@@ -1,12 +1,11 @@
 import { howWeWorkContent } from '@/content/howWeWork';
 import { useLocale } from '@/i18n';
-import { CTA_MAILTO } from '@/lib/contact';
 import { Section } from '@/components/ui/Section';
 import { Heading, BodyText } from '@/components/ui/Typography';
-import { Button } from '@/components/ui/Button';
 import { ThinLine } from '@/components/ui/ThinLine';
 import { Reveal } from '@/components/ui/Reveal';
 import { useInView } from '@/hooks/useInView';
+import { EmailCta } from '@/components/ui/EmailCta';
 
 export function Process() {
   const { ref, isInView } = useInView<HTMLDivElement>();
@@ -42,11 +41,7 @@ export function Process() {
         </ol>
 
         <Reveal visible={isInView} delay={200} className="mt-12">
-          {c.ctas?.map((cta) => (
-            <Button key={cta.label} variant="secondary" theme="light" href={CTA_MAILTO}>
-              {cta.label}
-            </Button>
-          ))}
+          <EmailCta context="general" theme="light" placement="how-we-work" />
         </Reveal>
       </div>
     </Section>

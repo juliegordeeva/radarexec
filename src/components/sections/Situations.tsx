@@ -1,5 +1,6 @@
+import { Link } from 'react-router-dom';
 import { situationsContent } from '@/content/situations';
-import { useLocale } from '@/i18n';
+import { localizedTo, useLocale } from '@/i18n';
 import { Section } from '@/components/ui/Section';
 import { Heading, BodyText } from '@/components/ui/Typography';
 import { ThinLine } from '@/components/ui/ThinLine';
@@ -8,7 +9,8 @@ import { useInView } from '@/hooks/useInView';
 
 export function Situations() {
   const { ref, isInView } = useInView<HTMLDivElement>();
-  const c = situationsContent[useLocale()];
+  const locale = useLocale();
+  const c = situationsContent[locale];
 
   return (
     <Section id={c.meta.id} theme="light" label={c.meta.label}>
@@ -30,9 +32,19 @@ export function Situations() {
               <li className="py-5">
                 <div className="flex gap-6">
                   <span className="font-mono text-label text-champagne-deep">{item.number}</span>
-                  <p className="font-sans text-body-mobile text-graphite-deep md:text-body">
-                    {item.text}
-                  </p>
+                  <div>
+                    <p className="font-sans text-body-mobile text-graphite-deep md:text-body">
+                      {item.text}
+                    </p>
+                    {item.linkLabel && item.linkTo && (
+                      <Link
+                        to={localizedTo(item.linkTo, locale)}
+                        className="mt-3 inline-block font-mono text-xs uppercase tracking-[0.12em] text-champagne-deep transition-colors hover:text-graphite-deep"
+                      >
+                        {item.linkLabel} →
+                      </Link>
+                    )}
+                  </div>
                 </div>
                 <ThinLine className="mt-5" animate visible={isInView} />
               </li>

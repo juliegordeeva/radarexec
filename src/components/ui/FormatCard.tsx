@@ -1,9 +1,9 @@
 import type { FormatItem } from '@/content/types';
 import { formatDiagrams } from '@/content/formatDiagrams';
 import { useLocale } from '@/i18n';
-import { Button } from './Button';
-import { CTA_MAILTO } from '@/lib/contact';
+import { EmailCta } from '@/components/ui/EmailCta';
 import { assetUrl } from '@/lib/utils';
+import type { EmailContext } from '@/content/emailCta';
 
 interface FormatCardProps {
   format: FormatItem;
@@ -13,6 +13,14 @@ const labels = {
   ru: { situation: 'Ситуация', whatWeDo: 'Что делаем' },
   en: { situation: 'Situation', whatWeDo: 'What we do' },
 } as const;
+
+function emailContextForFormat(id: string): EmailContext {
+  if (id === 'radar-races') return 'radar-races';
+  if (id === 'knowledge-management') return 'knowledge-management';
+  if (id === 'unified-top-team' || id === 'strategic-sessions') return 'strategy-facilitation';
+  if (id === 'redistributed-teams' || id === 'multigen-teams') return 'employee-onboarding';
+  return 'general';
+}
 
 export function FormatCard({ format }: FormatCardProps) {
   const locale = useLocale();
@@ -60,9 +68,13 @@ export function FormatCard({ format }: FormatCardProps) {
       </div>
 
       <div className="mt-8 pt-2">
-        <Button variant="secondary" theme="dark" href={CTA_MAILTO} className="w-full sm:w-auto">
-          {format.cta.label}
-        </Button>
+        <EmailCta
+          context={emailContextForFormat(format.id)}
+          label={format.cta.label}
+          theme="dark"
+          showAddress={false}
+          placement={`format-${format.id}`}
+        />
       </div>
     </article>
   );

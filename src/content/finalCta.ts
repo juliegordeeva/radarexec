@@ -11,13 +11,13 @@ export const finalCtaContent: Record<Locale, FinalCtaContent> = {
   ru: {
     meta: { id: 'final-cta' },
     headline: 'Начнём с вашей управленческой задачи',
-    body: 'Расскажите, что сейчас требует внимания: топ-команда, трансформация, перераспределённые роли, система знаний, эффективность, коммуникация, мультипоколенческая команда или стрессоустойчивость лидеров. Мы предложим точную структуру первого шага — без универсальных пакетов, лишнего давления и поверхностной диагностики.',
-    ctas: [{ label: 'Обсудить задачу', variant: 'primary' }],
+    body: 'Опишите решение, которое нужно принять, или ситуацию, которую нужно исследовать с топ-командой. Ответим в течение одного рабочего дня.',
+    ctas: [{ label: 'Написать бюро', variant: 'primary' }],
   },
   en: {
     meta: { id: 'final-cta' },
     headline: 'Let’s start with your management task',
-    body: 'Tell us what needs attention right now: the leadership team, transformation, redistributed roles, the knowledge system, effectiveness, communication, a multigenerational team, or leadership resilience. We’ll propose a precise structure for the first step — without generic packages, undue pressure, or shallow diagnostics.',
-    ctas: [{ label: 'Discuss your task', variant: 'primary' }],
+    body: 'Tell us the decision your team needs to make, or the situation to examine with leadership. We’ll reply within one business day.',
+    ctas: [{ label: 'Email the bureau', variant: 'primary' }],
   },
 };

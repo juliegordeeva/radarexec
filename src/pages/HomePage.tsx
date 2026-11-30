@@ -5,7 +5,6 @@ import { Hero } from '@/components/sections/Hero';
 import { Situations } from '@/components/sections/Situations';
 import { FeaturedFormats } from '@/components/sections/FeaturedFormats';
 import { Process } from '@/components/sections/Process';
-import { Changes } from '@/components/sections/Changes';
 import { TeamPreview } from '@/components/sections/TeamPreview';
 import { InternationalFlexibility } from '@/components/sections/InternationalFlexibility';
 import { FinalCta } from '@/components/sections/FinalCta';
@@ -20,7 +19,6 @@ export function HomePage() {
       <Situations />
       <FeaturedFormats />
       <Process />
-      <Changes />
       <TeamPreview />
       <InternationalFlexibility />
       <FinalCta />

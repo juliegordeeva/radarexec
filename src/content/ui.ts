@@ -21,7 +21,7 @@ type UiStrings = {
 
 export const ui: Record<Locale, UiStrings> = {
   ru: {
-    headerCta: 'Обсудить задачу',
+    headerCta: 'Написать бюро',
     skipToContent: 'Перейти к содержанию',
     openMenu: 'Открыть меню',
     closeMenu: 'Закрыть меню',

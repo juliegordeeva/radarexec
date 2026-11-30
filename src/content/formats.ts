@@ -175,9 +175,10 @@ export const formatsContent: Record<Locale, FormatsContent> = {
   },
 };
 
+/** Главная: форматы 01, 02, 04, 06 — без пропусков в подборке. */
 export const featuredFormatIds = [
   'unified-top-team',
-  'redistributed-teams',
   'strategic-sessions',
+  'redistributed-teams',
   'radar-races',
 ];

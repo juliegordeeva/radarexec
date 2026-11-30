@@ -15,7 +15,7 @@ export const svoWorkplaceProgram: Record<Locale, ForumProgram> = {
       'Обучение руководителей созданию рабочей среды для интеграции вернувшихся с СВО',
     shortTitle: 'Интеграция вернувшихся с СВО',
     summary:
-      'Управленческая программа для директоров и HR: как организовать рабочее пространство, задачи, цифровую среду и климат команды при интеграции участников СВО и сотрудников с инвалидностью. Форматы — выездная лаборатория и программа повышения квалификации.',
+      'Руководитель составляет рабочую карту изменений для своего подразделения. Форматы — выездная лаборатория и программа повышения квалификации.',
     status: 'published',
     facts: [
       { label: 'Выездная лаборатория', value: 'Аудит → 7 дней → месяц сопровождения' },
@@ -179,7 +179,7 @@ export const svoWorkplaceProgram: Record<Locale, ForumProgram> = {
       'Training leaders to create a workplace for integrating people returning from military service',
     shortTitle: 'Workplace integration after service',
     summary:
-      'A management program for directors and HR: how to organize workspace, tasks, digital tools, and team climate when integrating veterans and employees with disabilities. Formats — on-site lab and a professional development program.',
+      'Managers leave with an action plan for their own workplace. Formats — on-site lab and a professional development programme.',
     status: 'published',
     facts: [
       { label: 'On-site lab', value: 'Audit → 7 days → 1 month support' },
@@ -195,11 +195,17 @@ export const svoWorkplaceProgram: Record<Locale, ForumProgram> = {
     ],
     links: [
       {
-        label: 'On-site inclusive lab — full HTML overview',
+        label: 'Field lab details (in Russian)',
         href: 'https://hr.radarexec.ru/inclusive-lab.html',
       },
     ],
     sections: [
+      {
+        heading: 'About the field lab',
+        body: [
+          'In the field lab, managers examine an actual workplace, identify barriers and map changes to tasks or the employee’s route through the workplace. They then use this map to plan follow-up with their team. Detailed lab materials linked below are currently available in Russian.',
+        ],
+      },
       {
         heading: 'Why this program',
         body: [

@@ -12,14 +12,22 @@ const BASE = `http://127.0.0.1:${PORT}`;
 
 // Все публичные маршруты, которые нужно превратить в статический HTML (RU + EN).
 const PROGRAM_SLUGS = ['svo-workplace', 'territory-management', 'corporate-mini-mba'];
+const SERVICE_SLUGS = [
+  'market-research',
+  'strategy-facilitation',
+  'employee-onboarding',
+  'knowledge-management',
+];
 const ROUTES = [
   '/',
   '/practices',
+  ...SERVICE_SLUGS.map((slug) => `/practices/${slug}`),
   '/experts',
   '/forum-programs',
   ...PROGRAM_SLUGS.map((slug) => `/forum-programs/${slug}`),
   '/en',
   '/en/practices',
+  ...SERVICE_SLUGS.map((slug) => `/en/practices/${slug}`),
   '/en/experts',
   '/en/forum-programs',
   ...PROGRAM_SLUGS.map((slug) => `/en/forum-programs/${slug}`),

@@ -13,7 +13,7 @@ export const territoryManagementProgram: Record<Locale, ForumProgram> = {
     title: 'Эффективное управление территориями',
     shortTitle: 'Управление территориями',
     summary:
-      'Программа профессиональной переподготовки для руководителей и специалистов администраций: стратегия, экономика, цифра и человеческий капитал территории.',
+      'Участник обосновывает приоритет развития территории и необходимые ресурсы. Итог — проект, готовый к внедрению.',
     status: 'published',
     facts: [
       { label: 'Объём', value: '560 академических часов' },
@@ -155,7 +155,7 @@ export const territoryManagementProgram: Record<Locale, ForumProgram> = {
     title: 'Effective territory management',
     shortTitle: 'Territory management',
     summary:
-      'A professional retraining program for administration leaders and specialists: strategy, economy, digital tools, and human capital of the territory.',
+      'Participants justify a development priority and the resources it requires — a project ready for implementation.',
     status: 'published',
     facts: [
       { label: 'Workload', value: '560 academic hours' },

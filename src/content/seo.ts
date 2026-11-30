@@ -7,30 +7,36 @@ type SeoContent = {
   practices: SeoEntry;
   experts: SeoEntry;
   forumPrograms: SeoEntry;
+  research: SeoEntry;
   notFound: SeoEntry;
 };
 
 export const seoContent: Record<Locale, SeoContent> = {
   ru: {
     home: {
-      title: 'РАДАР EXECUTIVE — решения для сложных управленческих ситуаций',
+      title: 'РАДАР EXECUTIVE — исследования рынка, стратегия и развитие команд',
       description:
-        'Экспертное партнёрское бюро для собственников и топ-команд: стратегические сессии, диагностика систем управления и знаний, восстановление координации после реструктуризации.',
+        'Помогаем собственникам и топ-командам исследовать рынок, согласовать стратегию, наладить обучение и сохранить экспертизу в компании.',
     },
     practices: {
-      title: 'Практики РАДАР EXECUTIVE — форматы работы',
+      title: 'Практики бюро для бизнеса и топ-команд — РАДАР EXECUTIVE',
       description:
-        'Форматы работы бюро: стратегические сессии, антикризисные модули, оценка систем знаний, работа с перераспределёнными и мультипоколенческими командами, ГОНКИ РАДАР.',
+        'Четыре направления и шесть форматов работы. Выберите управленческую задачу, посмотрите состав работ и пример результата.',
     },
     experts: {
-      title: 'Эксперты РАДАР EXECUTIVE — команда практик',
+      title: 'Эксперты и проектные команды — РАДАР EXECUTIVE',
       description:
-        'Команда практик РАДАР EXECUTIVE: директора разработки по бизнес-моделированию, образовательным системам, продукту, эффективности, маркетингу и лидерской устойчивости.',
+        'Кто отвечает за продукт, бизнес-модель, оценку эффективности и обучение. Как собирается команда под задачу.',
     },
     forumPrograms: {
-      title: 'Программы Форума Новых Идей — РАДАР EXECUTIVE',
+      title: 'Программы Форума Новых Идей для руководителей — РАДАР EXECUTIVE',
       description:
-        'Программы Форума Новых Идей: обучение руководителей интеграции вернувшихся с СВО, эффективное управление территориями и другие образовательные форматы.',
+        'Три программы для руководителей: интеграция вернувшихся с СВО, управление территориями и корпоративный мини-МВА.',
+    },
+    research: {
+      title: 'Исследование рынка и разработка бизнес-модели на заказ | РАДАР EXECUTIVE',
+      description:
+        'Исследуем отрасль, покупателей и экономику вашей компании. Проверяем спрос тестовым запуском и строим бизнес-модель.',
     },
     notFound: {
       title: 'Страница не найдена — РАДАР EXECUTIVE',
@@ -39,24 +45,29 @@ export const seoContent: Record<Locale, SeoContent> = {
   },
   en: {
     home: {
-      title: 'RADAR EXECUTIVE — solutions for complex management situations',
+      title: 'RADAR EXECUTIVE — Market Research, Strategy and Team Development',
       description:
-        'An expert partnership bureau for owners and leadership teams: strategy sessions, assessment of management and knowledge systems, and rebuilding coordination after restructuring.',
+        'Market research, strategy facilitation, onboarding and knowledge transfer for owners and leadership teams.',
     },
     practices: {
-      title: 'Practices — RADAR EXECUTIVE',
+      title: 'Advisory Services for Leadership Teams — RADAR EXECUTIVE',
       description:
-        'Formats the bureau works in: strategy sessions, turnaround modules, knowledge-system assessment, work with redistributed and multigenerational teams, and RADAR Races.',
+        'Explore four advisory services and six engagement formats, with scope and examples for each business need.',
     },
     experts: {
-      title: 'Experts — the RADAR EXECUTIVE team',
+      title: 'Experts and Project Teams — RADAR EXECUTIVE',
       description:
-        'The RADAR EXECUTIVE practice team: strategic development directors for business modeling, educational systems, product, performance, marketing, and leadership resilience.',
+        'Meet the specialists in product, business modelling, performance and corporate learning.',
     },
     forumPrograms: {
-      title: 'Forum of New Ideas Programs — RADAR EXECUTIVE',
+      title: 'Forum of New Ideas Programmes for Leaders — RADAR EXECUTIVE',
       description:
-        'Forum of New Ideas programs: workplace integration training for leaders, effective territory management, and other educational formats.',
+        'Three leadership programmes: workplace integration after service, territory management and corporate Mini-MBA.',
+    },
+    research: {
+      title: 'Market research and business modelling for market entry | RADAR EXECUTIVE',
+      description:
+        'Assess sector demand, test buyer behaviour and model launch economics for your business.',
     },
     notFound: {
       title: 'Page not found — RADAR EXECUTIVE',

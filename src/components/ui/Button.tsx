@@ -1,3 +1,4 @@
+import { Link } from 'react-router-dom';
 import type { AnchorHTMLAttributes, ButtonHTMLAttributes } from 'react';
 import { cn, scrollToSection } from '@/lib/utils';
 
@@ -51,6 +52,14 @@ export function Button({
       >
         {children}
       </a>
+    );
+  }
+
+  if (href?.startsWith('/')) {
+    return (
+      <Link to={href} className={classes} onClick={onClick as never}>
+        {children}
+      </Link>
     );
   }
 

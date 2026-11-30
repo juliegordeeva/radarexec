@@ -8,13 +8,18 @@ interface SeoProps {
   description: string;
   /** Логический путь без языкового префикса, например '/practices'. */
   path: string;
-  /** Отключает alternate-ссылки (например, для 404). */
   noAlternates?: boolean;
 }
 
+/** Каталоги и лендинги — со слешем в canonical (по ТЗ). */
+function withTrailingSlash(path: string): string {
+  if (path === '/' || path.endsWith('.html') || path.includes('#')) return path;
+  return path.endsWith('/') ? path : `${path}/`;
+}
+
 function absoluteUrl(path: string): string {
-  const withPrefix = path;
-  return `${SITE_URL}${withPrefix === '/' ? '' : withPrefix}`;
+  const normalized = withTrailingSlash(path);
+  return `${SITE_URL}${normalized === '/' ? '' : normalized}`;
 }
 
 export function Seo({ title, description, path, noAlternates }: SeoProps) {

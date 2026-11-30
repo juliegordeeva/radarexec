@@ -9,8 +9,8 @@ export const corporateMiniMbaProgram: Record<Locale, ForumProgram> = {
     number: '03',
     title: 'Корпоративный мини-МВА',
     shortTitle: 'Корпоративный мини-МВА',
-    summary:
-      'Программа профессиональной переподготовки ЕМВА «Эффективный руководитель» для руководителей, менеджеров среднего звена и ведущих специалистов компании.',
+        summary:
+          'Итог — защита проекта развития действующего бизнеса. Вопрос бизнеса → расчёт → решение, которое можно взять в работу.',
     status: 'published',
     facts: [
       { label: 'Объём', value: '864 академических часа' },
@@ -179,8 +179,8 @@ export const corporateMiniMbaProgram: Record<Locale, ForumProgram> = {
     number: '03',
     title: 'Corporate Mini-MBA',
     shortTitle: 'Corporate Mini-MBA',
-    summary:
-      'An EMBA-style professional retraining program “Effective Manager” for department heads, mid-level managers, and leading specialists.',
+        summary:
+          'Participants defend a development proposal for an operating business — from a business question to a workable decision.',
     status: 'published',
     facts: [
       { label: 'Workload', value: '864 academic hours' },

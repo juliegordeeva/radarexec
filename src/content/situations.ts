@@ -1,13 +1,17 @@
 import type { Locale, SituationItem } from './types';
 
-// Типовые ситуации, с которыми к нам обращаются — языком клиента.
+export type SituationWithLink = SituationItem & {
+  linkLabel?: string;
+  linkTo?: string;
+};
+
 export const situationsContent: Record<
   Locale,
   {
     meta: { id: string; label: string };
     headline: string;
     subheadline: string;
-    items: SituationItem[];
+    items: SituationWithLink[];
   }
 > = {
   ru: {
@@ -20,6 +24,12 @@ export const situationsContent: Record<
       { number: '02', text: 'После реструктуризации нарушилась координация в команде.' },
       { number: '03', text: 'Критические знания держатся на отдельных сотрудниках.' },
       { number: '04', text: 'Нужен внешний взгляд на сложную управленческую ситуацию.' },
+      {
+        number: '05',
+        text: 'Готовимся вложиться в новое направление. У коммерческой команды и финансового директора разные оценки спроса и затрат. На каких цифрах строить решение?',
+        linkLabel: 'Проверить спрос и экономику запуска',
+        linkTo: '/practices/market-research',
+      },
     ],
   },
   en: {
@@ -32,6 +42,12 @@ export const situationsContent: Record<
       { number: '02', text: 'Coordination broke down after restructuring.' },
       { number: '03', text: 'Critical knowledge sits with a few individuals.' },
       { number: '04', text: 'You need an outside perspective on a complex management situation.' },
+      {
+        number: '05',
+        text: 'We are considering a new business line. Sales and finance disagree on demand and costs. Which assumptions should guide our investment?',
+        linkLabel: 'Assess demand and launch economics',
+        linkTo: '/practices/market-research',
+      },
     ],
   },
 };

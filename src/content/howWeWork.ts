@@ -32,10 +32,10 @@ export const howWeWorkContent: Record<Locale, HowWeWorkContent> = {
       {
         number: '04',
         title: 'Проводим работу и фиксируем шаги',
-        description: 'Проводим работу и оставляем понятный план дальнейших действий.',
+        description:
+          'Проводим работу и оставляем понятный план дальнейших действий. Для стратегических сессий заранее согласуем контрольные точки. На них команда проверяет исполнение и при необходимости меняет решение, ресурс или срок.',
       },
     ],
-    ctas: [{ label: 'Обсудить задачу', variant: 'secondary' }],
   },
   en: {
     meta: { id: 'how-we-work', label: 'How we work' },
@@ -61,9 +61,9 @@ export const howWeWorkContent: Record<Locale, HowWeWorkContent> = {
       {
         number: '04',
         title: 'We do the work and set the next steps',
-        description: 'We carry out the work and leave a clear plan for what comes next.',
+        description:
+          'We carry out the work and leave a clear plan for what comes next. For strategy workshops we agree review points in advance. At each review the team checks progress and, if needed, changes the decision, resources or timeline.',
       },
     ],
-    ctas: [{ label: 'Discuss your task', variant: 'secondary' }],
   },
 };
