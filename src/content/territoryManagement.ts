@@ -34,7 +34,7 @@ export const territoryManagementProgram: Record<Locale, ForumProgram> = {
         ],
       },
       {
-        heading: 'Четыре опоры программы',
+        heading: 'Четыре темы программы',
         body: [
           'Стратегия — приоритеты развития территории, национальные цели до 2036 года, мастер-план и пространственное планирование.',
           'Экономика — налоговый потенциал, муниципальные финансы, контрактная система, ГЧП и привлечение инвестиций.',
@@ -53,8 +53,8 @@ export const territoryManagementProgram: Record<Locale, ForumProgram> = {
       {
         heading: 'Результат для администрации',
         body: [
-          'Управленческая команда с общей рамкой: право, KPI, финансы, коммуникации и проектный контур.',
-          'Рабочие артефакты по своей территории: анализ ресурсной базы, дорожные карты клиентоцентричности, аудит процессов, паспорт проекта.',
+          'Команда администрации договаривается, кто отвечает за проект, какие правовые и бюджетные ограничения учесть, как сообщать о ходе работ и по каким показателям оценивать результат.',
+          'Для своей территории участники готовят анализ ресурсов, план улучшения муниципальных услуг для жителей, аудит процессов и паспорт проекта.',
           'Проект развития территории, связанный с национальными проектами, мастер-планом и оценкой социально-экономической эффективности.',
         ],
       },
@@ -137,7 +137,7 @@ export const territoryManagementProgram: Record<Locale, ForumProgram> = {
       },
       {
         number: '06',
-        title: 'Итоговая аттестационная работа — проект развития территории',
+        title: 'Итоговая работа: проект развития территории',
         hours: '110 часов',
         topics: [
           'Выбор темы и структура проекта: связь с нацпроектами и мастер-планом территории',
@@ -176,7 +176,7 @@ export const territoryManagementProgram: Record<Locale, ForumProgram> = {
         ],
       },
       {
-        heading: 'Four pillars',
+        heading: 'Four areas of study',
         body: [
           'Strategy — development priorities, national goals to 2036, master planning and spatial planning.',
           'Economy — tax potential, municipal finance, procurement, PPP, and investment attraction.',
@@ -195,8 +195,8 @@ export const territoryManagementProgram: Record<Locale, ForumProgram> = {
       {
         heading: 'Outcome for the administration',
         body: [
-          'A management team with a shared frame: law, KPIs, finance, communications, and project contour.',
-          'Working artifacts for the territory: resource analysis, customer-centricity roadmaps, process audit, project passport.',
+          'The local government team agrees who owns the project, which legal and budget limits apply, how to report progress and how to measure results.',
+          'Participants prepare a local resource assessment, a plan to improve services for residents, a process audit and a project brief.',
           'A territory development project linked to national projects, the master plan, and socio-economic effectiveness.',
         ],
       },
@@ -279,7 +279,7 @@ export const territoryManagementProgram: Record<Locale, ForumProgram> = {
       },
       {
         number: '06',
-        title: 'Final qualification work — territory development project',
+        title: 'Final assessment: a local development project',
         hours: '110 hours',
         topics: [
           'Topic selection and project structure linked to national projects and the master plan',

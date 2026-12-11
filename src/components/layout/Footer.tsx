@@ -70,7 +70,7 @@ export function Footer() {
 
         <div className="flex flex-col gap-2 font-sans text-sm text-ink-secondary md:flex-row md:justify-between">
           <span>© {content.brand}</span>
-          <span>{content.legal}</span>
+          {content.legal && <span>{content.legal}</span>}
         </div>
       </Container>
     </footer>

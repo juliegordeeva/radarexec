@@ -17,13 +17,13 @@ const labels = {
     situation: 'Ситуация',
     whatWeDo: 'Что делаем',
     example: 'Пример',
-    serviceLink: 'К фрагменту услуги',
+    serviceLink: 'Посмотреть пример',
   },
   en: {
     situation: 'Situation',
     whatWeDo: 'What we do',
     example: 'Example',
-    serviceLink: 'Related service section',
+    serviceLink: 'View the example',
   },
 } as const;
 
@@ -34,6 +34,15 @@ function emailContextForFormat(id: string): EmailContext {
   if (id === 'redistributed-teams' || id === 'multigen-teams') return 'employee-onboarding';
   return 'general';
 }
+
+const exampleLabels: Record<string, readonly [string, string]> = {
+  'unified-top-team': ['Матрица интересов участников', 'Workshop stakeholder table'],
+  'strategic-sessions': ['Дашборд контрольной встречи', 'Management review dashboard'],
+  'knowledge-management': ['Карточка нестандартной скидки', 'A discount exception from the knowledge base'],
+  'redistributed-teams': ['Проверка передачи задач', 'Checking a handover'],
+  'multigen-teams': ['Как коллеги учатся друг у друга', 'How colleagues teach each other'],
+  'radar-races': ['Как готовим обсуждение после гонки', 'How we prepare the post-race discussion'],
+};
 
 export function FormatCard({ format, showDiagram = true }: FormatCardProps) {
   const locale = useLocale();
@@ -80,7 +89,7 @@ export function FormatCard({ format, showDiagram = true }: FormatCardProps) {
               to={localizedTo(extra.serviceAnchor, locale)}
               className="mt-2 inline-flex min-h-[44px] items-center font-sans text-sm font-semibold text-accent"
             >
-              {t.serviceLink} →
+              {exampleLabels[format.id]?.[locale === 'ru' ? 0 : 1] ?? t.serviceLink} →
             </Link>
           </div>
         )}
@@ -97,6 +106,7 @@ export function FormatCard({ format, showDiagram = true }: FormatCardProps) {
           label={format.cta.label}
           theme="light"
           showAddress={false}
+          showHint={false}
           placement={`format-${format.id}`}
         />
       </div>

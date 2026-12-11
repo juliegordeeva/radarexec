@@ -10,14 +10,14 @@ type FinalCtaContent = {
 export const finalCtaContent: Record<Locale, FinalCtaContent> = {
   ru: {
     meta: { id: 'final-cta' },
-    headline: 'Начнём с вашей управленческой задачи',
-    body: 'Опишите решение, которое нужно принять, или ситуацию, которую нужно исследовать с топ-командой. Ответим в течение одного рабочего дня.',
+    headline: 'Какое решение предстоит вашей команде?',
+    body: 'Напишите, что вы обсуждаете, кто участвует и к какому сроку нужен ответ.',
     ctas: [{ label: 'Написать бюро', variant: 'primary' }],
   },
   en: {
     meta: { id: 'final-cta' },
-    headline: 'Let’s start with your management task',
-    body: 'Tell us the decision your team needs to make, or the situation to examine with leadership. We’ll reply within one business day.',
+    headline: 'What does your team need to decide?',
+    body: 'Tell us what is under discussion, who is involved and when you need a decision.',
     ctas: [{ label: 'Email the bureau', variant: 'primary' }],
   },
 };

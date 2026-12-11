@@ -57,7 +57,7 @@ export const seoContent: Record<Locale, SeoContent> = {
     experts: {
       title: 'Experts and Project Teams — RADAR EXECUTIVE',
       description:
-        'Meet the specialists in product, business modelling, performance and corporate learning.',
+        'Meet the specialists who research demand, model the economics, facilitate workshops and design training. See their experience and the part they play in a project.',
     },
     forumPrograms: {
       title: 'Forum of New Ideas Programmes for Leaders — RADAR EXECUTIVE',

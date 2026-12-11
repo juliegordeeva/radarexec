@@ -14,11 +14,11 @@ type ExpertsContent = {
 export const expertsContent: Record<Locale, ExpertsContent> = {
   ru: {
     meta: { id: 'experts', label: 'Эксперты' },
-    headline: 'Команда практик РАДАР EXECUTIVE',
+    headline: 'Кто ведёт проекты бюро',
     intro:
-      'РАДАР EXECUTIVE — не список консультантов с рынка и не бренд одного человека. Это экосистема практик, которую мы бережно собираем с 2006 года. Под каждую задачу собирается команда экспертов с нужной специализацией.',
+      'Наша команда складывается с 2006 года. Кто войдёт в проект, зависит от вопроса. Спрос проверяет исследователь, экономику рассчитывает специалист по бизнес-моделям, встречу директоров ведёт фасилитатор.',
     founderNote:
-      'Юлия Гордеева — основатель РАДАР EXECUTIVE, директор разработки практики бизнес-моделирования и архитектор кросс-культурного и кросс-функционального подхода. Её роль — видеть бизнес-ситуацию целиком: модель, лидерскую команду, экономику решений и человеческую сложность изменений. При этом РАДАР EXECUTIVE остаётся командным брендом.',
+      'Юлия Гордеева основала РАДАР EXECUTIVE и руководит разработкой практики бизнес-моделирования. Она помогает руководителям разных подразделений и стран сопоставить расчёты и договориться, кто отвечает за принятое решение.',
     experts: [
       {
         id: 'yulia-gordeeva',
@@ -51,7 +51,7 @@ export const expertsContent: Record<Locale, ExpertsContent> = {
         id: 'olga-gordeeva',
         name: 'Ольга Гордеева',
         role: 'Директор разработки',
-        specialization: 'Управление продуктом, продуктовый подход',
+        specialization: 'Управление продуктом и продуктовая аналитика',
         photo: 'images/olga-gordeeva.png',
         photoPosition: 'center',
         education:
@@ -98,11 +98,11 @@ export const expertsContent: Record<Locale, ExpertsContent> = {
   },
   en: {
     meta: { id: 'experts', label: 'Experts' },
-    headline: 'The RADAR EXECUTIVE practice team',
+    headline: 'Who leads our projects',
     intro:
-      'RADAR EXECUTIVE is not a roster of consultants for hire or a one-person brand. It’s an ecosystem of practices we have built carefully since 2006. For every task we assemble a team of experts with the right specialization.',
+      'We have been building this team since 2006. Who joins a project depends on the decision. A researcher tests demand, a financial modeller works through the figures and a facilitator chairs the directors’ meeting.',
     founderNote:
-      'Yulia Gordeeva is the founder of RADAR EXECUTIVE, strategic development director of the business modeling practice, and the architect of its cross-cultural and cross-functional approach. Her role is to see the business situation as a whole: the model, the leadership team, the economics of decisions, and the human complexity of change. RADAR EXECUTIVE remains a team brand.',
+      'Yulia Gordeeva founded RADAR EXECUTIVE and leads the development of its business modelling practice. She helps executives across functions and countries compare the figures and agree who will act on the decision.',
     experts: [
       {
         id: 'yulia-gordeeva',
@@ -135,7 +135,7 @@ export const expertsContent: Record<Locale, ExpertsContent> = {
         id: 'olga-gordeeva',
         name: 'Olga Gordeeva',
         role: 'Strategic Development Director',
-        specialization: 'Product management and product approach',
+        specialization: 'Product management and analytics',
         photo: 'images/olga-gordeeva.png',
         photoPosition: 'center',
         education:

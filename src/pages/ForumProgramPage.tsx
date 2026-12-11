@@ -9,22 +9,27 @@ import { Container } from '@/components/ui/Container';
 import { BodyText, Heading } from '@/components/ui/Typography';
 import { CallToAction } from '@/components/ui/CallToAction';
 import { ThinLine } from '@/components/ui/ThinLine';
-import { SectionLabel } from '@/components/ui/SectionLabel';
 
 const copy = {
   ru: {
     ctaTitle: 'Обсудим программу подробнее',
-    ctaText:
-      'Напишите, для какой администрации или команды нужна программа — ответим с предложением формата и адаптации УТП.',
-    miniMbaChain: 'Цепочка: вопрос бизнеса → расчёт → защищаемое решение.',
-    miniMbaLink: 'К исследованию рынка и бизнес-моделированию',
+    ctaTexts: {
+      'corporate-mini-mba': 'Расскажите, какое направление бизнеса вы хотите развить и кто будет защищать проект.',
+      'territory-management': 'Напишите, какую территорию представляет ваша команда и какой проект вы хотите обосновать.',
+      'svo-workplace': 'Напишите, для какого подразделения нужна программа и что сотрудники должны уметь после обучения.',
+    },
+    miniMbaChain: 'На примере сервиса в новом регионе сравните четыре решения перед защитой своего проекта.',
+    miniMbaLink: 'Сравнить сценарии выхода в регион',
   },
   en: {
     ctaTitle: 'Let’s discuss the program',
-    ctaText:
-      'Tell us which administration or team needs the program — we’ll reply with a format proposal and curriculum adaptation.',
-    miniMbaChain: 'Chain: business question → calculation → defendable decision.',
-    miniMbaLink: 'Market research and business modelling',
+    ctaTexts: {
+      'corporate-mini-mba': 'Which business line do you want to develop, and who will present the project?',
+      'territory-management': 'Tell us which local authority you represent and which project your team wants to develop.',
+      'svo-workplace': 'Tell us which department the programme is for and what staff should be able to do afterwards.',
+    },
+    miniMbaChain: 'Compare four ways to enter a region before presenting your own project.',
+    miniMbaLink: 'Compare regional entry scenarios',
   },
 } as const;
 
@@ -81,7 +86,7 @@ export function ForumProgramPage() {
           <Container className="max-w-3xl">
             <p className="font-sans text-body-mobile text-ink">{t.miniMbaChain}</p>
             <Link
-              to={localizedTo('/practices/market-research/', locale)}
+              to={localizedTo('/practices/market-research/#scenario-map', locale)}
               className="mt-3 inline-flex min-h-[44px] items-center font-sans text-sm font-semibold text-accent"
             >
               {t.miniMbaLink} →
@@ -158,7 +163,6 @@ export function ForumProgramPage() {
       {program.modules && program.modules.length > 0 && (
         <section className="bg-taupe/30 py-section-y-sm md:py-section-y-md">
           <Container>
-            <SectionLabel label={program.curriculumLabel} theme="taupe" />
             <Heading as="h2" className="max-w-3xl text-graphite-deep">
               {program.curriculumLabel}
             </Heading>
@@ -207,7 +211,7 @@ export function ForumProgramPage() {
         </section>
       )}
 
-      <CallToAction title={t.ctaTitle} text={t.ctaText} />
+      <CallToAction title={t.ctaTitle} text={t.ctaTexts[program.slug as keyof typeof t.ctaTexts] ?? hub.intro} />
     </>
   );
 }

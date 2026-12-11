@@ -1,60 +1,20 @@
 import type { Locale } from './types';
 import type { ServiceId } from './services';
 
-export type HomeExampleLink = {
-  title: string;
-  description: string;
-  to: string;
-  sampleNote: string;
-  readerSees: string;
-};
+type HomeExampleLink = { service: ServiceId; title: string; description: string; to: string };
 
 export const homeExampleLinks: Record<Locale, HomeExampleLink[]> = {
   ru: [
-    {
-      title: 'Как изменился бюджет пилота',
-      description: 'Одно допущение о спросе и пересчёт лимита привлечения.',
-      readerSees: 'Пересчёт бюджета привлечения после теста конверсии.',
-      to: '/practices/market-research/#example',
-      sampleNote: 'Образец. Условные данные',
-    },
-    {
-      title: 'Что пересмотрели на контрольной встрече',
-      description: 'Одна инициатива до и после сверки полномочий.',
-      readerSees: 'Строка протокола и решение на сверке.',
-      to: '/practices/strategy-facilitation/#example',
-      sampleNote: 'Образец. Условные данные',
-    },
-    {
-      title: 'Как руководитель принимает самостоятельную работу новичка',
-      description: 'Маршрут, задание на допуск и критерий менеджера.',
-      readerSees: 'Задание новичка и критерии руководителя.',
-      to: '/practices/employee-onboarding/#example',
-      sampleNote: 'Образец. Условные данные',
-    },
+    { service: 'market-research', title: 'Сколько заказов даст прежний бюджет?', description: 'Когда оплачивает каждый десятый, посчитайте, на сколько заказов хватит миллиона рублей.', to: '/practices/market-research/#acquisition-calculator' },
+    { service: 'strategy-facilitation', title: 'Что директора изменили на контрольной встрече?', description: 'Посмотрите, почему новые правила скидок ввели только в одном из трёх филиалов.', to: '/practices/strategy-facilitation/#review-dashboard' },
+    { service: 'employee-onboarding', title: 'Готов ли новичок работать без наставника?', description: 'Проверьте на одном обращении клиента, готов ли специалист поддержки работать самостоятельно.', to: '/practices/employee-onboarding/#readiness-check' },
+    { service: 'knowledge-management', title: 'Что делать, если инструкция не даёт ответа?', description: 'Проследите, кому сотрудник передаёт исключение и кто утверждает новое правило.', to: '/practices/knowledge-management/#answer-card' },
   ],
   en: [
-    {
-      title: 'How a pilot budget changes',
-      description: 'One demand assumption and a revised acquisition cap.',
-      readerSees: 'Acquisition budget recalculated after a conversion test.',
-      to: '/practices/market-research/#example',
-      sampleNote: 'Illustrative example. Acquisition costs only.',
-    },
-    {
-      title: 'What a review meeting changes',
-      description: 'One initiative before and after checking authority.',
-      readerSees: 'One protocol line and the decision at the review.',
-      to: '/practices/strategy-facilitation/#example',
-      sampleNote: 'Illustrative example.',
-    },
-    {
-      title: 'How a manager signs off independent work',
-      description: 'Onboarding route, sign-off task and manager criteria.',
-      readerSees: 'New-hire task and manager acceptance criteria.',
-      to: '/practices/employee-onboarding/#example',
-      sampleNote: 'Illustrative example.',
-    },
+    { service: 'market-research', title: 'How many orders can the original budget cover?', description: 'See how far RUB 1 million goes when one enquiry in ten becomes a paid order.', to: '/practices/market-research/#acquisition-calculator' },
+    { service: 'strategy-facilitation', title: 'What did the directors change at the review?', description: 'See why only one of three branches introduced the new discount rules.', to: '/practices/strategy-facilitation/#review-dashboard' },
+    { service: 'employee-onboarding', title: 'Can the new employee handle a request independently?', description: 'Use one customer request to see whether a support specialist can work independently.', to: '/practices/employee-onboarding/#readiness-check' },
+    { service: 'knowledge-management', title: 'What if the procedure does not cover the case?', description: 'Follow an exception from the first customer request to approval of the revised rule.', to: '/practices/knowledge-management/#answer-card' },
   ],
 };
 
@@ -71,13 +31,13 @@ export const homeServiceLinks: Record<
   ru: {
     label: 'Направления',
     headline: 'Направления работы',
-    editorialNote: 'Отдельный заказ: редакция базы знаний через Telegram и ИИ',
+    editorialNote: 'Обновление действующей базы знаний через Telegram и ИИ можно заказать отдельно.',
     editorialTo: '/practices/knowledge-management/#ai-editorial',
     items: [
       {
         id: 'market-research',
         label: 'Исследование рынка и бизнес-моделирование',
-        outcome: 'Сколько вложить в запуск и какое допущение проверить первым.',
+        outcome: 'Сравним затраты и спрос. Покажем, при каких условиях стоит начинать продажи.',
       },
       {
         id: 'strategy-facilitation',
@@ -92,20 +52,20 @@ export const homeServiceLinks: Record<
       {
         id: 'knowledge-management',
         label: 'Базы знаний и передача экспертизы',
-        outcome: 'Как коллега находит проверенный ответ и решает новый рабочий вопрос.',
+        outcome: 'Что делать сотруднику, если инструкция не отвечает на вопрос клиента?',
       },
     ],
   },
   en: {
     label: 'Services',
     headline: 'What we work on',
-    editorialNote: 'Separate engagement: Telegram and AI knowledge-base editorial',
+    editorialNote: 'You can commission Telegram and AI-assisted updates for an existing knowledge base.',
     editorialTo: '/practices/knowledge-management/#ai-editorial',
     items: [
       {
         id: 'market-research',
         label: 'Market research and business modelling',
-        outcome: 'How much to invest in a launch and which assumption to test first.',
+        outcome: 'Compare costs and demand to see when it makes sense to launch.',
       },
       {
         id: 'strategy-facilitation',
@@ -120,51 +80,8 @@ export const homeServiceLinks: Record<
       {
         id: 'knowledge-management',
         label: 'Knowledge bases and expertise transfer',
-        outcome: 'How a colleague finds an approved answer and handles a new case.',
+        outcome: 'What should an employee do when the procedure does not cover a customer’s question?',
       },
     ],
-  },
-};
-
-/** Мини-образец бюджета на первом экране. */
-export const heroBudgetSample: Record<
-  Locale,
-  {
-    kicker: string;
-    title: string;
-    caption: string;
-    planLabel: string;
-    planValue: string;
-    testLabel: string;
-    testValue: string;
-    finding: string;
-    linkLabel: string;
-    to: string;
-  }
-> = {
-  ru: {
-    kicker: 'Образец. Условные данные',
-    title: 'Как тест меняет бюджет пилота',
-    caption: 'Бюджет привлечения для 100 оплаченных заказов при цене обращения 2 000 ₽.',
-    planLabel: 'План · конверсия 20%',
-    planValue: '1 млн ₽',
-    testLabel: 'После теста · конверсия 10%',
-    testValue: '2 млн ₽',
-    finding:
-      'Команда оставляет лимит в 1 млн ₽ и планирует 50 заказов. Следующий тест — в другом канале.',
-    linkLabel: 'Посмотреть расчёт',
-    to: '/practices/market-research/#example',
-  },
-  en: {
-    kicker: 'Illustrative example. Acquisition costs only.',
-    title: 'How a test changes the pilot budget',
-    caption: 'Acquisition budget for 100 paid orders at 2,000 ₽ per qualified lead.',
-    planLabel: 'Plan · 20% conversion',
-    planValue: '1M ₽',
-    testLabel: 'After test · 10% conversion',
-    testValue: '2M ₽',
-    finding: 'The team keeps the 1M ₽ cap and plans for 50 orders. Next test: another channel.',
-    linkLabel: 'View the calculation',
-    to: '/practices/market-research/#example',
   },
 };

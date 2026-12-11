@@ -50,8 +50,8 @@ export const forumProgramsContent: Record<Locale, ForumProgramsContent> = {
     meta: { label: 'Программы Форума Новых Идей' },
     headline: 'Программы Форума Новых Идей',
     intro:
-      'Образовательные и управленческие программы для руководителей, команд и территорий. Выберите программу, чтобы открыть описание.',
-    openProgram: 'Открыть программу →',
+      'Для руководителей компаний и муниципальных администраций. Выберите тему, с которой работает ваша команда.',
+    openProgram: 'Посмотреть учебный план →',
     draftNote: 'Программа в разработке. Содержание появится здесь.',
     audienceLabel: 'Категория слушателей',
     programs: [
@@ -64,8 +64,8 @@ export const forumProgramsContent: Record<Locale, ForumProgramsContent> = {
     meta: { label: 'Forum of New Ideas Programs' },
     headline: 'Forum of New Ideas Programs',
     intro:
-      'Educational and management programs for leaders, teams, and territories. Choose a program to open its description.',
-    openProgram: 'Open program →',
+      'Programmes for business executives and local government leaders. Choose the subject your team is working on.',
+    openProgram: 'View the curriculum →',
     draftNote: 'This program is in development. Content will appear here.',
     audienceLabel: 'Audience',
     programs: [

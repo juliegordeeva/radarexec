@@ -21,7 +21,7 @@ export function FeaturedFormats() {
 
   return (
     <>
-      <Section id="directions" theme="light" label={services.label}>
+      <Section id="directions" theme="light">
         <div className="grid gap-10 border-t border-ink pt-8 md:grid-cols-[minmax(0,3fr)_minmax(0,8fr)] md:gap-16">
           <Heading as="h2" className="max-w-[12ch] text-ink">
             {services.headline}
@@ -55,29 +55,24 @@ export function FeaturedFormats() {
         </p>
       </Section>
 
-      <Section id="changes" theme="light" label={locale === 'ru' ? 'Образцы' : 'Examples'}>
+      <Section id="changes" theme="light">
         <Heading as="h2" className="max-w-2xl text-ink">
-          {locale === 'ru' ? 'Три образца результата' : 'Three sample outcomes'}
+          {locale === 'ru' ? 'Инструменты для решений руководителя' : 'Tools for management decisions'}
         </Heading>
         <BodyText className="mt-4 max-w-prose">
           {locale === 'ru'
-            ? 'Условные данные до перехода. Каждый образец ведёт к расчёту или протоколу на странице услуги.'
-            : 'Illustrative until you open the detail. Each sample leads to the calculation or protocol on the service page.'}
+            ? 'Попробуйте инструменты на учебных примерах. Все цифры и ситуации условные.'
+            : 'Try the tools with sample data. All figures and situations are illustrative.'}
         </BodyText>
-        <ul className="mt-10 grid gap-6 md:grid-cols-3">
+        <ul className="mt-10 grid gap-6 sm:grid-cols-2">
           {examples.map((item) => (
             <li key={item.to} className="border-t-[3px] border-accent pt-4">
-              <p className="font-sans text-[0.8125rem] font-semibold text-accent">{item.sampleNote}</p>
               <Link
                 to={localizedTo(item.to, locale)}
                 className="mt-2 block font-display text-[1.35rem] font-medium leading-snug text-ink hover:text-accent"
                 onClick={() =>
                   trackEvent('example_open', {
-                    service_id: item.to.includes('market')
-                      ? 'market-research'
-                      : item.to.includes('strategy')
-                        ? 'strategy-facilitation'
-                        : 'employee-onboarding',
+                    service_id: item.service,
                     lang: locale,
                     placement: 'home-changes',
                   })
@@ -85,7 +80,7 @@ export function FeaturedFormats() {
               >
                 {item.title}
               </Link>
-              <p className="mt-2 font-sans text-sm text-ink-secondary">{item.readerSees}</p>
+              <p className="mt-2 font-sans text-sm text-ink-secondary">{item.description}</p>
             </li>
           ))}
         </ul>

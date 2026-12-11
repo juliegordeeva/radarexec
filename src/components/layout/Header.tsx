@@ -9,7 +9,7 @@ import { cn, scrollToSection } from '@/lib/utils';
 
 function LanguageSwitcher({ className }: { className?: string }) {
   const locale = useLocale();
-  const { pathname } = useLocation();
+  const { pathname, hash } = useLocation();
   const basePath = stripLocale(pathname);
 
   return (
@@ -22,7 +22,7 @@ function LanguageSwitcher({ className }: { className?: string }) {
         <span key={code} className="flex items-center gap-2">
           {i > 0 && <span className="text-line">/</span>}
           <Link
-            to={localizedTo(basePath, code)}
+            to={{ pathname: localizedTo(basePath, code), hash }}
             aria-current={code === locale ? 'true' : undefined}
             className={cn(
               'min-h-[44px] inline-flex items-center px-1 transition-colors duration-hover',

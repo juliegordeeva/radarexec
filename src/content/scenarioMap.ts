@@ -1,0 +1,46 @@
+import type { Locale } from './types';
+
+export const scenarioMap = {
+  ru: {
+    label: 'Сценарная карта · учебный пример',
+    question: 'Открывать ли сервис в новом регионе?',
+    brief: 'Компания обслуживает оборудование и обещает приехать за четыре часа.',
+    demand: 'Готовы заказать по предложенной цене',
+    demandOptions: ['1 из 10 компаний', '3 из 10 компаний'],
+    response: 'Пробные выезды в пределах четырёх часов',
+    responseOptions: ['3 из 5 выездов', '5 из 5 выездов'],
+    decision: 'Решение',
+    link: 'Сравнить четыре сценария',
+    fullTitle: 'Четыре варианта выхода в регион',
+    thresholds: 'Для этого примера директора договорились о двух условиях. Хотя бы три из десяти опрошенных компаний должны письменно подтвердить готовность заказать обслуживание по предложенной цене. Бригада должна успеть за четыре часа на всех пяти пробных выездах.',
+    headings: ['Готовы заказать', 'Выезды в срок', 'Что делать'],
+    foot: 'Цифры условные. Письменное подтверждение показывает интерес по указанной цене. Прогноз выручки потребует данных о заключённых договорах и затратах.',
+    cases: [
+      ['Отложить выход', 'Сначала выяснить, почему покупатели отказались, и сколько стоит обеспечить выезд в срок.'],
+      ['Пересмотреть предложение', 'Бригада успевает. Коммерческому директору стоит поговорить с теми, кто отказался, и проверить условия договора.'],
+      ['Начать с одного района', 'Три компании готовы заказать. До подписания договоров операционному директору нужно проверить время выезда в выбранном районе.'],
+      ['Открыть продажи', 'Предложить договоры первым заказчикам. Операционный директор проверит сроки выезда по первым обращениям.'],
+    ],
+  },
+  en: {
+    label: 'Scenario map · illustrative example',
+    question: 'Should we open a regional service operation?',
+    brief: 'An equipment maintenance company promises to reach the customer within four hours.',
+    demand: 'Buyers willing to order at the quoted price',
+    demandOptions: ['1 of 10 firms', '3 of 10 firms'],
+    response: 'Trial visits within four hours',
+    responseOptions: ['3 of 5 visits', '5 of 5 visits'],
+    decision: 'Decision',
+    link: 'Compare all four scenarios',
+    fullTitle: 'Four options for entering the region',
+    thresholds: 'In this example, the directors set two conditions. At least three of the ten firms interviewed must confirm in writing that they would buy at the quoted price. The service team must reach the customer within four hours on all five trial visits.',
+    headings: ['Willing buyers', 'On-time visits', 'What to do'],
+    foot: 'The figures are illustrative. Written interest tests willingness to buy at this price. A revenue forecast also needs signed contracts and cost estimates.',
+    cases: [
+      ['Postpone entry', 'Find out why buyers declined and what it would cost to meet the response time.'],
+      ['Revise the offer', 'The team can meet the deadline. The sales director should ask buyers why they declined and test revised terms.'],
+      ['Start in one district', 'Three firms are willing to order. Before signing contracts, the operations director should test response times in the proposed district.'],
+      ['Open for business', 'Offer contracts to the first buyers. The operations director will review response times on the first calls.'],
+    ],
+  },
+} as const satisfies Record<Locale, object>;

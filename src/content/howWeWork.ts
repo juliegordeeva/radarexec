@@ -11,58 +11,58 @@ type HowWeWorkContent = {
 export const howWeWorkContent: Record<Locale, HowWeWorkContent> = {
   ru: {
     meta: { id: 'how-we-work', label: 'Как мы работаем' },
-    headline: 'Начинаем не с продукта, а с вашей ситуации',
-    body: 'Что именно нарушено в управлении? Где теряется скорость? Почему решения не превращаются в действия? Ответы на эти вопросы определяют формат работы.',
+    headline: 'Как готовим решение вместе с вами',
+    body: 'На первой встрече обсуждаем вопрос, по которому руководителям предстоит договориться, и выясняем, каких сведений им не хватает.',
     steps: [
       {
         number: '01',
-        title: 'Разбираем ситуацию',
+        title: 'Уточняем вопрос',
         description: 'Обсуждаем задачу с собственником, директорами или руководителем изменений.',
       },
       {
         number: '02',
-        title: 'Определяем задачу и результат',
-        description: 'Договариваемся, что именно нужно изменить и как будет виден результат.',
+        title: 'Выбираем, что проверить',
+        description: 'Вместе решаем, какие данные позволят сравнить варианты и кто ими располагает.',
       },
       {
         number: '03',
-        title: 'Подбираем команду и формат',
-        description: 'Собираем экспертов и выбираем формат под вашу ситуацию.',
+        title: 'Определяем состав работы',
+        description: 'Для расчёта подключаем аналитика. Для спорного решения между подразделениями приглашаем тех, кто его будет выполнять.',
       },
       {
         number: '04',
-        title: 'Проводим работу и фиксируем шаги',
+        title: 'Проверяем выполнение',
         description:
-          'Проводим работу и оставляем понятный план дальнейших действий. Для стратегических сессий заранее согласуем контрольные точки. На них команда проверяет исполнение и при необходимости меняет решение, ресурс или срок.',
+          'На сессии назначаем ответственного и дату проверки. На контрольной встрече решаем, что продолжить, где нужен ресурс и какой срок придётся изменить.',
       },
     ],
   },
   en: {
     meta: { id: 'how-we-work', label: 'How we work' },
-    headline: 'We start with your situation, not with a product',
-    body: 'What exactly has broken down in management? Where is speed being lost? Why don’t decisions turn into action? The answers shape the format of the work.',
+    headline: 'How we help you reach a decision',
+    body: 'At our first meeting, we ask what your directors need to decide and what information is missing.',
     steps: [
       {
         number: '01',
-        title: 'We work through the situation',
+        title: 'Identify the decision',
         description:
           'We discuss the task with the owner, the directors, or the person leading the change.',
       },
       {
         number: '02',
-        title: 'We define the task and the outcome',
-        description: 'We agree on what exactly needs to change and how the result will be visible.',
+        title: 'Agree what to check',
+        description: 'We agree which evidence would distinguish the options and who can provide it.',
       },
       {
         number: '03',
-        title: 'We assemble the team and the format',
-        description: 'We bring together experts and choose the format for your situation.',
+        title: 'Choose who takes part',
+        description: 'For a financial model, we involve an analyst. When departments disagree, we bring in the people who will carry out the decision.',
       },
       {
         number: '04',
-        title: 'We do the work and set the next steps',
+        title: 'Review progress',
         description:
-          'We carry out the work and leave a clear plan for what comes next. For strategy workshops we agree review points in advance. At each review the team checks progress and, if needed, changes the decision, resources or timeline.',
+          'At the workshop, we name the person responsible and set a review date. At the review, directors decide what to continue, where more resources are needed and which deadline to change.',
       },
     ],
   },

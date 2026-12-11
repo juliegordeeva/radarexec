@@ -35,8 +35,8 @@ export const formContent: Record<Locale, FormContent> = {
     microcopy: 'We’ll reply within one business day.',
     consentPd: {
       prefix: 'How we handle enquiries is described in the',
-      consentLink: 'Consent to personal data processing',
-      privacyLink: 'Personal data processing policy',
+      consentLink: 'Consent to personal data processing (in Russian)',
+      privacyLink: 'Personal data processing policy (in Russian)',
       and: 'and the',
     },
   },

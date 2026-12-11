@@ -12,11 +12,11 @@ import { CallToAction } from '@/components/ui/CallToAction';
 
 const copy = {
   ru: {
-    ctaTitle: 'Нужна программа под вашу задачу?',
+    ctaTitle: 'Кого вы хотите обучить и к какой работе подготовить?',
     ctaText: 'Опишите ситуацию — подскажем, какой формат Форума Новых Идей подойдёт.',
   },
   en: {
-    ctaTitle: 'Need a program for your task?',
+    ctaTitle: 'Who will take part, and what work are you preparing them for?',
     ctaText: 'Describe the situation — we’ll suggest which Forum of New Ideas format fits.',
   },
 } as const;
@@ -59,7 +59,7 @@ export function ForumProgramsPage() {
                   {program.title}
                 </Heading>
                 <BodyText className="mt-3 max-w-2xl">{program.summary}</BodyText>
-                <p className="mt-5 font-sans text-sm font-semibold text-accent">{c.openProgram} →</p>
+                <p className="mt-5 font-sans text-sm font-semibold text-accent">{c.openProgram}</p>
               </Link>
             ))}
           </div>

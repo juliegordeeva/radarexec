@@ -13,17 +13,17 @@ import { TextLink } from '@/components/ui/TextLink';
 
 const copy = {
   ru: {
-    assemblyTitle: 'Как формируется команда для решения о запуске',
+    assemblyTitle: 'Кто помогает вам принять решение о запуске',
     assemblyText:
       'Исследователь выясняет, кто принимает решение о покупке и на каких условиях. Специалист по экономике переводит результат в допущения модели. Руководитель сессии помогает заказчику выбрать сценарий и зафиксировать следующее решение.',
-    ctaTitle: 'Соберём команду под вашу ситуацию',
+    ctaTitle: 'Кого привлечь к вашему проекту?',
     ctaText: 'Напишите, какое решение предстоит принять — подберём экспертов с нужной специализацией.',
   },
   en: {
-    assemblyTitle: 'How a team is assembled for a launch decision',
+    assemblyTitle: 'Who helps you decide whether to launch',
     assemblyText:
       'A researcher identifies who decides to buy and on what terms. An economics specialist turns findings into model assumptions. A session lead helps the client choose a scenario and record the next decision.',
-    ctaTitle: 'We’ll assemble a team for your situation',
+    ctaTitle: 'Which specialists does your project need?',
     ctaText: 'Tell us the decision your team needs to make — we’ll bring together the right specialists.',
   },
 } as const;
@@ -69,6 +69,9 @@ export function ExpertsPage() {
               {t.assemblyTitle}
             </Heading>
             <BodyText className="mt-4">{t.assemblyText}</BodyText>
+            <TextLink to={localizedTo('/practices/market-research/#scenario-map', locale)}>
+              {locale === 'ru' ? 'Какие данные понадобятся для решения о запуске' : 'See what evidence the directors use to decide on a launch'}
+            </TextLink>
           </div>
 
           <div className="mb-12 max-w-3xl border-l border-line pl-6">

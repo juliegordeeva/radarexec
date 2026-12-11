@@ -38,7 +38,7 @@ export const ui: Record<Locale, UiStrings> = {
     },
   },
   en: {
-    headerCta: 'Discuss your task',
+    headerCta: 'Email the bureau',
     skipToContent: 'Skip to content',
     openMenu: 'Open menu',
     closeMenu: 'Close menu',
