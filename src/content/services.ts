@@ -127,35 +127,35 @@ export const servicesContent: Record<Locale, Record<ServiceId, ServicePage>> = {
         'Исследуем отрасль, покупателей и экономику вашей компании. Проверяем спрос тестовым запуском и строим бизнес-модель. Модель можно заказать отдельно.',
       h1: 'Исследование рынка и бизнес-моделирование',
       intro:
-        'Прежде чем выделить деньги на запуск, нужно понять две вещи: есть ли рынок и сможет ли именно ваша компания на нём заработать. Мы изучаем отрасль и проверяем выводы на вашей бизнес-модели. В итоге у руководителя есть расчёт, в котором видно, от чего зависит решение о запуске.',
+        'Изучаем покупателей, каналы продаж и возможности вашей компании. В расчёте видно, при какой цене, стоимости привлечения и доле оплаченных заказов запуск укладывается в ваш бюджет.',
       blocks: [
         {
           heading: 'Что влияет на решение о запуске',
           body: [
             'Начинаем с вопроса заказчика. В какой сегмент выходить? Какую цену выдержит покупатель? Хватит ли действующих каналов, команды и мощностей? Договариваемся, какое решение предстоит принять и какие данные способны его изменить.',
-            'На макроуровне разбираем отраслевой спрос, регулирование, импорт и товары-заменители там, где они меняют картину рынка. На микроуровне изучаем покупателей, конкурентов, поставщиков, каналы продаж и условия сделки. Затем сверяем рыночные выводы с внутренней экономикой компании: маржой, загрузкой, стоимостью привлечения и ресурсом на запуск.',
+            'Проверяем, как спрос, импорт, заменители и регулирование повлияют на цену или объём продаж. Смотрим, у кого покупают клиенты, на каких условиях работают поставщики и как товар доходит до покупателя. Затем сверяем результаты с вашей маржой, загрузкой производства, численностью команды и стоимостью привлечения клиента.',
           ],
         },
         {
           heading: 'Как проверяем расчёт',
           body: [
-            'Выбираем критичное допущение. Например, продажи планируют продать через партнёров по новой цене. Согласуем, какое действие покупателя будет достаточным сигналом, проводим тестовый запуск и пересчитываем сценарии. В модели отделяем наблюдаемые данные от предположений и указываем, при каком результате стоит менять объём вложений.',
+            'Проводим тестовый запуск там, где одно допущение может изменить объём вложений. Например, отдел продаж рассчитывает, что партнёры согласятся на новую цену. До пилота решаем, какое действие подтвердит интерес, и после теста подставляем результат в модель.',
           ],
         },
         {
           heading: 'Что можно заказать отдельно',
           body: [
-            'Если данные уже собраны, разработаем бизнес-модель по вашим вводным. Покажем, кто платит за продукт, как формируется выручка, какие ресурсы нужны для поставки и при каком объёме продаж окупятся затраты. Уточним пробелы и передадим логику расчёта, сценарии и параметры, которые ваша команда сможет менять. Если руководители по-разному трактуют результаты, вынесем спорные допущения на стратегическую сессию.',
+            'Если данные уже собраны, можно заказать бизнес-модель отдельно. Рассчитаем, кто платит, сколько стоит поставка и при каком объёме продаж окупятся затраты. Покажем, каких данных пока не хватает. В модели ваша команда сможет менять исходные значения и видеть, как меняется результат в каждом сценарии. Спорные допущения можно обсудить на стратегической сессии.',
           ],
         },
       ],
       example: {
-        label: 'Образец. Условные данные',
+        label: 'Учебный пример',
         title: 'Как проверка спроса меняет бюджет пилота',
         body: [
           'Предположим, заказчик планирует получить 100 оплаченных заказов. Допустимая цена одного квалифицированного обращения — 2 000 ₽. При ожидаемой конверсии в оплату 20% нужно 500 обращений, бюджет привлечения — 1 млн ₽.',
-          'В тесте из 100 обращений оплатили 10. Если такая конверсия сохранится, для тех же 100 заказов потребуется 1 000 обращений и бюджет 2 млн ₽.',
-          'Решение в образце — сохранить лимит 1 млн ₽, пересмотреть ориентир до 50 заказов и проверить другой канал следующим тестом. В расчёте показан только бюджет привлечения.',
+          'В тесте оплатой закончились 10 из 100 обращений. При тех же условиях для 100 заказов понадобится 1 000 квалифицированных обращений и 2 млн ₽.',
+          'В этом примере команда оставляет лимит в 1 млн ₽, снижает план до 50 оплаченных заказов и в следующем тесте проверяет другой канал.',
         ],
         note: 'Учитываются только затраты на привлечение. Цифры условные.',
       },
@@ -178,7 +178,7 @@ export const servicesContent: Record<Locale, Record<ServiceId, ServicePage>> = {
         'У финансов, продаж и операций могут быть веские причины защищать разные приоритеты. Мы помогаем вынести на общую встречу вопрос, по которому команде предстоит договориться, и заранее определить, как она проверит принятое решение.',
       blocks: [
         {
-          heading: 'Что стоит вынести на сессию',
+          heading: 'Что подготовить к обсуждению',
           body: [
             'В индивидуальных интервью собираем позиции участников, выделяем спорные допущения и готовим записку к обсуждению. Уточняем, кто имеет полномочия принять решение, какую информацию нужно принести и что должно остаться у команды после встречи.',
           ],
@@ -186,19 +186,19 @@ export const servicesContent: Record<Locale, Record<ServiceId, ServicePage>> = {
         {
           heading: 'Что происходит после встречи',
           body: [
-            'Вместе фиксируем решение по каждой выбранной инициативе: ответственный, первые действия, доступный ресурс и контрольная точка. По согласованным точкам организуем постсессионную поддержку. Команда проверяет, что удалось выполнить, и решает, нужно ли изменить объём работ, срок или ресурс. Состав поддержки согласуем при проектировании сессии.',
+            'До сессии договариваемся, какая помощь понадобится после неё. На встрече записываем, кто отвечает за каждую инициативу, с чего начинает и какими ресурсами располагает. Назначаем дату сверки. В этот день команда решает, нужно ли изменить объём работы, срок или ресурсы.',
             'При сценарном планировании заранее записываем условие пересмотра. Например, если пилот не подтверждает спрос в выбранном канале, на контрольной встрече команда выбирает, продолжить тест или пересчитать сценарий.',
           ],
         },
         {
           heading: 'Если у вас свой ведущий',
           body: [
-            'Можно заказать сценарий сессии, бизнес-модель для обсуждения или модель фасилитации под сложный вопрос. У внутреннего ведущего будет последовательность обсуждения, способ работы с разногласиями и форма фиксации решения.',
+            'Для вашего ведущего подготовим сценарий встречи, бизнес-модель для обсуждения или план фасилитации. В плане укажем вопросы, порядок обсуждения и способ записать решение. Если участники расходятся во мнениях, подберём способ разобрать спорный вопрос.',
           ],
         },
       ],
       example: {
-        label: 'Образец. Условные данные',
+        label: 'Учебный пример',
         title: 'Одна инициатива до и после контрольной встречи',
         body: [
           'До встречи: «Директор по операциям запускает единый порядок согласования скидок в трёх филиалах. На первой контрольной встрече проверяем, кто принимает решение в отсутствие руководителя».',
@@ -225,26 +225,26 @@ export const servicesContent: Record<Locale, Record<ServiceId, ServicePage>> = {
         'Когда новичок прошёл все курсы, руководителю ещё предстоит понять, можно ли передать ему самостоятельную работу. Мы выстраиваем адаптацию вокруг реальных задач должности и конкретной команды. Вместе с руководителем определяем, что сотрудник должен уметь и как проверить его прогресс, сохраняя вовлечённость в первые недели.',
       blocks: [
         {
-          heading: 'Маршрут для новичка и его команды',
+          heading: 'Что делают новичок, наставник и руководитель',
           body: [
             'Для каждой роли описываем первые задачи, действия наставника, учебные ситуации и задание для допуска. Готовим отдельные сценарии проверки для новичка, нанимающего менеджера и HR. После реорганизации в маршрут добавляем новые зоны ответственности и проверяем передачу задачи между функциями.',
           ],
         },
         {
-          heading: 'Обучение в вашей системе',
+          heading: 'Учебные материалы в вашей LMS',
           body: [
-            'Создаём материалы в действующей системе управления обучением (LMS) заказчика. Помогаем настроить и развить собственную LMS на базе коробочного решения. Внешние специалисты дают отраслевую экспертизу, а ваши руководители превращают опыт компании в упражнения, разборы и правила работы. В формате «Лидеры учат лидеров» внутренние эксперты учатся вести занятия и развивать программу своими силами.',
+            'Готовим материалы в вашей системе управления обучением (LMS). Если вы развиваете собственную LMS на базе готовой платформы, поможем адаптировать её к работе команды. Внешние специалисты приносят примеры из отрасли. Ваши руководители добавляют собственные случаи и учатся вести по ним занятия для коллег. Так работает формат «Лидеры учат лидеров».',
           ],
         },
         {
-          heading: 'Вовлечённость и eNPS',
+          heading: 'Вовлечённость сотрудников и eNPS',
           body: [
             'Подбираем российские и международные методики, которые применимы в вашей отрасли. Вместе с международными методологами и бизнес-психологами бюро проектируем систему оценки вовлечённости. Для eNPS отдельно согласуем, у кого и когда спрашиваем о готовности рекомендовать компанию как работодателя. Для руководителя определяем, какой сигнал требует разговора или изменения маршрута.',
           ],
         },
       ],
       example: {
-        label: 'Образец. Условные данные',
+        label: 'Учебный пример',
         title: 'Как руководитель принимает самостоятельную работу новичка',
         body: [
           'Первая неделя: новичок разбирает обращения вместе с наставником и отмечает случаи, требующие согласования. Вторая неделя: самостоятельно обрабатывает типовой запрос и одну нестандартную ситуацию.',
@@ -271,9 +271,9 @@ export const servicesContent: Record<Locale, Record<ServiceId, ServicePage>> = {
         'Если ответ на сложный вопрос может дать только один эксперт, работа команды зависит от его доступности. Мы проектируем базу знаний вокруг задач сотрудников: какой ответ нужен на смене, как найти актуальную версию и кто отвечает за её обновление.',
       blocks: [
         {
-          heading: 'Что следует за диагностикой',
+          heading: 'Что мы проверяем за 30 дней и что предлагаем дальше',
           body: [
-            'За 30 дней диагностики разбираем, где теряются знания, кто их хранит и какими системами пользуется команда. Согласуем дальнейшие работы: структуру базы, доработку доступного коробочного решения, порядок редактирования и передачу компетенций внутренним владельцам. Проверяем решение на сотрудниках, которым предстоит им пользоваться.',
+            'За 30 дней изучаем, у кого хранятся нужные сведения и как сотрудники ищут ответ. Если вы уже выбрали платформу, проверим её на примерах из вашей работы. Согласуем структуру базы, доработки платформы и порядок редактирования. Назначенные вами сотрудники научатся обновлять материалы. Их коллеги проверят, можно ли найти ответ на обычный рабочий вопрос.',
           ],
         },
         {
@@ -284,8 +284,8 @@ export const servicesContent: Record<Locale, Record<ServiceId, ServicePage>> = {
         },
       ],
       example: {
-        label: 'Образец. Условные данные',
-        title: 'Проверка рабочего ответа',
+        label: 'Учебный пример',
+        title: 'Как сотрудник проверяет, кто может согласовать скидку',
         body: [
           'Сотрудник ищет порядок согласования нестандартной скидки, находит утверждённую инструкцию и применяет её к новому запросу.',
           'Владелец проверяет решение и обновляет материал, если условие сформулировано неоднозначно.',
@@ -299,7 +299,7 @@ export const servicesContent: Record<Locale, Record<ServiceId, ServicePage>> = {
       emailKey: 'knowledge-management',
       ctaLabel: 'Обсудить базу знаний и передачу экспертизы',
       secondaryCta: {
-        label: 'Обсудить редакцию базы знаний',
+        label: 'Обсудить обновление нашей базы знаний',
         emailKey: 'knowledge-editorial',
         anchor: 'ai-editorial',
       },
@@ -314,35 +314,35 @@ export const servicesContent: Record<Locale, Record<ServiceId, ServicePage>> = {
         'Assess sector demand, test buyer behaviour and model launch economics for your business. Commission a market study, a pilot launch or a standalone business model.',
       h1: 'Market research and business modelling',
       intro:
-        'Before committing to a launch, you need to know whether buyers will pay and whether your business can serve them profitably. We combine a sector study with an assessment of your channels, costs and capacity. The model shows which assumptions matter to the investment decision.',
+        'We study your buyers, sales channels and operating capacity. The model shows which combinations of price, customer acquisition cost and conversion rate fit your launch budget.',
       blocks: [
         {
           heading: 'What changes the investment decision?',
           body: [
             'For a company assessing a market in MENA or the CIS, we first agree on the country, customer segment, channel and decision to be made. A regional average can conceal important differences in purchasing practices, distribution margins and delivery costs.',
-            'We examine demand, imports, substitutes and relevant regulatory conditions. We then study buyers, suppliers, competitors and terms of sale. We test the findings against the resources available to your company, including staffing, capacity and the cost of reaching a customer.',
+            'We examine how demand, imports, substitutes and regulation could affect price or sales volume. We look at whom customers buy from, how suppliers set their terms and how goods reach buyers. We then test the findings against your margins, production capacity, staffing and customer acquisition costs.',
           ],
         },
         {
           heading: 'From a market assumption to a pilot',
           body: [
-            'We identify an assumption that could change the decision. If the plan depends on distributors accepting a price, we agree on what counts as evidence and run a pilot. We use the response to revise the model, document the assumptions and show the conditions for a wider launch.',
+            'We run a pilot when one assumption could change how much you invest. Suppose the sales team expects distributors to accept a new price. Before the pilot, we agree what response would count as evidence. We then use the observed response to update the model.',
           ],
         },
         {
           heading: 'A standalone business model',
           body: [
-            'If you already have the research, we can build the model from your data. It shows who pays, how the business earns revenue, what it takes to deliver and what sales volume covers the costs. Your team receives a set of scenarios, editable assumptions and an explanation of the inputs that drive the result. If the findings lead to different conclusions across functions, we can design a strategy workshop around that decision.',
+            'If you already have the research, you can commission a business model on its own. We show who pays, what delivery costs and what volume covers those costs. We’ll flag missing data and show your team how to change the inputs and compare the results across scenarios. We can bring any disputed assumptions to a strategy workshop.',
           ],
         },
       ],
       example: {
-        label: 'Illustrative example. Hypothetical data',
+        label: 'Illustrative example',
         title: 'How a demand test changes the pilot budget',
         body: [
           'The plan assumes 100 paid orders, a cost of RUB 2,000 per qualified enquiry and a 20% conversion rate. That implies 500 enquiries and RUB 1 million in acquisition costs.',
-          'In the pilot, 10 of 100 enquiries converted. At 10%, the same target would cost RUB 2 million.',
-          'The team keeps its original spending cap, revises the target to 50 orders and tests another channel.',
+          'In the pilot, 10 out of 100 enquiries resulted in a paid order. At that rate, 100 paid orders would require 1,000 qualified enquiries and RUB 2 million.',
+          'In this example, the team keeps its RUB 1 million cap, lowers the target to 50 paid orders and tests another channel next.',
         ],
         note: 'Acquisition costs only. Figures are illustrative.',
       },
@@ -365,7 +365,7 @@ export const servicesContent: Record<Locale, Record<ServiceId, ServicePage>> = {
         'A regional sales lead and a group finance director may read the same opportunity differently. We help the people with decision-making authority identify where they disagree, what evidence they need and what they will review after the workshop.',
       blocks: [
         {
-          heading: 'Prepare the decision',
+          heading: 'What to prepare for the workshop',
           body: [
             'We interview participants individually and summarise the issues that require a decision from the group. Before the meeting, we agree on the remit of local and group leaders, the data they need and how the decision will be recorded.',
           ],
@@ -373,19 +373,19 @@ export const servicesContent: Record<Locale, Record<ServiceId, ServicePage>> = {
         {
           heading: 'Review what happened in practice',
           body: [
-            'For each initiative, the team records an owner, the first action, available resources and a review point. We offer follow-up at the milestones agreed with the client. At each review, the team looks at actual progress and decides whether to change scope, timing or resources.',
+            'Before the workshop, we agree what follow-up you need. During the session, we record who owns each initiative, their first action, available resources and a review date. At the review, the team decides whether the work, timing or resources need to change.',
             'In a scenario-planning workshop, we also record the condition that would trigger a change of course. This gives the leadership team a decision rule it can use after the meeting.',
           ],
         },
         {
           heading: 'Work with your own facilitator',
           body: [
-            'You can commission a workshop script, a business model to support the discussion, or a facilitation design for a specific issue. Your facilitator receives the sequence of questions, a way to address disagreement and a decision record.',
+            'For your own facilitator, you can commission a workshop script, a business model for the discussion or a facilitation plan. The plan sets out the questions, the running order and how to record the decision. If participants disagree, we help the facilitator plan how to handle the dispute.',
           ],
         },
       ],
       example: {
-        label: 'Illustrative example. Hypothetical data',
+        label: 'Illustrative example',
         title: 'One initiative before and after a milestone review',
         body: [
           'The operations director plans to introduce a discount-approval process at three branches. At the first review, the team discovers that two branches have no authorised deputy.',
@@ -411,27 +411,27 @@ export const servicesContent: Record<Locale, Record<ServiceId, ServicePage>> = {
         'Completing a course tells you little about how a new employee will handle the next customer request, shift or handover. We design onboarding around a specific role and team. The hiring manager gets a clear way to decide when the employee is ready to work independently.',
       blocks: [
         {
-          heading: 'Make progress visible to each person',
+          heading: 'What the new employee, mentor and manager do',
           body: [
             'We map early tasks, mentoring and practice to the demands of the role. New employees, hiring managers and HR each get a review guide for their part of the process. For teams working across locations, the route also sets out who can sign off a task locally and when group input is needed.',
           ],
         },
         {
-          heading: 'Keep learning capability in the business',
+          heading: 'Training materials in your LMS',
           body: [
-            'We create materials in your learning management system (LMS) and help tailor an off-the-shelf platform to your own learning processes. External specialists contribute sector knowledge. Your experts turn internal practice into exercises and cases. Through a leaders-teaching-leaders approach, managers learn to facilitate sessions and maintain the programme themselves.',
+            'We create materials in your learning management system (LMS). If you run your own LMS on an off-the-shelf platform, we can adapt it to the way your team works. External specialists bring examples from the industry. Your managers add cases from their own teams and learn to teach colleagues. This is how our Leaders Teaching Leaders format works.',
           ],
         },
         {
-          heading: 'Track engagement and employee advocacy',
+          heading: 'Employee engagement and eNPS',
           body: [
             'Our international learning designers and business psychologists draw on sector-tested methods from Russia and other markets. We design engagement checks at meaningful points in the employee journey and use employee Net Promoter Score (eNPS) where appropriate. Managers get guidance on how to act on the findings.',
           ],
         },
       ],
       example: {
-        label: 'Illustrative example. Hypothetical data',
-        title: 'Signing off a new employee for independent work',
+        label: 'Illustrative example',
+        title: 'How a manager decides a new employee is ready to work independently',
         body: [
           'In week one, a B2B support specialist reviews enquiries with a mentor and identifies when approval is needed. In week two, the employee handles a routine request and an exception.',
           'For sign-off, a client asks to change service terms. The employee must find the current procedure, check their authority and explain the next step to the client.',
@@ -457,9 +457,9 @@ export const servicesContent: Record<Locale, Record<ServiceId, ServicePage>> = {
         'When only one person can resolve an exception, the team has to wait. We design knowledge bases around the questions employees face on the job. Staff can find the approved answer, see who owns it and ask for an update when the situation changes.',
       blocks: [
         {
-          heading: 'Start with a knowledge diagnostic',
+          heading: 'What we check in 30 days and what happens next',
           body: [
-            'Our 30-day diagnostic examines where critical knowledge sits, how people find it and what happens when the expert is absent. We then agree the work needed to adapt an existing platform, organise the content and put your team in charge of maintenance. Employees test the system against tasks they actually perform.',
+            'Over 30 days, we find out who holds information and how staff look for it. If you already have a platform, we test it on tasks from your business. We agree on the structure, platform changes and editorial responsibilities. Your designated editors learn to update the content. Their colleagues test whether they can find answers to everyday questions.',
           ],
         },
         {
@@ -470,8 +470,8 @@ export const servicesContent: Record<Locale, Record<ServiceId, ServicePage>> = {
         },
       ],
       example: {
-        label: 'Illustrative example. Hypothetical data',
-        title: 'Checking a workplace answer',
+        label: 'Illustrative example',
+        title: 'How an employee checks who can approve a discount',
         body: [
           'An employee handling a non-standard discount finds the approved procedure and applies it to a new request.',
           'The content owner checks the decision and revises an ambiguous instruction.',
@@ -485,7 +485,7 @@ export const servicesContent: Record<Locale, Record<ServiceId, ServicePage>> = {
       emailKey: 'knowledge-management',
       ctaLabel: 'Discuss knowledge management',
       secondaryCta: {
-        label: 'Discuss the editorial workflow',
+        label: 'Discuss updates to our knowledge base',
         emailKey: 'knowledge-editorial',
         anchor: 'ai-editorial',
       },

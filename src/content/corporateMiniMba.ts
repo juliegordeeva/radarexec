@@ -49,7 +49,7 @@ export const corporateMiniMbaProgram: Record<Locale, ForumProgram> = {
         topics: [
           'Основные роли и функции менеджера. Контур управления. Делегирование полномочий и ответственности. Управление временем',
           'Власть, политика, стиль руководства. Лидерские навыки менеджера',
-          'Структурированный подход к принятию решений. Подходы и методы принятия управленческих решений',
+          'Как руководитель сравнивает варианты и выбирает решение',
           'Планирование, мониторинг, контроль, предоставление обратной связи подчинённым',
           'Организационная культура и её влияние на стиль и методы управления',
           'Мотивация и стимулирование труда персонала. Принципы хорошо организованной работы',
@@ -219,7 +219,7 @@ export const corporateMiniMbaProgram: Record<Locale, ForumProgram> = {
         topics: [
           'Manager roles and functions. Management loop. Delegation and time management',
           'Power, politics, leadership style. Managerial leadership skills',
-          'Structured decision-making. Approaches and methods for managerial decisions',
+          'How managers compare options and reach a decision',
           'Planning, monitoring, control, and feedback to employees',
           'Organizational culture and its effect on management style and methods',
           'Motivation and incentives. Principles of well-organized work',
@@ -253,7 +253,7 @@ export const corporateMiniMbaProgram: Record<Locale, ForumProgram> = {
       },
       {
         number: '04',
-        title: 'Financial management for non-financiers',
+        title: 'Finance for non-financial managers',
         hours: '48 hours',
         topics: [
           'Accounting and management accounting for managers. Reporting forms. Tax systems. Responsibility centers. Budgeting',

@@ -13,6 +13,7 @@ type EmailCtaProps = {
   theme?: 'dark' | 'light';
   className?: string;
   showAddress?: boolean;
+  showHint?: boolean;
   placement?: string;
 };
 
@@ -24,6 +25,7 @@ export function EmailCta({
   theme = 'light',
   className,
   showAddress = true,
+  showHint = true,
   placement,
 }: EmailCtaProps) {
   const locale = useLocale();
@@ -97,7 +99,7 @@ export function EmailCta({
           {locale === 'ru' ? 'Выделите и скопируйте адрес' : 'Select and copy the address'}
         </p>
       )}
-      <p className="font-sans text-sm text-ink-secondary">{ui.hint}</p>
+      {showHint && <p className="font-sans text-sm text-ink-secondary">{ui.hint}</p>}
     </div>
   );
 }

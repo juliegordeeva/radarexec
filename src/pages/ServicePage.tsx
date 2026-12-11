@@ -1,4 +1,6 @@
-import { Link, Navigate, useParams } from 'react-router-dom';
+import { Navigate, useParams } from 'react-router-dom';
+import { ScenarioTable } from '@/components/sections/ScenarioMap';
+import { AcquisitionCalculator, AnswerCard, InterestMatrix, ReadinessChecklist, ReviewDashboard } from '@/components/sections/PracticeTools';
 import { Seo } from '@/app/Seo';
 import { getService } from '@/content/services';
 import { primaryNav } from '@/content/navigation';
@@ -18,22 +20,24 @@ import { absoluteUrl, localizedCanonical } from '@/lib/urls';
 
 const editorialCopy = {
   ru: {
-    heading: 'Отдельная услуга — редакция базы знаний через Telegram и ИИ',
+    heading: 'Обновление базы знаний через Telegram и ИИ',
     body: [
       'Собираем рабочие вопросы через Telegram и настраиваем подготовку обновлений базы с помощью ИИ. Для вашей системы определяем, какие материалы доступны редакции, кто проверяет предложенное изменение и как утверждённая версия попадает в базу. Услугу можно заказать для уже действующей базы.',
     ],
   },
   en: {
-    heading: 'A separate service for Telegram and AI editorial workflows',
+    heading: 'AI-assisted knowledge base updates via Telegram',
     body: [
       'We configure a workflow to collect work questions in Telegram and use AI to draft knowledge-base updates. Together we define which materials the workflow may access, who approves a change and how the approved version is published. You can commission this service for an existing knowledge base.',
     ],
   },
 } as const;
 
-const sampleLink = {
-  ru: 'Посмотреть образец',
-  en: 'View the sample',
+const sampleLinks = {
+  'market-research': { href: '#scenario-map', ru: 'Сравнить четыре сценария', en: 'Compare four market entry scenarios' },
+  'strategy-facilitation': { href: '#interest-matrix', ru: 'Открыть матрицу интересов', en: 'View the stakeholder table' },
+  'employee-onboarding': { href: '#readiness-check', ru: 'Проверить готовность новичка', en: 'Try the readiness checklist' },
+  'knowledge-management': { href: '#answer-card', ru: 'Открыть карточку о скидке', en: 'Open the discount approval example' },
 } as const;
 
 const modelCta = {
@@ -53,6 +57,7 @@ export function ServicePage() {
   }
 
   const editorial = editorialCopy[locale];
+  const sampleLink = sampleLinks[service.id];
   const path = service.path.endsWith('/') ? service.path : `${service.path}/`;
 
   return (
@@ -122,7 +127,7 @@ export function ServicePage() {
             {service.ctaLabel}
           </Button>
           <a
-            href="#example"
+            href={sampleLink.href}
             className="inline-flex min-h-[44px] items-center font-sans text-[0.9375rem] font-semibold text-accent underline decoration-accent/40 underline-offset-[0.24em]"
             onClick={() =>
               trackEvent('example_open', {
@@ -145,9 +150,10 @@ export function ServicePage() {
             </Heading>
             <BodyText className="mt-4">
               {locale === 'ru'
-                ? 'До встречи фиксируем позиции участников, спорный вопрос и того, кто уполномочен принять решение. Записка к обсуждению остаётся у команды как рабочий документ.'
-                : 'Before the meeting we capture participant positions, the contested question and who is authorised to decide. The brief stays with the team as a working document.'}
+                ? 'До встречи спрашиваем каждого директора, что он хочет решить и на каких условиях согласится с коллегами. Сводим ответы в одну таблицу.'
+                : 'Before the workshop, we ask each director what they need to decide and what terms they could accept. We put their answers side by side.'}
             </BodyText>
+            <InterestMatrix />
           </Container>
         </section>
       )}
@@ -156,7 +162,7 @@ export function ServicePage() {
         <section id="diagnostics" className="border-b border-line bg-paper-surface py-10 md:py-12">
           <Container className="max-w-3xl">
             <Heading as="h2" className="text-ink">
-              {locale === 'ru' ? 'Диагностика системы знаний' : 'Knowledge-system diagnosis'}
+              {locale === 'ru' ? 'Что происходит, когда эксперт недоступен?' : 'What happens when the expert is away?'}
             </Heading>
             <BodyText className="mt-4">
               {locale === 'ru'
@@ -172,12 +178,12 @@ export function ServicePage() {
           <section id="team-route" className="border-b border-line bg-paper-surface py-10 md:py-12">
             <Container className="max-w-3xl">
               <Heading as="h2" className="text-ink">
-                {locale === 'ru' ? 'Маршрут команды после изменений' : 'Team route after change'}
+                {locale === 'ru' ? 'Кто принимает работу после объединения отделов' : 'Who signs off work after departments merge?'}
               </Heading>
               <BodyText className="mt-4">
                 {locale === 'ru'
-                  ? 'Фиксируем, кому передали полномочие, и проверяем новый порядок на одном живом рабочем запросе.'
-                  : 'We record who received authority and test the new order on one live work request.'}
+                  ? 'Проверим на одном обращении клиента, кто отвечает за него после реорганизации.'
+                  : 'We use one customer request to check who is responsible after the reorganisation.'}
               </BodyText>
             </Container>
           </section>
@@ -188,8 +194,8 @@ export function ServicePage() {
               </Heading>
               <BodyText className="mt-4">
                 {locale === 'ru'
-                  ? 'Одно разногласие при передаче задачи превращаем в правило и способ его проверить — с вкладом внешних экспертов при необходимости.'
-                  : 'One disagreement when handing over a task becomes a rule and a way to check it — with external experts when needed.'}
+                  ? 'Наставник и сотрудник разбирают передачу задачи и договариваются, по каким признакам она завершена. При необходимости приглашаем отраслевого эксперта.'
+                  : 'The mentor and employee review a handover and agree how to tell when it is complete. We bring in a sector specialist if needed.'}
               </BodyText>
             </Container>
           </section>
@@ -215,17 +221,21 @@ export function ServicePage() {
           </div>
           {service.id === 'market-research' && (
             <p className="mt-10">
-              <Link
-                to={localizedTo('/practices/market-research/#example', locale)}
+              <a
+                href={buildMailto(locale, 'market-research', locale === 'ru' ? 'Бизнес-модель по нашим данным' : 'Business model using our research')}
                 className="font-sans text-sm font-semibold text-accent"
+                onClick={() => trackEvent('email_click', { service_id: 'market-research', lang: locale, placement: 'standalone-model' })}
               >
                 {modelCta[locale]} →
-              </Link>
+              </a>
             </p>
           )}
         </Container>
       </section>
 
+      {service.id === 'market-research' && (
+        <div className="bg-paper pb-10"><Container className="max-w-3xl"><ScenarioTable /></Container></div>
+      )}
       <section id="example" className="border-y border-line bg-paper-surface py-section-y-sm md:py-section-y-md">
         <Container className="max-w-3xl">
           <p className="font-sans text-[0.8125rem] font-semibold text-accent">{service.example.label}</p>
@@ -237,7 +247,11 @@ export function ServicePage() {
               <BodyText key={p}>{p}</BodyText>
             ))}
           </div>
-          <p className="mt-6 font-sans text-sm text-ink-secondary">{service.example.note}</p>
+          {service.id === 'market-research' && <AcquisitionCalculator />}
+          {service.id === 'strategy-facilitation' && <ReviewDashboard />}
+          {service.id === 'employee-onboarding' && <ReadinessChecklist />}
+          {service.id === 'knowledge-management' && <AnswerCard />}
+          {service.id === 'market-research' && <p className="mt-6 font-sans text-sm text-ink-secondary">{service.example.note}</p>}
         </Container>
       </section>
 

@@ -1,0 +1,72 @@
+.rad-exhibit, .rad-sheet {
+  --tool-ink: #172922;
+  --tool-green: #285445;
+  --tool-muted: #414f47;
+  --tool-rule: #c6cfc6;
+  --tool-wash: #e8eee6;
+  color: var(--tool-ink);
+  min-width: 0;
+  font-family: inherit;
+}
+.rad-exhibit {
+  align-self: center;
+  padding: 1.05rem 0 0;
+  border-top: 3px solid var(--tool-green);
+  border-bottom: 1px solid var(--tool-rule);
+}
+.rad-sheet {
+  margin: 2rem auto 0;
+  padding: 1.15rem 0;
+  border-block-start: 2px solid var(--tool-green);
+  max-width: 53rem;
+  scroll-margin-top: 5.5rem;
+}
+.rad-exhibit h2, .rad-sheet :is(h2,h3), .rad-table caption {
+  font-family: Georgia, 'Times New Roman', serif;
+  font-weight: 400;
+  line-height: 1.15;
+  text-wrap: pretty;
+}
+.rad-exhibit h2, .rad-sheet :is(h2,h3) { font-size: clamp(1.55rem,2.4vw,2.15rem); margin-block: .4rem .6rem; }
+.rad-exhibit p, .rad-sheet p, .rad-table, .rad-choice, .rad-checks { font-size: .99rem; line-height: 1.5; }
+.rad-exhibit .rad-caption, .rad-sheet .rad-caption { color: var(--tool-green); font-size: .82rem; font-weight: 650; }
+.rad-brief, .rad-note { color: var(--tool-muted); }
+.rad-sheet .rad-note { margin-block-start: .8rem; font-size: .9rem; }
+.rad-choice, .rad-checks { border: 0; min-width: 0; margin: .95rem 0 0; padding: 0; }
+.rad-choice legend { margin-bottom: .22rem; color: var(--tool-muted); font-weight: 550; font-size: .9rem; }
+.rad-choice > div { display: flex; flex-wrap: wrap; gap: .25rem; }
+.rad-choice label { flex: 1 1 6rem; max-width: 14rem; min-width: 0; position: relative; }
+.rad-choice input { position: absolute; width: 1px; height: 1px; clip-path: inset(50%); }
+.rad-choice span {
+  display: flex; justify-content: center; align-items: center; min-height: 44px;
+  padding: .35rem .45rem; border: 1px solid var(--tool-rule); border-radius: 2px;
+  color: var(--tool-ink); cursor: pointer; font-size: .9rem; line-height: 1.26; text-align: center;
+}
+.rad-choice input:checked + span { background: var(--tool-green); border-color: var(--tool-green); color: white; font-weight: 650; }
+.rad-choice input:checked + span::before { content: '✓'; margin-inline-end: .3rem; }
+.rad-choice input:focus-visible + span, .rad-checks input:focus-visible, .rad-link:focus-visible { outline: 3px solid #94512f; outline-offset: 3px; }
+.rad-result { margin-block-start: 1rem; padding: .8rem 1rem; background: var(--tool-wash); border-inline-start: 3px solid var(--tool-green); }
+.rad-result strong { display: block; font-size: 1.07rem; }
+.rad-exhibit .rad-result p:not(.rad-caption) { font-size: .93rem; }
+.rad-answers { display: grid; }
+.rad-answers > div { grid-area: 1/1; }
+.rad-answers > [aria-hidden=true] { visibility: hidden; }
+.rad-link { display: inline-flex; align-items: center; min-height: 44px; color: var(--tool-green); font-size: .93rem; font-weight: 650; text-decoration: underline; text-underline-offset: .2em; }
+.rad-link span { margin-inline-start: .35rem; }
+.rad-table { width: 100%; border-collapse: collapse; table-layout: fixed; margin-block: .8rem; text-align: left; }
+.rad-table caption { color: var(--tool-ink); font-size: 1.32rem; text-align: left; margin-bottom: .7rem; }
+.rad-table th, .rad-table td { vertical-align: top; overflow-wrap: break-word; hyphens: auto; padding: .65rem .5rem; border-bottom: 1px solid var(--tool-rule); }
+.rad-table th:first-child, .rad-table td:first-child { padding-left: 0; }
+.rad-table thead th { color: var(--tool-muted); font-size: .88rem; font-weight: 550; }
+.rad-table th[scope=row] { font-weight: 600; }
+#scenario-map .rad-table :is(td,th):last-child { width: 52%; }
+.rad-checks legend { margin-block: .55rem; }
+.rad-checks label { display: flex; align-items: baseline; gap: .6rem; min-height: 44px; padding-block: .55rem; border-bottom: 1px solid var(--tool-rule); cursor: pointer; }
+.rad-checks input { width: 1.05rem; height: 1.05rem; flex-shrink: 0; accent-color: var(--tool-green); }
+@media (max-width: 42rem) {
+  .rad-table { font-size: .92rem; }
+  .rad-table :is(th,td) { padding-inline: .28rem; }
+}
+@media (forced-colors: active) {
+  .rad-choice input:checked + span { border: 2px solid Highlight; }
+}

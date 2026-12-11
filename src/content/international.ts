@@ -4,37 +4,27 @@ type InternationalContent = {
   meta: { id: string };
   headline: string;
   body: string[];
-  tags: string[];
-  languages: string[];
   imageAlt: string;
 };
 
 export const internationalContent: Record<Locale, InternationalContent> = {
   ru: {
     meta: { id: 'international' },
-    headline: 'Международный опыт в разных культурных контекстах',
+    headline: 'Работа с международными командами',
     body: [
-      'РАДАР EXECUTIVE работает с руководителями в разных культурах и в разных частях света. Сессии ведём на трёх языках: русском, английском, французском.',
-      'География проектов — Латинская Америка, СНГ, MENA, Юго-Восточная Азия. Работаем с мультикультурными и распределёнными командами. Международный опыт для нас — это умение услышать контекст и перевести различия в синергетический эффект.',
+      'Сессии ведём на русском, английском и французском.',
+      'Команда работала в Латинской Америке, СНГ, странах Ближнего Востока и Северной Африки и в Юго-Восточной Азии. До встречи уточняем, что может решить местный руководитель и где требуется согласие головного офиса.',
     ],
-    tags: [
-      'Работа на трёх языках',
-      'Межкультурная работа',
-      'Международные управленческие команды',
-    ],
-    languages: ['RU', 'EN', 'FR'],
     imageAlt:
       'Международная управленческая команда — профессионалы разных культурных контекстов',
   },
   en: {
     meta: { id: 'international' },
-    headline: 'International experience across cultural contexts',
+    headline: 'Working with international teams',
     body: [
-      'RADAR EXECUTIVE works with leaders across cultures and across the world. We run sessions in three languages: Russian, English, and French.',
-      'Our projects span Latin America, the CIS, MENA, and Southeast Asia. We work with multicultural and distributed teams. International work, to us, means hearing the context and turning differences into a synergy.',
+      'We run workshops in Russian, English and French.',
+      'Our projects span Latin America, the CIS, the Middle East and North Africa, and Southeast Asia. Before a workshop, we clarify which decisions local managers can make and which need head office approval.',
     ],
-    tags: ['Work in three languages', 'Cross-cultural work', 'International management teams'],
-    languages: ['RU', 'EN', 'FR'],
     imageAlt: 'International management team — professionals from different cultural contexts',
   },
 };

@@ -39,14 +39,13 @@ export const svoWorkplaceProgram: Record<Locale, ForumProgram> = {
       {
         heading: 'Зачем эта программа',
         body: [
-          'На рынке есть либо отдельные ESG-блоки, либо программы для самих участников СВО и специалистов занятости. Управленческого продукта — как именно руководителю организовать рабочее пространство, распределение задач, цифровую среду и психологический климат коллектива — почти нет.',
-          'Программа занимает эту нишу: учит действующих директоров и HR системно интегрировать участников СВО и людей с инвалидностью в корпоративную среду, а не только «включать тему» в повестку.',
+          'Когда сотрудник возвращается к работе после службы, руководителю нужно проверить рабочее место, распределение задач и доступность цифровых инструментов. Именно эти вопросы разбирают участники.',
         ],
       },
       {
         heading: 'Цель',
         body: [
-          'Дать руководителям корпоративного сектора комплексный подход, видение и инструменты для проектирования доступной социальной и рабочей среды — с модулями по доступности, доступному контенту, цифровой поддержке и психологической адаптации.',
+          'Руководитель сможет проверить доступность рабочего места, внутренних материалов и цифровых сервисов и составить план изменений с учётом адаптации сотрудника.',
         ],
       },
       {
@@ -63,14 +62,14 @@ export const svoWorkplaceProgram: Record<Locale, ForumProgram> = {
         body: [
           'Аудит текущих возможностей и ограничений предприятия.',
           'Рабочую карту — персональный план действий руководителя (в т.ч. горизонт 30/60/90).',
-          'Обученную управленческую команду и HR-контур.',
+          'Руководители и HR-специалисты пройдут обучение вместе.',
           'Сопровождение внедрения после лаборатории.',
         ],
       },
       {
         heading: 'Формат 1. Выездная лаборатория инклюзивных пространств',
         body: [
-          'Выездной продукт на площадке заказчика: обучение переносится в живую среду решений — в конкретные пространства, маршруты, команды и сервисные сценарии компании.',
+          'Лаборатория проходит на площадке заказчика. Участники осматривают рабочие места, проходят маршрутом сотрудника и разбирают, где в обычной смене возникают препятствия.',
           'Этап 1 (2 недели) — подготовка и аудит: пространство, процессы, цифровые инструменты, готовность команды.',
           'Этап 2 (7 дней) — 5 дней интенсива по управленческим моделям + 2 дня стратегической сессии со сборкой рабочей карты.',
           'Этап 3 (1 месяц) — сопровождение внедрения рабочей карты.',
@@ -78,7 +77,7 @@ export const svoWorkplaceProgram: Record<Locale, ForumProgram> = {
         ],
       },
       {
-        heading: 'Архитектура 7-дневной лаборатории',
+        heading: 'Программа лаборатории по дням',
         body: [
           'День 1 — новая управленческая реальность.',
           'День 2 — инклюзивное пространство: аудит и проектирование.',
@@ -86,7 +85,7 @@ export const svoWorkplaceProgram: Record<Locale, ForumProgram> = {
           'День 4 — инклюзивный сервис и отраслевые кейсы.',
           'День 5 — управленческие решения и модели внедрения.',
           'День 6 — стратегическая сессия на площадке.',
-          'День 7 — сборка плана внедрения.',
+          'День 7. Участники составляют план изменений для своей площадки.',
         ],
       },
       {
@@ -133,7 +132,7 @@ export const svoWorkplaceProgram: Record<Locale, ForumProgram> = {
           'Особенности адаптации ветеранов СВО: стресс, травматический опыт, семейная динамика',
           'Психологическая безопасность: принципы, язык, правила обратной связи',
           'Конфликты и стигма: профилактика, вмешательство, медиация',
-          'Профилактика выгорания у руководителей и HR. Маршрутизация к специалистам',
+          'Профилактика выгорания у руководителей и HR. Когда и как обратиться к профильному специалисту.',
         ],
       },
       {
@@ -152,7 +151,7 @@ export const svoWorkplaceProgram: Record<Locale, ForumProgram> = {
         title: 'Цифровая поддержка, мониторинг и аналитика',
         hours: '42 часа',
         topics: [
-          'Цифровой контур поддержки сотрудника — от найма до устойчивой работы',
+          'Как цифровые сервисы помогают сотруднику при найме, адаптации и в повседневной работе',
           'Индивидуальные траектории в LMS, CRM и HR-системах',
           'KPI: удержание, вовлечённость, производительность, удовлетворённость, репутация',
           'Отчётность перед государством, корпорацией и общественными советами',
@@ -209,14 +208,13 @@ export const svoWorkplaceProgram: Record<Locale, ForumProgram> = {
       {
         heading: 'Why this program',
         body: [
-          'The market offers either isolated ESG modules or programs for veterans and employment specialists. A management product — how a leader should organize workspace, task allocation, digital tools, and team climate — is almost missing.',
-          'This program fills that gap: it trains sitting directors and HR to integrate veterans and people with disabilities into the corporate environment systemically — not just add the topic to the agenda.',
+          'When an employee returns to work after military service, managers need to review the workplace, job duties and access to digital tools. Participants work through those questions during the programme.',
         ],
       },
       {
         heading: 'Goal',
         body: [
-          'Give corporate leaders a complete approach, vision, and tools for designing accessible social and work environments — covering accessibility, accessible content, digital support, and psychological adaptation.',
+          'Managers learn to assess the accessibility of the workplace, internal materials and digital services, then plan adjustments to support the employee’s return to work.',
         ],
       },
       {
@@ -233,14 +231,14 @@ export const svoWorkplaceProgram: Record<Locale, ForumProgram> = {
         body: [
           'An audit of the company’s current capabilities and constraints.',
           'An action map — a personal leadership plan (including a 30/60/90 horizon).',
-          'A trained management team and HR contour.',
+          'Managers and HR staff will train together.',
           'Implementation support after the lab.',
         ],
       },
       {
         heading: 'Format 1. On-site inclusive spaces lab',
         body: [
-          'An on-site product at the client venue: learning moves into a live decision environment — real spaces, routes, teams, and service scenarios.',
+          'The lab takes place at your site. Participants inspect workstations, follow an employee’s route and identify obstacles during a typical shift.',
           'Stage 1 (2 weeks) — preparation and audit: space, processes, digital tools, team readiness.',
           'Stage 2 (7 days) — 5 intensive days on management models + 2 strategy-session days to build the action map.',
           'Stage 3 (1 month) — implementation support for the action map.',
@@ -248,7 +246,7 @@ export const svoWorkplaceProgram: Record<Locale, ForumProgram> = {
         ],
       },
       {
-        heading: '7-day lab architecture',
+        heading: 'The seven-day lab schedule',
         body: [
           'Day 1 — the new management reality.',
           'Day 2 — inclusive space: audit and design.',
@@ -256,7 +254,7 @@ export const svoWorkplaceProgram: Record<Locale, ForumProgram> = {
           'Day 4 — inclusive service and industry cases.',
           'Day 5 — management decisions and implementation models.',
           'Day 6 — strategy session on site.',
-          'Day 7 — assembly of the implementation plan.',
+          'Day 7. Participants prepare a plan for changes at their site.',
         ],
       },
       {
@@ -303,7 +301,7 @@ export const svoWorkplaceProgram: Record<Locale, ForumProgram> = {
           'Veteran adaptation: stress, traumatic experience, family dynamics',
           'Psychological safety: principles, language, feedback rules',
           'Conflict and stigma: prevention, intervention, mediation',
-          'Burnout prevention for leaders and HR. Routing to specialists',
+          'Burnout prevention for managers and HR staff. When and how to seek specialist support.',
         ],
       },
       {
@@ -322,7 +320,7 @@ export const svoWorkplaceProgram: Record<Locale, ForumProgram> = {
         title: 'Digital support, monitoring, and analytics',
         hours: '42 hours',
         topics: [
-          'Digital support contour — from hiring to sustained work',
+          'How digital tools support employees during recruitment, onboarding and day-to-day work',
           'Individual pathways in LMS, CRM, and HR systems',
           'KPIs: retention, engagement, productivity, satisfaction, reputation',
           'Reporting to the state, the corporation, and public boards',

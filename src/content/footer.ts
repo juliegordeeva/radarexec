@@ -40,7 +40,7 @@ export const footerContent: Record<Locale, FooterContent> = {
         ],
       },
     ],
-    legal: 'Конфиденциальная работа с управленческими задачами высокого значения.',
+    legal: '',
   },
   en: {
     brand: 'RADAR EXECUTIVE',
@@ -59,8 +59,8 @@ export const footerContent: Record<Locale, FooterContent> = {
       {
         title: 'Documents',
         links: [
-          { label: 'Personal data processing policy', href: PRIVACY_PAGE_URL, external: true },
-          { label: 'Consent to data processing', href: CONSENT_PAGE_URL, external: true },
+          { label: 'Personal data processing policy (in Russian)', href: PRIVACY_PAGE_URL, external: true },
+          { label: 'Consent to data processing (in Russian)', href: CONSENT_PAGE_URL, external: true },
         ],
       },
       {
@@ -72,6 +72,6 @@ export const footerContent: Record<Locale, FooterContent> = {
         ],
       },
     ],
-    legal: 'Confidential work on high-stakes management tasks.',
+    legal: '',
   },
 };

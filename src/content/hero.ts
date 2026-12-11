@@ -16,18 +16,18 @@ export const heroContent: Record<Locale, HeroContent> = {
     headline:
       'Помогаем собственникам и топ-командам принимать согласованные решения в период изменений',
     subheadline:
-      'Помогаем решить, сколько вложить в новое направление, о чём должна договориться топ-команда и как сохранить знания при изменениях. Исследуем рынок и бизнес-модель, ведём стратегические сессии и выстраиваем обучение под задачи конкретных команд.',
-    primaryLabel: 'Обсудить задачу',
-    secondaryLabel: 'Посмотреть примеры',
+      'Проверяем, кто готов купить ваш продукт и сколько будет стоить запуск. На стратегической сессии помогаем директорам договориться, кто за что отвечает. Для сотрудников разрабатываем обучение и базы знаний на примерах из их работы.',
+    primaryLabel: 'Написать бюро',
+    secondaryLabel: 'Открыть инструменты',
     secondaryHref: '#changes',
   },
   en: {
     meta: { id: 'hero' },
     headline: 'We help owners and leadership teams make aligned decisions through change',
     subheadline:
-      'We help leadership teams decide how much to invest in a new market, where to align priorities and how to keep critical knowledge inside the business. We combine market research, business modelling, strategy facilitation and role-specific learning.',
-    primaryLabel: 'Discuss your challenge',
-    secondaryLabel: 'View examples',
+      'We test who will buy your product and what it will cost to launch. In strategy workshops, we help directors agree who will do what. We build training and knowledge bases around the decisions your staff make at work.',
+    primaryLabel: 'Email the bureau',
+    secondaryLabel: 'Explore the tools',
     secondaryHref: '#changes',
   },
 };

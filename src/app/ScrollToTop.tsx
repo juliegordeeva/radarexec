@@ -9,7 +9,7 @@ export function ScrollToTop() {
     if (hash) {
       const id = hash.replace(/^#/, '');
       requestAnimationFrame(() => {
-        document.getElementById(id)?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        document.getElementById(id)?.scrollIntoView({ behavior: 'auto', block: 'start' });
       });
       return;
     }

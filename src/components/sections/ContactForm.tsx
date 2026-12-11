@@ -19,10 +19,6 @@ export function ContactForm() {
           {final.headline}
         </Heading>
         <BodyText className="mt-4 max-w-prose">{final.body}</BodyText>
-        <Heading as="h3" className="mt-10 text-ink">
-          {content.headline}
-        </Heading>
-        <BodyText className="mt-3 max-w-prose">{content.intro}</BodyText>
         <div className="mt-8">
           <EmailCta context="general" theme="light" placement="home-contact" />
         </div>
@@ -37,7 +33,7 @@ export function ContactForm() {
           </a>
           .
         </p>
-        <p className="mt-3 font-sans text-sm text-ink-secondary">{content.microcopy}</p>
+
       </div>
     </Section>
   );

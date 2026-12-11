@@ -3,8 +3,8 @@ import type { CTA, FormatItem, Locale } from './types';
 // Форматы работы бюро. Полный список — на странице «Практики»,
 // подмножество (featuredFormatIds) — на главной.
 
-const discussRu: CTA = { label: 'Обсудить задачу', variant: 'secondary' };
-const discussEn: CTA = { label: 'Discuss your task', variant: 'secondary' };
+const discussRu: CTA = { label: 'Написать об этом формате', variant: 'secondary' };
+const discussEn: CTA = { label: 'Enquire about this format', variant: 'secondary' };
 
 type FormatsContent = {
   meta: { id: string; label: string };
@@ -16,18 +16,18 @@ type FormatsContent = {
 export const formatsContent: Record<Locale, FormatsContent> = {
   ru: {
     meta: { id: 'practices', label: 'Практики' },
-    headline: 'Форматы работы под разные управленческие задачи',
+    headline: 'Как мы работаем с руководителями',
     intro:
-      'Мы не предлагаем универсальную программу. Разбираем ситуацию и собираем формат под задачу, уровень команды и чувствительность вопроса.',
+      'Для спорного решения между подразделениями проводим сессию. Если опыт сосредоточен у одного человека, начинаем с того, как его коллеги находят и проверяют ответы.',
     items: [
       {
         id: 'unified-top-team',
         number: '01',
         title: 'Топ-команда как единый управленческий контур',
         situation:
-          'Сильные руководители тянут в разные стороны: функции защищают свои приоритеты, решения теряют скорость, ответственность уходит в стыки.',
+          'Каждый директор отвечает за свой участок. Когда решение касается двух подразделений, оба ждут, что первый шаг сделает коллега.',
         whatWeDo:
-          'Помогаем топ-команде договориться об общей повестке, ролях, правилах принятия решений и дисциплине исполнения.',
+          'На сессии руководители выбирают общие приоритеты, распределяют полномочия и договариваются, когда проверят исполнение.',
         format: 'Трёхдневная стратегическая сессия',
         forWhom: 'Собственники и топ-команды',
         cta: discussRu,
@@ -37,9 +37,9 @@ export const formatsContent: Record<Locale, FormatsContent> = {
         number: '02',
         title: 'Стратегические модули антикризисной трансформации',
         situation:
-          'Команде нужна не дискуссия, а понятный план: приоритеты, решения, ответственность и следующий цикл действий.',
+          'Команда предложила несколько антикризисных мер. Теперь нужно выбрать первые, назначить ответственных и проверить, хватит ли людей и времени.',
         whatWeDo:
-          'Проектируем и модерируем сессии так, чтобы на выходе был рабочий план от «как есть сейчас» к «как будет лучше».',
+          'Помогаем выбрать первые действия и записать сроки. На сверке руководители сопоставляют план с фактической нагрузкой и решают, что изменить.',
         format: 'Двухнедельные стратегические модули',
         forWhom: 'Собственники, директора, топ-команды',
         cta: discussRu,
@@ -49,9 +49,9 @@ export const formatsContent: Record<Locale, FormatsContent> = {
         number: '03',
         title: 'Оценка систем управления знаниями',
         situation:
-          'Критические знания, методологии и практики держатся на отдельных людях и уходят вместе с ними.',
+          'Сотрудники обращаются за одним и тем же ответом к одному эксперту. Если он в отпуске, работа останавливается.',
         whatWeDo:
-          'Диагностируем, как компания сохраняет и передаёт экспертизу, и показываем, что нужно закрепить в системе.',
+          'За 30 дней проверим, как сотрудники ищут инструкции и кто умеет разбирать исключения. Предложим, что записать в базе и чему нужно научить коллег.',
         format: 'Тридцатидневная диагностика',
         forWhom: 'Компании, которые теряют экспертизу',
         cta: discussRu,
@@ -61,9 +61,9 @@ export const formatsContent: Record<Locale, FormatsContent> = {
         number: '04',
         title: 'Перераспределённые команды после реструктуризации',
         situation:
-          'После сокращений и слияний руководители управляют командами, которые стали больше, сложнее и разнороднее.',
+          'После слияния у руководителя больше сотрудников. У двух прежних команд разные правила согласования одной и той же работы.',
         whatWeDo:
-          'Помогаем восстановить координацию: ясность ролей, новые правила коммуникации и бережную работу с нагрузкой.',
+          'Разбираем, какие задачи перешли между отделами, кто подтверждает результат и у кого стало слишком много работы. Вместе с руководителем меняем порядок передачи задач.',
         format: 'Практический курс',
         forWhom: 'Руководители изменившихся команд',
         cta: discussRu,
@@ -73,9 +73,9 @@ export const formatsContent: Record<Locale, FormatsContent> = {
         number: '05',
         title: 'Мультипоколенческие команды',
         situation:
-          'В одной команде — разные ожидания от руководителя, разная скорость коммуникации и разное отношение к автономии и технологиям.',
+          'Один сотрудник считает задачу переданной после сообщения в чате. Коллега ждёт личного подтверждения. Из-за этого оба теряют время.',
         whatWeDo:
-          'Под руководством коуча (ICF) переводим различия в согласованные правила совместной работы.',
+          'Коуч (ICF) разбирает с командой спорный случай. Участники договариваются, кто передаёт задачу, как коллега подтверждает приём и когда нужен руководитель.',
         format: 'Обучающий корпоративный проект',
         forWhom: 'Смешанные по возрасту команды',
         cta: discussRu,
@@ -84,9 +84,9 @@ export const formatsContent: Record<Locale, FormatsContent> = {
         id: 'radar-races',
         number: '06',
         title: 'ГОНКИ РАДАР (RADAR Races) + стратегическая сессия',
-        situation: 'На словах команда описывает себя правильно, но под давлением действует иначе.',
+        situation: 'У команды есть привычные правила. Во время гонки видно, какие из них участники используют, когда времени мало.',
         whatWeDo:
-          'День 1 — гоночная среда как живая модель поведения под давлением. День 2 — стратегическая сессия «как есть — как будет лучше».',
+          'В первый день наблюдаем, кто принимает решение в гонке и как передаёт его команде. На следующий день участники разбирают один эпизод и договариваются, какое правило изменят в работе.',
         format: 'Двухдневный формат',
         forWhom: 'Лидеры и топ-команды',
         cta: { label: 'Запросить формат ГОНКИ РАДАР', variant: 'secondary' },
@@ -95,18 +95,18 @@ export const formatsContent: Record<Locale, FormatsContent> = {
   },
   en: {
     meta: { id: 'practices', label: 'Practices' },
-    headline: 'Formats for different management challenges',
+    headline: 'Ways to work with us',
     intro:
-      'We don’t offer a one-size-fits-all program. We work through the situation and assemble a format that fits the task, the team’s level, and the sensitivity of the issue.',
+      'When departments disagree on a decision, we bring them together for a workshop. When only one person knows how to handle a problem, we start by checking how colleagues find and verify answers.',
     items: [
       {
         id: 'unified-top-team',
         number: '01',
         title: 'A leadership team that works as one',
         situation:
-          'Strong leaders pull in different directions: functions defend their own priorities, decisions lose speed, and accountability falls through the cracks.',
+          'Each director is responsible for one function. When a decision involves two departments, each waits for the other to act.',
         whatWeDo:
-          'We help the leadership team align on a shared agenda, roles, decision-making rules, and delivery discipline.',
+          'In the workshop, directors agree on priorities, decide who has authority to act and set a date to review progress.',
         format: 'Three-day strategy session',
         forWhom: 'Owners and leadership teams',
         cta: discussEn,
@@ -116,9 +116,9 @@ export const formatsContent: Record<Locale, FormatsContent> = {
         number: '02',
         title: 'Strategic modules for turnaround and transformation',
         situation:
-          'The team needs more than a discussion — it needs a clear plan: priorities, decisions, accountability, and the next cycle of action.',
+          'The team has proposed several turnaround measures. It now needs to decide which come first, who will lead them and whether there is enough time and staff.',
         whatWeDo:
-          'We design and facilitate the sessions so the outcome is a working plan — from “where we are now” to “where we need to be”.',
+          'We help the team choose its first actions and set deadlines. At the review, directors compare the plan with the actual workload and decide what to change.',
         format: 'Two-week strategic modules',
         forWhom: 'Owners, directors, leadership teams',
         cta: discussEn,
@@ -128,9 +128,9 @@ export const formatsContent: Record<Locale, FormatsContent> = {
         number: '03',
         title: 'Assessing knowledge management systems',
         situation:
-          'Critical knowledge, methods, and practices depend on individuals and leave with them.',
+          'Colleagues rely on the same expert for an answer. When that person is away, the work stops.',
         whatWeDo:
-          'We assess how the company retains and transfers expertise and show what needs to be secured within the system.',
+          'Over 30 days, we check how staff find instructions and who can handle exceptions. We recommend what to document and what colleagues need to practise.',
         format: 'Thirty-day assessment',
         forWhom: 'Companies losing expertise',
         cta: discussEn,
@@ -140,9 +140,9 @@ export const formatsContent: Record<Locale, FormatsContent> = {
         number: '04',
         title: 'Redistributed teams after restructuring',
         situation:
-          'After layoffs and mergers, leaders manage teams that have grown larger, more complex, and less homogeneous.',
+          'After a merger, a manager has more people to lead. The former teams still use different approval rules for the same work.',
         whatWeDo:
-          'We help restore coordination: clear roles, new communication rules, and careful management of workload.',
+          'We trace which tasks have moved between teams, who approves the work and where people are overloaded. We help the manager revise the handover.',
         format: 'Applied course',
         forWhom: 'Leaders of reshaped teams',
         cta: discussEn,
@@ -152,9 +152,9 @@ export const formatsContent: Record<Locale, FormatsContent> = {
         number: '05',
         title: 'Multigenerational teams',
         situation:
-          'One team holds different expectations of a manager, different communication speeds, and different attitudes to autonomy and technology.',
+          'One colleague thinks a chat message completes a handover. The other is waiting for confirmation. Both lose time.',
         whatWeDo:
-          'Guided by an ICF coach, we turn these differences into agreed rules for working together.',
+          'An ICF coach helps the team review a disputed handover. Colleagues agree who passes on the work, how the recipient confirms it and when to involve a manager.',
         format: 'Corporate learning project',
         forWhom: 'Age-diverse teams',
         cta: discussEn,
@@ -164,9 +164,9 @@ export const formatsContent: Record<Locale, FormatsContent> = {
         number: '06',
         title: 'RADAR Races + strategy session',
         situation:
-          'On paper a team describes itself accurately, but under pressure it behaves differently.',
+          'Teams have established ways of making decisions. A race shows which ones they use under time pressure.',
         whatWeDo:
-          'Day 1 — a racing environment as a live model of behavior under pressure. Day 2 — a strategy session, “as it is now — as it should be”.',
+          'On day one, we observe who makes decisions during the race and how the team hears about them. On day two, participants review one incident and agree on a rule to change at work.',
         format: 'Two-day format',
         forWhom: 'Leaders and leadership teams',
         cta: { label: 'Request the RADAR Races format', variant: 'secondary' },
@@ -191,58 +191,58 @@ export const formatCatalogExtras: Record<
   'unified-top-team': {
     ru: {
       example:
-        'Записка до встречи: позиции продаж и операций, спорный вопрос, кто уполномочен его решить.',
-      serviceAnchor: '/practices/strategy-facilitation/#preparation',
+        'Что важно продажам и операциям, чем они обоснуют свои позиции и кто вправе решить спор.',
+      serviceAnchor: '/practices/strategy-facilitation/#interest-matrix',
     },
     en: {
       example:
-        'Pre-meeting brief: sales and operations positions, the contested question, who is authorised to decide.',
-      serviceAnchor: '/practices/strategy-facilitation/#preparation',
+        'What sales and operations need, the evidence each will bring and who can settle the disagreement.',
+      serviceAnchor: '/practices/strategy-facilitation/#interest-matrix',
     },
   },
   'strategic-sessions': {
     ru: {
       example:
-        'Одна инициатива, фактическая нагрузка и то, что руководители изменили на первой сверке.',
-      serviceAnchor: '/practices/strategy-facilitation/#example',
+        'Директора сравнивают план с загрузкой сотрудников и решают, что отложить.',
+      serviceAnchor: '/practices/strategy-facilitation/#review-dashboard',
     },
     en: {
       example:
-        'One initiative, actual load, and what leaders changed at the first review.',
-      serviceAnchor: '/practices/strategy-facilitation/#example',
+        'Directors compare the plan with staff capacity and decide what to defer.',
+      serviceAnchor: '/practices/strategy-facilitation/#review-dashboard',
     },
   },
   'knowledge-management': {
     ru: {
       example:
         'Два повода: поиск утверждённого ответа и зависимость от конкретного человека. Что можно заказать после диагностики.',
-      serviceAnchor: '/practices/knowledge-management/#diagnostics',
+      serviceAnchor: '/practices/knowledge-management/#answer-card',
     },
     en: {
       example:
         'Two triggers: finding an approved answer and dependency on one person. What to commission after diagnosis.',
-      serviceAnchor: '/practices/knowledge-management/#diagnostics',
+      serviceAnchor: '/practices/knowledge-management/#answer-card',
     },
   },
   'redistributed-teams': {
     ru: {
       example:
-        'Один процесс: кому передали полномочие и на каком рабочем запросе проверили новый порядок.',
+        'На запросе клиента проверим, какой отдел отвечает и кто может согласовать исключение.',
       serviceAnchor: '/practices/employee-onboarding/#team-route',
     },
     en: {
       example:
-        'One process: who received authority and which live request tested the new order.',
+        'Use a customer request to check which team responds and who can approve an exception.',
       serviceAnchor: '/practices/employee-onboarding/#team-route',
     },
   },
   'multigen-teams': {
     ru: {
-      example: 'Одно разногласие при передаче задачи, принятое правило и способ его проверить.',
+      example: 'Две команды по-разному понимают, когда задача передана. Согласуем правило и проверим его на следующем запросе.',
       serviceAnchor: '/practices/employee-onboarding/#internal-learning',
     },
     en: {
-      example: 'One disagreement when handing over a task, the agreed rule, and how it is checked.',
+      example: 'Two teams disagree on when a handover is complete. Agree a rule and test it on the next request.',
       serviceAnchor: '/practices/employee-onboarding/#internal-learning',
     },
   },
@@ -267,15 +267,15 @@ export const featuredFormatOutcomes: Record<string, Record<Locale, string>> = {
     en: 'Shared agenda, roles and decision rules for the leadership team.',
   },
   'strategic-sessions': {
-    ru: 'Рабочий план от «как есть» к «как будет лучше».',
-    en: 'A working plan from “as is” to “as it should be”.',
+    ru: 'Что изменить первым, кто за это отвечает и когда директора проверят результат.',
+    en: 'What comes first, who will do it and when the directors will review progress.',
   },
   'redistributed-teams': {
-    ru: 'Новые правила координации после реструктуризации.',
-    en: 'New coordination rules after restructuring.',
+    ru: 'Кто принимает работу, которую раньше выполнял другой отдел.',
+    en: 'Who signs off work that used to belong to another department.',
   },
   'radar-races': {
-    ru: 'Поведение под давлением и пересмотр правила решений.',
-    en: 'Behaviour under pressure and a revised decision rule.',
+    ru: 'В гонке видно, кто решает, когда времени мало. На следующий день команда разбирает этот эпизод.',
+    en: 'The race shows who makes a call under time pressure. The team reviews that moment the next day.',
   },
 };

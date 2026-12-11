@@ -32,18 +32,7 @@ export function InternationalFlexibility() {
               loading="lazy"
             />
           </div>
-          <div className="flex gap-6 font-display text-3xl text-accent">
-            {c.languages.map((lang) => (
-              <span key={lang}>{lang}</span>
-            ))}
-          </div>
-          <ul className="flex flex-wrap gap-x-6 gap-y-2">
-            {c.tags.map((tag) => (
-              <li key={tag} className="font-sans text-sm text-ink-secondary">
-                {tag}
-              </li>
-            ))}
-          </ul>
+
         </div>
       </div>
     </Section>
