@@ -182,3 +182,100 @@ export const featuredFormatIds = [
   'redistributed-teams',
   'radar-races',
 ];
+
+/** Предметный пример и якорь на странице услуги (аудит 11.12). */
+export const formatCatalogExtras: Record<
+  string,
+  Record<Locale, { example: string; serviceAnchor: string }>
+> = {
+  'unified-top-team': {
+    ru: {
+      example:
+        'Записка до встречи: позиции продаж и операций, спорный вопрос, кто уполномочен его решить.',
+      serviceAnchor: '/practices/strategy-facilitation/#preparation',
+    },
+    en: {
+      example:
+        'Pre-meeting brief: sales and operations positions, the contested question, who is authorised to decide.',
+      serviceAnchor: '/practices/strategy-facilitation/#preparation',
+    },
+  },
+  'strategic-sessions': {
+    ru: {
+      example:
+        'Одна инициатива, фактическая нагрузка и то, что руководители изменили на первой сверке.',
+      serviceAnchor: '/practices/strategy-facilitation/#example',
+    },
+    en: {
+      example:
+        'One initiative, actual load, and what leaders changed at the first review.',
+      serviceAnchor: '/practices/strategy-facilitation/#example',
+    },
+  },
+  'knowledge-management': {
+    ru: {
+      example:
+        'Два повода: поиск утверждённого ответа и зависимость от конкретного человека. Что можно заказать после диагностики.',
+      serviceAnchor: '/practices/knowledge-management/#diagnostics',
+    },
+    en: {
+      example:
+        'Two triggers: finding an approved answer and dependency on one person. What to commission after diagnosis.',
+      serviceAnchor: '/practices/knowledge-management/#diagnostics',
+    },
+  },
+  'redistributed-teams': {
+    ru: {
+      example:
+        'Один процесс: кому передали полномочие и на каком рабочем запросе проверили новый порядок.',
+      serviceAnchor: '/practices/employee-onboarding/#team-route',
+    },
+    en: {
+      example:
+        'One process: who received authority and which live request tested the new order.',
+      serviceAnchor: '/practices/employee-onboarding/#team-route',
+    },
+  },
+  'multigen-teams': {
+    ru: {
+      example: 'Одно разногласие при передаче задачи, принятое правило и способ его проверить.',
+      serviceAnchor: '/practices/employee-onboarding/#internal-learning',
+    },
+    en: {
+      example: 'One disagreement when handing over a task, the agreed rule, and how it is checked.',
+      serviceAnchor: '/practices/employee-onboarding/#internal-learning',
+    },
+  },
+  'radar-races': {
+    ru: {
+      example:
+        'День 1 — наблюдение под давлением. День 2 — какое правило принятия решений команда пересмотрела.',
+      serviceAnchor: '/practices/strategy-facilitation/#preparation',
+    },
+    en: {
+      example:
+        'Day 1 — observation under pressure. Day 2 — which decision rule the team revised.',
+      serviceAnchor: '/practices/strategy-facilitation/#preparation',
+    },
+  },
+};
+
+/** Короткая фраза о результате для главной (без номеров). */
+export const featuredFormatOutcomes: Record<string, Record<Locale, string>> = {
+  'unified-top-team': {
+    ru: 'Общая повестка, роли и правила решений для топ-команды.',
+    en: 'Shared agenda, roles and decision rules for the leadership team.',
+  },
+  'strategic-sessions': {
+    ru: 'Рабочий план от «как есть» к «как будет лучше».',
+    en: 'A working plan from “as is” to “as it should be”.',
+  },
+  'redistributed-teams': {
+    ru: 'Новые правила координации после реструктуризации.',
+    en: 'New coordination rules after restructuring.',
+  },
+  'radar-races': {
+    ru: 'Поведение под давлением и пересмотр правила решений.',
+    en: 'Behaviour under pressure and a revised decision rule.',
+  },
+};

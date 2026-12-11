@@ -2,48 +2,25 @@ import { howWeWorkContent } from '@/content/howWeWork';
 import { useLocale } from '@/i18n';
 import { Section } from '@/components/ui/Section';
 import { Heading, BodyText } from '@/components/ui/Typography';
-import { ThinLine } from '@/components/ui/ThinLine';
-import { Reveal } from '@/components/ui/Reveal';
-import { useInView } from '@/hooks/useInView';
-import { EmailCta } from '@/components/ui/EmailCta';
 
 export function Process() {
-  const { ref, isInView } = useInView<HTMLDivElement>();
   const c = howWeWorkContent[useLocale()];
 
   return (
     <Section id={c.meta.id} theme="light" label={c.meta.label}>
-      <div ref={ref}>
-        <Reveal visible={isInView}>
-          <Heading as="h2" className="max-w-2xl">
-            {c.headline}
-          </Heading>
-        </Reveal>
-        <Reveal visible={isInView} delay={100}>
-          <BodyText className="mt-6 max-w-2xl text-graphite-deep/70">{c.body}</BodyText>
-        </Reveal>
+      <Heading as="h2" className="max-w-2xl text-ink">
+        {c.headline}
+      </Heading>
+      <BodyText className="mt-5 max-w-prose">{c.body}</BodyText>
 
-        <ol className="mt-12 grid gap-8 md:grid-cols-2 lg:grid-cols-4">
-          {c.steps.map((step, i) => (
-            <Reveal key={step.number} visible={isInView} delay={i * 80}>
-              <li>
-                <span className="font-mono text-label text-champagne-deep">{step.number}</span>
-                <ThinLine className="mt-3" animate visible={isInView} />
-                <h3 className="mt-4 font-display text-subheadline-mobile font-medium text-graphite-deep">
-                  {step.title}
-                </h3>
-                <p className="mt-2 font-sans text-body-mobile text-graphite-deep/70">
-                  {step.description}
-                </p>
-              </li>
-            </Reveal>
-          ))}
-        </ol>
-
-        <Reveal visible={isInView} delay={200} className="mt-12">
-          <EmailCta context="general" theme="light" placement="how-we-work" />
-        </Reveal>
-      </div>
+      <ol className="mt-12 grid list-none gap-8 md:grid-cols-2 lg:grid-cols-4">
+        {c.steps.map((step) => (
+          <li key={step.number} className="border-t border-line pt-4">
+            <h3 className="font-display text-subheadline-mobile font-medium text-ink">{step.title}</h3>
+            <p className="mt-2 font-sans text-body-mobile text-ink-secondary">{step.description}</p>
+          </li>
+        ))}
+      </ol>
     </Section>
   );
 }

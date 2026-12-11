@@ -3,6 +3,7 @@ import { CONTACT_EMAIL } from '@/lib/contact';
 import { buildMailto, emailUi, type EmailContext } from '@/content/emailCta';
 import { useLocale } from '@/i18n';
 import { Button } from '@/components/ui/Button';
+import { trackEvent } from '@/lib/analytics';
 import { cn } from '@/lib/utils';
 
 type EmailCtaProps = {
@@ -15,12 +16,12 @@ type EmailCtaProps = {
   placement?: string;
 };
 
-/** Почтовый путь по ТЗ: mailto + копируемый адрес, без имитации «заявка отправлена». */
+/** Mailto + копируемый адрес; без имитации «заявка отправлена». */
 export function EmailCta({
   context = 'general',
   label,
   subjectOverride,
-  theme = 'dark',
+  theme = 'light',
   className,
   showAddress = true,
   placement,
@@ -28,6 +29,7 @@ export function EmailCta({
   const locale = useLocale();
   const ui = emailUi[locale];
   const [copied, setCopied] = useState(false);
+  const [copyFailed, setCopyFailed] = useState(false);
   const href = buildMailto(locale, context, subjectOverride);
   const buttonLabel = label ?? ui.write;
 
@@ -35,12 +37,16 @@ export function EmailCta({
     try {
       await navigator.clipboard.writeText(CONTACT_EMAIL);
       setCopied(true);
+      setCopyFailed(false);
       window.setTimeout(() => setCopied(false), 2000);
-      if (placement && typeof window !== 'undefined' && 'ym' in window) {
-        // optional analytics hook — no PII
-      }
+      trackEvent('email_copy', {
+        service_id: context,
+        lang: locale,
+        placement: placement ?? 'email-cta',
+      });
     } catch {
       setCopied(false);
+      setCopyFailed(true);
     }
   };
 
@@ -52,6 +58,13 @@ export function EmailCta({
         href={href}
         data-email-context={context}
         data-placement={placement}
+        onClick={() =>
+          trackEvent('email_click', {
+            service_id: context,
+            lang: locale,
+            placement: placement ?? 'email-cta',
+          })
+        }
       >
         {buttonLabel}
       </Button>
@@ -59,33 +72,32 @@ export function EmailCta({
         <div className="flex flex-wrap items-center gap-3">
           <a
             href={href}
-            className={cn(
-              'font-mono text-sm underline-offset-2 hover:underline',
-              theme === 'dark' ? 'text-stone-light' : 'text-graphite-deep/80',
-            )}
+            className="font-sans text-sm text-ink-secondary underline-offset-2 hover:underline"
+            onClick={() =>
+              trackEvent('email_click', {
+                service_id: context,
+                lang: locale,
+                placement: `${placement ?? 'email-cta'}-address`,
+              })
+            }
           >
             {CONTACT_EMAIL}
           </a>
           <button
             type="button"
             onClick={handleCopy}
-            className={cn(
-              'font-mono text-xs uppercase tracking-[0.12em] transition-colors',
-              theme === 'dark' ? 'text-champagne hover:text-ivory' : 'text-champagne-deep hover:text-graphite-deep',
-            )}
+            className="min-h-[44px] font-sans text-sm font-semibold text-accent transition-colors duration-hover hover:text-accent-deep"
           >
             {copied ? ui.copied : ui.copy}
           </button>
         </div>
       )}
-      <p
-        className={cn(
-          'font-sans text-sm',
-          theme === 'dark' ? 'text-stone' : 'text-graphite-deep/60',
-        )}
-      >
-        {ui.hint}
-      </p>
+      {copyFailed && (
+        <p className="font-sans text-sm text-ink-secondary">
+          {locale === 'ru' ? 'Выделите и скопируйте адрес' : 'Select and copy the address'}
+        </p>
+      )}
+      <p className="font-sans text-sm text-ink-secondary">{ui.hint}</p>
     </div>
   );
 }

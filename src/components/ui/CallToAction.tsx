@@ -1,27 +1,24 @@
 import { Container } from './Container';
 import { Heading, BodyText } from './Typography';
 import { EmailCta } from './EmailCta';
-import { ui } from '@/content/ui';
-import { useLocale } from '@/i18n';
 
 interface CallToActionProps {
   title: string;
-  text?: string;
-  buttonLabel?: string;
+  text: string;
+  label?: string;
 }
 
-export function CallToAction({ title, text, buttonLabel }: CallToActionProps) {
-  const locale = useLocale();
-  const label = buttonLabel ?? ui[locale].headerCta;
-
+export function CallToAction({ title, text, label }: CallToActionProps) {
   return (
-    <section className="bg-graphite-deep py-section-y-sm text-ivory md:py-section-y-md">
-      <Container className="flex flex-col items-start gap-8">
-        <Heading as="h2" className="max-w-2xl text-ivory">
+    <section className="border-t border-line bg-paper py-section-y-sm md:py-section-y-md">
+      <Container>
+        <Heading as="h2" className="max-w-2xl text-ink">
           {title}
         </Heading>
-        {text && <BodyText className="max-w-2xl text-stone-light">{text}</BodyText>}
-        <EmailCta context="general" label={label} theme="dark" placement="call-to-action" />
+        <BodyText className="mt-4 max-w-prose">{text}</BodyText>
+        <div className="mt-8">
+          <EmailCta context="general" label={label} theme="light" placement="call-to-action" />
+        </div>
       </Container>
     </section>
   );

@@ -26,8 +26,8 @@ export const ui: Record<Locale, UiStrings> = {
     openMenu: 'Открыть меню',
     closeMenu: 'Закрыть меню',
     languageSwitchAria: 'Выбор языка',
-    viewAllPractices: 'Все форматы и практики →',
-    viewAllExperts: 'Все эксперты →',
+    viewAllPractices: 'Все шесть форматов',
+    viewAllExperts: 'Все эксперты',
     featuredFormatsLabel: 'Форматы',
     breadcrumbHome: 'Главная',
     notFound: {
@@ -43,8 +43,8 @@ export const ui: Record<Locale, UiStrings> = {
     openMenu: 'Open menu',
     closeMenu: 'Close menu',
     languageSwitchAria: 'Language selection',
-    viewAllPractices: 'All practices and formats →',
-    viewAllExperts: 'All experts →',
+    viewAllPractices: 'All six formats',
+    viewAllExperts: 'All experts',
     featuredFormatsLabel: 'Formats',
     breadcrumbHome: 'Home',
     notFound: {

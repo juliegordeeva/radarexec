@@ -15,12 +15,14 @@ export function ExpertCard({ expert }: ExpertCardProps) {
   const t = labels[useLocale()];
 
   return (
-    <article className="flex h-full flex-col border border-champagne/20 bg-ivory-soft">
+    <article className="flex h-full flex-col border-b border-line pb-8">
       {expert.photo && (
-        <div className="aspect-[4/3] w-full overflow-hidden bg-taupe/10">
+        <div className="aspect-[4/3] w-full overflow-hidden border border-line bg-paper-surface">
           <img
             src={assetUrl(expert.photo)}
             alt={`${expert.name} — ${expert.specialization}`}
+            width={480}
+            height={360}
             className="h-full w-full object-cover"
             style={{ objectPosition: expert.photoPosition ?? 'top' }}
             loading="lazy"
@@ -28,34 +30,24 @@ export function ExpertCard({ expert }: ExpertCardProps) {
         </div>
       )}
 
-      <div className="flex flex-1 flex-col p-6">
-        <h3 className="font-display text-subheadline-mobile font-medium text-graphite-deep">
-          {expert.name}
-        </h3>
-        <p className="mt-1 font-mono text-label uppercase tracking-[0.12em] text-champagne-deep">
-          {expert.role}
-        </p>
-        <p className="mt-3 font-sans text-body-mobile text-graphite-deep/80">
-          {expert.specialization}
-        </p>
+      <div className="flex flex-1 flex-col pt-5">
+        <h3 className="font-display text-subheadline-mobile font-medium text-ink">{expert.name}</h3>
+        <p className="mt-1 font-sans text-sm font-semibold text-accent">{expert.role}</p>
+        <p className="mt-3 font-sans text-body-mobile text-ink-secondary">{expert.specialization}</p>
 
         {expert.education && (
           <div className="mt-5">
-            <p className="font-mono text-label uppercase tracking-[0.12em] text-stone">
-              {t.education}
-            </p>
-            <p className="mt-1 font-sans text-sm text-graphite-deep/75">{expert.education}</p>
+            <p className="font-sans text-sm font-semibold text-ink">{t.education}</p>
+            <p className="mt-1 font-sans text-sm text-ink-secondary">{expert.education}</p>
           </div>
         )}
 
         {expert.experience && expert.experience.length > 0 && (
           <div className="mt-5">
-            <p className="font-mono text-label uppercase tracking-[0.12em] text-stone">
-              {t.experience}
-            </p>
+            <p className="font-sans text-sm font-semibold text-ink">{t.experience}</p>
             <ul className="mt-1 space-y-1.5">
-              {expert.experience.map((item, i) => (
-                <li key={i} className="font-sans text-sm text-graphite-deep/75">
+              {expert.experience.map((item) => (
+                <li key={item} className="font-sans text-sm text-ink-secondary">
                   {item}
                 </li>
               ))}

@@ -1,4 +1,4 @@
-import { Navigate, useParams } from 'react-router-dom';
+import { Link, Navigate, useParams } from 'react-router-dom';
 import { Seo } from '@/app/Seo';
 import { forumProgramsContent, getForumProgram } from '@/content/forumPrograms';
 import { primaryNav } from '@/content/navigation';
@@ -16,11 +16,15 @@ const copy = {
     ctaTitle: 'Обсудим программу подробнее',
     ctaText:
       'Напишите, для какой администрации или команды нужна программа — ответим с предложением формата и адаптации УТП.',
+    miniMbaChain: 'Цепочка: вопрос бизнеса → расчёт → защищаемое решение.',
+    miniMbaLink: 'К исследованию рынка и бизнес-моделированию',
   },
   en: {
     ctaTitle: 'Let’s discuss the program',
     ctaText:
       'Tell us which administration or team needs the program — we’ll reply with a format proposal and curriculum adaptation.',
+    miniMbaChain: 'Chain: business question → calculation → defendable decision.',
+    miniMbaLink: 'Market research and business modelling',
   },
 } as const;
 
@@ -33,7 +37,7 @@ export function ForumProgramPage() {
   const t = copy[locale];
 
   if (!program) {
-    return <Navigate to={localizedTo('/forum-programs', locale)} replace />;
+    return <Navigate to={localizedTo('/forum-programs/', locale)} replace />;
   }
 
   return (
@@ -41,7 +45,7 @@ export function ForumProgramPage() {
       <Seo
         title={`${program.shortTitle} — ${hub.meta.label}`}
         description={program.summary}
-        path={`/forum-programs/${program.slug}`}
+        path={`/forum-programs/${program.slug}/`}
       />
       <PageHero
         label={`${program.number} / ${hub.meta.label}`}
@@ -51,22 +55,20 @@ export function ForumProgramPage() {
         <Breadcrumbs
           items={[
             { label: nav[0].label, to: '/' },
-            { label: hub.meta.label, to: '/forum-programs' },
+            { label: hub.meta.label, to: '/forum-programs/' },
             { label: program.shortTitle },
           ]}
         />
       </PageHero>
 
       {program.facts && program.facts.length > 0 && (
-        <section className="border-b border-ivory/10 bg-graphite-deep pb-12 text-ivory md:pb-16">
+        <section className="border-b border-line bg-paper-surface pb-12 md:pb-16">
           <Container>
             <dl className="grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
               {program.facts.map((fact) => (
                 <div key={fact.label}>
-                  <dt className="font-mono text-label uppercase tracking-[0.14em] text-champagne/70">
-                    {fact.label}
-                  </dt>
-                  <dd className="mt-2 font-sans text-body-mobile text-ivory md:text-body">{fact.value}</dd>
+                  <dt className="font-sans text-sm font-semibold text-accent">{fact.label}</dt>
+                  <dd className="mt-2 font-sans text-body-mobile text-ink md:text-body">{fact.value}</dd>
                 </div>
               ))}
             </dl>
@@ -74,10 +76,24 @@ export function ForumProgramPage() {
         </section>
       )}
 
-      <section className="bg-ivory py-section-y-sm md:py-section-y-md">
+      {program.slug === 'corporate-mini-mba' && (
+        <section className="border-b border-line bg-paper py-8">
+          <Container className="max-w-3xl">
+            <p className="font-sans text-body-mobile text-ink">{t.miniMbaChain}</p>
+            <Link
+              to={localizedTo('/practices/market-research/', locale)}
+              className="mt-3 inline-flex min-h-[44px] items-center font-sans text-sm font-semibold text-accent"
+            >
+              {t.miniMbaLink} →
+            </Link>
+          </Container>
+        </section>
+      )}
+
+      <section className="bg-paper py-section-y-sm md:py-section-y-md">
         <Container className="max-w-3xl">
           {program.status === 'draft' && (
-            <p className="mb-10 border-l-2 border-champagne/50 pl-5 font-mono text-sm uppercase tracking-[0.12em] text-stone">
+            <p className="mb-10 border-l-[3px] border-accent pl-5 font-sans text-sm text-ink-secondary">
               {hub.draftNote}
             </p>
           )}

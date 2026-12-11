@@ -30,16 +30,16 @@ const copy = {
 
 const links = {
   ru: [
-    { label: 'Исследование рынка', to: '/practices/market-research' },
-    { label: 'Стратегические сессии', to: '/practices/strategy-facilitation' },
-    { label: 'Адаптация и обучение', to: '/practices/employee-onboarding' },
-    { label: 'Базы знаний', to: '/practices/knowledge-management' },
+    { label: 'Исследование рынка', to: '/practices/market-research/' },
+    { label: 'Стратегические сессии', to: '/practices/strategy-facilitation/' },
+    { label: 'Адаптация и обучение', to: '/practices/employee-onboarding/' },
+    { label: 'Базы знаний', to: '/practices/knowledge-management/' },
   ],
   en: [
-    { label: 'Market research', to: '/practices/market-research' },
-    { label: 'Strategy facilitation', to: '/practices/strategy-facilitation' },
-    { label: 'Onboarding and learning', to: '/practices/employee-onboarding' },
-    { label: 'Knowledge management', to: '/practices/knowledge-management' },
+    { label: 'Market research', to: '/practices/market-research/' },
+    { label: 'Strategy facilitation', to: '/practices/strategy-facilitation/' },
+    { label: 'Onboarding and learning', to: '/practices/employee-onboarding/' },
+    { label: 'Knowledge management', to: '/practices/knowledge-management/' },
   ],
 } as const;
 
@@ -52,7 +52,7 @@ export function ExpertsPage() {
 
   return (
     <>
-      <Seo title={seo.title} description={seo.description} path="/experts" />
+      <Seo title={seo.title} description={seo.description} path="/experts/" />
       <PageHero title={c.headline} subtitle={c.intro}>
         <Breadcrumbs
           items={[
@@ -62,20 +62,20 @@ export function ExpertsPage() {
         />
       </PageHero>
 
-      <section className="bg-ivory py-section-y-sm md:py-section-y-md">
+      <section className="bg-paper py-section-y-sm md:py-section-y-md">
         <Container>
-          <div className="mb-12 max-w-3xl border-l-2 border-champagne/40 pl-6">
-            <Heading as="h2" className="text-graphite-deep">
+          <div className="mb-12 max-w-3xl border-l-[3px] border-accent pl-6">
+            <Heading as="h2" className="text-ink">
               {t.assemblyTitle}
             </Heading>
-            <BodyText className="mt-4 text-graphite-deep/80">{t.assemblyText}</BodyText>
+            <BodyText className="mt-4">{t.assemblyText}</BodyText>
           </div>
 
-          <div className="mb-12 max-w-3xl border-l-2 border-champagne/25 pl-6">
-            <BodyText className="text-graphite-deep/80">{c.founderNote}</BodyText>
+          <div className="mb-12 max-w-3xl border-l border-line pl-6">
+            <BodyText>{c.founderNote}</BodyText>
           </div>
 
-          <div className="grid gap-8 sm:grid-cols-2 lg:grid-cols-3">
+          <div className="grid gap-10 sm:grid-cols-2 lg:grid-cols-3">
             {c.experts.map((expert) => (
               <ExpertCard key={expert.id} expert={expert} />
             ))}
@@ -91,14 +91,14 @@ export function ExpertsPage() {
         </Container>
       </section>
 
-      <section className="bg-graphite-deep py-section-y-sm text-ivory md:py-section-y-md">
+      <section className="border-t border-line bg-paper py-section-y-sm md:py-section-y-md">
         <Container>
-          <Heading as="h2" className="max-w-2xl text-ivory">
+          <Heading as="h2" className="max-w-2xl text-ink">
             {t.ctaTitle}
           </Heading>
-          <BodyText className="mt-4 max-w-2xl text-stone-light">{t.ctaText}</BodyText>
+          <BodyText className="mt-4 max-w-prose">{t.ctaText}</BodyText>
           <div className="mt-8">
-            <EmailCta context="general" theme="dark" placement="experts" />
+            <EmailCta context="general" theme="light" placement="experts" />
           </div>
         </Container>
       </section>

@@ -3,7 +3,7 @@ import { cn } from '@/lib/utils';
 import { Container } from './Container';
 import { SectionLabel } from './SectionLabel';
 
-type SectionTheme = 'dark' | 'light' | 'taupe';
+type SectionTheme = 'dark' | 'light' | 'taupe' | 'paper';
 
 interface SectionProps {
   id: string;
@@ -15,9 +15,10 @@ interface SectionProps {
 }
 
 const themeClasses: Record<SectionTheme, string> = {
-  dark: 'bg-graphite-deep text-ivory',
-  light: 'bg-ivory text-graphite-deep',
-  taupe: 'bg-taupe text-ivory',
+  dark: 'bg-paper-surface text-ink',
+  light: 'bg-paper text-ink',
+  taupe: 'bg-paper-surface text-ink',
+  paper: 'bg-paper text-ink',
 };
 
 export function Section({
@@ -38,7 +39,7 @@ export function Section({
       )}
     >
       <Container>
-        {(number || label) && <SectionLabel number={number} label={label} theme={theme} />}
+        {(number || label) && <SectionLabel number={number} label={label} theme="light" />}
         {children}
       </Container>
     </section>
