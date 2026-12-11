@@ -14,7 +14,7 @@ interface ButtonProps extends ButtonHTMLAttributes<HTMLButtonElement> {
 
 export function Button({
   variant = 'primary',
-  theme = 'dark',
+  theme = 'light',
   href,
   fullWidth,
   className,
@@ -24,17 +24,16 @@ export function Button({
   ...props
 }: ButtonProps) {
   const base =
-    'inline-flex items-center justify-center border px-6 py-3 font-sans text-cta uppercase tracking-[0.08em] transition-colors duration-300 rounded-sm';
+    'inline-flex min-h-[44px] items-center justify-center px-5 py-2.5 font-sans text-cta font-semibold tracking-normal transition-colors duration-hover rounded-sm';
 
   const variants: Record<ButtonVariant, Record<ButtonTheme, string>> = {
     primary: {
-      dark: 'border-ivory/20 bg-ivory text-graphite-deep hover:bg-champagne hover:border-champagne',
-      light:
-        'border-graphite-deep/20 bg-ivory text-graphite-deep hover:bg-champagne hover:border-champagne',
+      dark: 'border border-transparent bg-accent text-white hover:bg-accent-deep',
+      light: 'border border-transparent bg-accent text-white hover:bg-accent-deep',
     },
     secondary: {
-      dark: 'border-ivory/30 bg-transparent text-ivory hover:bg-ivory/5',
-      light: 'border-graphite-deep/30 bg-transparent text-graphite-deep hover:bg-graphite-deep/5',
+      dark: 'border border-line bg-transparent text-ink hover:border-accent hover:text-accent',
+      light: 'border border-line bg-transparent text-ink hover:border-accent hover:text-accent',
     },
   };
 
@@ -63,16 +62,24 @@ export function Button({
     );
   }
 
-  const handleClick = (e: React.MouseEvent<HTMLButtonElement>) => {
-    if (href?.startsWith('#')) {
-      e.preventDefault();
-      scrollToSection(href);
-    }
-    onClick?.(e);
-  };
+  if (href?.startsWith('#')) {
+    return (
+      <a
+        href={href}
+        className={classes}
+        onClick={(e) => {
+          e.preventDefault();
+          scrollToSection(href);
+          onClick?.(e as never);
+        }}
+      >
+        {children}
+      </a>
+    );
+  }
 
   return (
-    <button type={type} className={classes} onClick={handleClick} {...props}>
+    <button type={type} className={classes} onClick={onClick} {...props}>
       {children}
     </button>
   );

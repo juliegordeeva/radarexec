@@ -10,18 +10,18 @@ interface PageHeroProps {
   children?: ReactNode;
 }
 
-/** Верхний блок внутренних страниц. Учитывает фиксированную шапку через верхний отступ. */
+/** Светлый верхний блок внутренних страниц (аудит 11.12). */
 export function PageHero({ label, title, subtitle, children }: PageHeroProps) {
   return (
-    <section className="bg-graphite-deep pt-32 pb-16 text-ivory md:pt-40 md:pb-24">
+    <section className="border-b border-line bg-paper pt-28 pb-12 text-ink md:pt-32 md:pb-16">
       <Container>
         {children}
-        {label && <SectionLabel label={label} theme="dark" />}
-        <Heading as="h1" className="max-w-3xl text-ivory">
+        {label && <SectionLabel label={label} theme="light" />}
+        <Heading as="h1" className="mt-6 max-w-3xl text-ink">
           {title}
         </Heading>
         {subtitle && (
-          <BodyText className="mt-6 max-w-2xl text-stone-light">{subtitle}</BodyText>
+          <BodyText className="mt-6 max-w-prose text-ink-secondary">{subtitle}</BodyText>
         )}
       </Container>
     </section>

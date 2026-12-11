@@ -4,7 +4,8 @@ import { localizedTo, useLocale } from '@/i18n';
 import { ThinLine } from '@/components/ui/ThinLine';
 import { Container } from '@/components/ui/Container';
 
-const linkClass = 'font-sans text-sm text-stone-light transition-colors hover:text-ivory';
+const linkClass =
+  'inline-flex min-h-[44px] items-center font-sans text-sm text-ink-secondary transition-colors duration-hover hover:text-accent';
 
 function FooterLink({
   href,
@@ -41,22 +42,20 @@ export function Footer() {
   const content = footerContent[useLocale()];
 
   return (
-    <footer className="bg-graphite text-ivory">
-      <Container className="py-section-y-sm md:py-20">
+    <footer className="border-t border-line bg-paper text-ink">
+      <Container className="py-section-y-sm md:py-16">
         <div className="grid gap-12 md:grid-cols-2 lg:grid-cols-4">
           <div className="lg:col-span-1">
-            <p className="font-mono text-sm uppercase tracking-[0.2em]">{content.brand}</p>
-            <p className="mt-4 max-w-xs font-sans text-body-mobile text-stone-light leading-relaxed">
+            <p className="font-display text-xl font-medium">{content.brand}</p>
+            <p className="mt-4 max-w-xs font-sans text-body-mobile text-ink-secondary leading-relaxed">
               {content.description}
             </p>
           </div>
 
           {content.columns.map((column) => (
             <div key={column.title}>
-              <p className="mb-4 font-mono text-label uppercase tracking-[0.14em] text-champagne/70">
-                {column.title}
-              </p>
-              <ul className="space-y-2">
+              <p className="mb-3 font-sans text-sm font-semibold text-ink">{column.title}</p>
+              <ul className="space-y-1">
                 {column.links.map((link) => (
                   <li key={link.label}>
                     <FooterLink href={link.href} label={link.label} external={link.external} />
@@ -67,9 +66,9 @@ export function Footer() {
           ))}
         </div>
 
-        <ThinLine className="my-10" />
+        <ThinLine className="my-8" />
 
-        <div className="flex flex-col gap-2 font-mono text-xs text-stone md:flex-row md:justify-between">
+        <div className="flex flex-col gap-2 font-sans text-sm text-ink-secondary md:flex-row md:justify-between">
           <span>© {content.brand}</span>
           <span>{content.legal}</span>
         </div>

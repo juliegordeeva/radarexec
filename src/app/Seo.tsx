@@ -1,5 +1,6 @@
 import { Helmet } from 'react-helmet-async';
-import { localizedTo, useLocale } from '@/i18n';
+import { useLocale } from '@/i18n';
+import { absoluteUrl, localizedCanonical } from '@/lib/urls';
 
 export const SITE_URL = 'https://bureau.radarexec.ru';
 
@@ -11,22 +12,14 @@ interface SeoProps {
   noAlternates?: boolean;
 }
 
-/** Каталоги и лендинги — со слешем в canonical (по ТЗ). */
-function withTrailingSlash(path: string): string {
-  if (path === '/' || path.endsWith('.html') || path.includes('#')) return path;
-  return path.endsWith('/') ? path : `${path}/`;
-}
-
-function absoluteUrl(path: string): string {
-  const normalized = withTrailingSlash(path);
-  return `${SITE_URL}${normalized === '/' ? '' : normalized}`;
-}
-
 export function Seo({ title, description, path, noAlternates }: SeoProps) {
   const locale = useLocale();
-  const canonical = absoluteUrl(localizedTo(path, locale));
-  const ruUrl = absoluteUrl(localizedTo(path, 'ru'));
-  const enUrl = absoluteUrl(localizedTo(path, 'en'));
+  const canonicalPath = localizedCanonical(path, locale);
+  const ruPath = localizedCanonical(path, 'ru');
+  const enPath = localizedCanonical(path, 'en');
+  const canonical = absoluteUrl(canonicalPath);
+  const ruUrl = absoluteUrl(ruPath);
+  const enUrl = absoluteUrl(enPath);
 
   return (
     <Helmet>

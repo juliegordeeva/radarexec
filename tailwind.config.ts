@@ -5,26 +5,42 @@ const config: Config = {
   theme: {
     extend: {
       colors: {
+        paper: {
+          DEFAULT: '#FAF8F3',
+          surface: '#F0EEE8',
+        },
+        ink: {
+          DEFAULT: '#192724',
+          secondary: '#52605A',
+        },
+        accent: {
+          DEFAULT: '#215646',
+          deep: '#173F34',
+        },
+        line: {
+          DEFAULT: '#D7DAD2',
+        },
+        // Legacy aliases mapped to editorial tokens (gradual migration)
         graphite: {
-          deep: '#111111',
-          DEFAULT: '#151515',
-          light: '#1A1A1A',
+          deep: '#192724',
+          DEFAULT: '#192724',
+          light: '#52605A',
         },
         ivory: {
-          DEFAULT: '#F4F0E8',
-          soft: '#EFE8DC',
+          DEFAULT: '#FAF8F3',
+          soft: '#F0EEE8',
         },
         stone: {
-          DEFAULT: '#9D9A93',
-          light: '#B7B0A6',
+          DEFAULT: '#52605A',
+          light: '#677E73',
         },
         taupe: {
-          DEFAULT: '#3A352F',
-          light: '#4B463F',
+          DEFAULT: '#F0EEE8',
+          light: '#E8E6DF',
         },
         champagne: {
-          DEFAULT: '#C6AA74',
-          deep: '#B99A63',
+          DEFAULT: '#215646',
+          deep: '#173F34',
         },
         burgundy: '#4A1F24',
       },
@@ -34,30 +50,28 @@ const config: Config = {
         mono: ['"IBM Plex Mono"', 'monospace'],
       },
       fontSize: {
-        'hero-desktop': ['5.75rem', { lineHeight: '1.05', letterSpacing: '-0.02em' }],
-        'hero-mobile': ['2.625rem', { lineHeight: '1.1', letterSpacing: '-0.02em' }],
-        'section-desktop': ['3.5rem', { lineHeight: '1.1', letterSpacing: '-0.01em' }],
-        'section-mobile': ['2rem', { lineHeight: '1.15' }],
-        subheadline: ['1.5rem', { lineHeight: '1.4' }],
-        'subheadline-mobile': ['1.25rem', { lineHeight: '1.45' }],
-        body: ['1.125rem', { lineHeight: '1.65' }],
-        'body-mobile': ['1rem', { lineHeight: '1.65' }],
-        label: ['0.75rem', { lineHeight: '1.4', letterSpacing: '0.12em' }],
-        cta: ['0.875rem', { lineHeight: '1.4', letterSpacing: '0.04em' }],
+        'hero-desktop': ['4.25rem', { lineHeight: '1.04', letterSpacing: '-0.043em' }],
+        'hero-mobile': ['2.375rem', { lineHeight: '1.08', letterSpacing: '-0.03em' }],
+        'section-desktop': ['3rem', { lineHeight: '1.1', letterSpacing: '-0.03em' }],
+        'section-mobile': ['2rem', { lineHeight: '1.12', letterSpacing: '-0.02em' }],
+        subheadline: ['1.5rem', { lineHeight: '1.35' }],
+        'subheadline-mobile': ['1.25rem', { lineHeight: '1.4' }],
+        body: ['1.125rem', { lineHeight: '1.55' }],
+        'body-mobile': ['1rem', { lineHeight: '1.55' }],
+        label: ['0.8125rem', { lineHeight: '1.5', letterSpacing: '0.02em' }],
+        cta: ['0.9375rem', { lineHeight: '1.4', letterSpacing: '0' }],
       },
       maxWidth: {
-        content: '1200px',
+        content: '1240px',
+        prose: '65ch',
       },
       spacing: {
-        'section-y': '10rem',
-        'section-y-md': '7rem',
-        'section-y-sm': '5.5rem',
+        'section-y': '6rem',
+        'section-y-md': '5rem',
+        'section-y-sm': '2.5rem',
       },
       transitionDuration: {
-        reveal: '600ms',
-      },
-      transitionTimingFunction: {
-        reveal: 'cubic-bezier(0.22, 1, 0.36, 1)',
+        hover: '150ms',
       },
     },
   },

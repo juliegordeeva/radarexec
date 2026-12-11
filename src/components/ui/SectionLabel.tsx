@@ -10,12 +10,12 @@ export function SectionLabel({ number, label, theme = 'light' }: SectionLabelPro
   return (
     <div
       className={cn(
-        'mb-8 font-mono text-label uppercase tracking-[0.14em]',
-        theme === 'light' ? 'text-stone' : 'text-stone-light',
+        'mb-6 font-sans text-label font-semibold text-accent',
+        theme === 'light' ? 'text-accent' : 'text-accent',
       )}
     >
       {number && <span>{number}</span>}
-      {number && label && <span className="mx-2 text-champagne/60">/</span>}
+      {number && label && <span className="mx-2 text-line">/</span>}
       {label && <span>{label}</span>}
     </div>
   );

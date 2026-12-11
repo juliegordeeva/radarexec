@@ -14,22 +14,22 @@ function LanguageSwitcher({ className }: { className?: string }) {
 
   return (
     <div
-      className={cn('flex items-center gap-2 font-mono text-xs uppercase tracking-[0.14em]', className)}
+      className={cn('flex items-center gap-2 font-sans text-sm', className)}
       role="group"
       aria-label={ui[locale].languageSwitchAria}
     >
       {LOCALES.map((code: Locale, i) => (
         <span key={code} className="flex items-center gap-2">
-          {i > 0 && <span className="text-ivory/25">/</span>}
+          {i > 0 && <span className="text-line">/</span>}
           <Link
             to={localizedTo(basePath, code)}
             aria-current={code === locale ? 'true' : undefined}
             className={cn(
-              'transition-colors hover:text-champagne',
-              code === locale ? 'text-champagne' : 'text-stone-light',
+              'min-h-[44px] inline-flex items-center px-1 transition-colors duration-hover',
+              code === locale ? 'text-accent font-semibold' : 'text-ink-secondary hover:text-accent',
             )}
           >
-            {code}
+            {code.toUpperCase()}
           </Link>
         </span>
       ))}
@@ -79,7 +79,7 @@ function HeaderNavItem({
       ref={linkRef}
       to={localizedTo(to, locale)}
       end={to === '/'}
-      className={({ isActive }) => cn(className, isActive && 'text-champagne')}
+      className={({ isActive }) => cn(className, isActive && 'text-accent')}
     >
       {label}
     </NavLink>
@@ -94,7 +94,7 @@ export function Header() {
   const locale = useLocale();
   const t = ui[locale];
   const nav = primaryNav[locale];
-  const brand = locale === 'ru' ? 'РАДАР EXECUTIVE' : 'RADAR EXECUTIVE';
+  const brandMain = locale === 'ru' ? 'РАДАР' : 'RADAR';
 
   useEffect(() => {
     setMenuOpen(false);
@@ -121,24 +121,26 @@ export function Header() {
   }, [menuOpen]);
 
   const desktopClass =
-    'font-mono text-xs uppercase tracking-[0.14em] transition-colors hover:text-champagne text-stone-light';
+    'inline-flex min-h-[44px] items-center font-sans text-sm text-ink transition-colors duration-hover hover:text-accent';
   const mobileClass =
-    'min-h-[44px] py-2 text-left font-mono text-sm uppercase tracking-[0.14em] text-ivory';
+    'min-h-[44px] py-2 text-left font-sans text-base text-ink';
 
   const navAriaLabel = locale === 'ru' ? 'Основная навигация' : 'Main navigation';
 
   return (
     <>
-      <header className="fixed inset-x-0 top-0 z-50 border-b border-ivory/10 bg-graphite-deep/95 text-ivory backdrop-blur-sm">
-        <div className="mx-auto flex max-w-content items-center justify-between px-5 py-5 md:px-10 xl:px-20">
+      <header className="fixed inset-x-0 top-0 z-50 border-b border-line bg-paper/95 text-ink backdrop-blur-sm">
+        <div className="mx-auto flex max-w-content items-center justify-between px-5 py-3 md:px-8 xl:px-12">
           <Link
             to={localizedTo('/', locale)}
-            className="font-mono text-sm uppercase tracking-[0.2em] text-ivory"
+            className="inline-flex items-baseline gap-2 font-display text-[1.4rem] font-bold leading-none text-ink md:text-[1.55rem]"
+            aria-label={locale === 'ru' ? 'РАДАР EXECUTIVE, главная' : 'RADAR EXECUTIVE, home'}
           >
-            {brand}
+            {brandMain}{' '}
+            <small className="font-sans text-[0.7rem] font-semibold tracking-[0.12em]">EXECUTIVE</small>
           </Link>
 
-          <nav aria-label={navAriaLabel} className="hidden items-center gap-5 xl:gap-7 lg:flex">
+          <nav aria-label={navAriaLabel} className="hidden items-center gap-6 xl:gap-8 lg:flex">
             {nav.map((item) => (
               <HeaderNavItem key={item.to} to={item.to} label={item.label} className={desktopClass} />
             ))}
@@ -146,7 +148,7 @@ export function Header() {
 
           <div className="hidden items-center gap-6 lg:flex">
             <LanguageSwitcher />
-            <Button variant="secondary" theme="dark" href={buildMailto(locale, 'general')}>
+            <Button variant="primary" theme="light" href={buildMailto(locale, 'general')}>
               {t.headerCta}
             </Button>
           </div>
@@ -154,7 +156,7 @@ export function Header() {
           <button
             ref={toggleRef}
             type="button"
-            className="min-h-[44px] font-mono text-xs uppercase tracking-[0.14em] lg:hidden"
+            className="min-h-[44px] font-sans text-sm text-ink lg:hidden"
             onClick={() => setMenuOpen((v) => !v)}
             aria-expanded={menuOpen}
             aria-controls="mobile-menu"
@@ -167,7 +169,7 @@ export function Header() {
       {menuOpen && (
         <div
           id="mobile-menu"
-          className="fixed inset-x-0 bottom-0 top-[73px] z-40 flex flex-col gap-2 overflow-y-auto bg-graphite-deep px-8 py-10 text-ivory lg:hidden"
+          className="fixed inset-x-0 bottom-0 top-[57px] z-40 flex flex-col gap-2 overflow-y-auto border-t border-line bg-paper px-8 py-10 text-ink lg:hidden"
         >
           {nav.map((item, i) => (
             <HeaderNavItem
@@ -180,8 +182,8 @@ export function Header() {
           ))}
           <LanguageSwitcher className="mt-4 py-2" />
           <Button
-            variant="secondary"
-            theme="dark"
+            variant="primary"
+            theme="light"
             href={buildMailto(locale, 'general')}
             fullWidth
             className="mt-2"
