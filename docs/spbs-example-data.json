@@ -1,0 +1,118 @@
+{
+  "disclosure": {
+    "ru": "Учебный пример. Данные условные.",
+    "en": "Illustrative example."
+  },
+  "market": {
+    "tam": 2000,
+    "sam": 400,
+    "outreach": 80,
+    "conversion": 25,
+    "available_days": 240,
+    "days_per_client": 20,
+    "contract_value": 100000,
+    "expanded_capacity": 24
+  },
+  "channel_choice": {
+    "weights": [
+      45,
+      30,
+      25
+    ],
+    "direct": [
+      4,
+      2,
+      4
+    ],
+    "partner": [
+      3,
+      5,
+      3
+    ],
+    "higher_fee": [
+      2,
+      5,
+      3
+    ]
+  },
+  "onboarding": {
+    "group_size": 12,
+    "weeks": 4,
+    "days": [
+      15,
+      11
+    ],
+    "mentor_hours": [
+      8,
+      6
+    ],
+    "checked_per_group": 100,
+    "errors": [
+      2,
+      3
+    ],
+    "max_errors": 2
+  },
+  "knowledge": [
+    [
+      "V",
+      {
+        "ru": "Есть ли польза?",
+        "en": "Does it add value?"
+      },
+      {
+        "ru": "Да",
+        "en": "Yes"
+      },
+      {
+        "ru": "Спорные счета закрывают за одну проверку.",
+        "en": "Disputed invoices can be settled in one review."
+      }
+    ],
+    [
+      "R",
+      {
+        "ru": "Насколько редок метод?",
+        "en": "Is the method rare?"
+      },
+      {
+        "ru": "Редок",
+        "en": "Yes"
+      },
+      {
+        "ru": "У двух сопоставимых команд такие счета проходят повторную проверку.",
+        "en": "Two comparable teams send these invoices for a second review."
+      }
+    ],
+    [
+      "I",
+      {
+        "ru": "Трудно ли его повторить?",
+        "en": "Is it hard to copy?"
+      },
+      {
+        "ru": "Да",
+        "en": "Yes"
+      },
+      {
+        "ru": "Для разбора нужен архив прежних решений с пояснениями эксперта.",
+        "en": "Replicating the method requires a case archive with the expert’s reasoning."
+      }
+    ],
+    [
+      "O",
+      {
+        "ru": "Кто ещё им владеет?",
+        "en": "Can the team use it?"
+      },
+      {
+        "ru": "Только эксперт",
+        "en": "Only the expert"
+      },
+      {
+        "ru": "Коллеги передают спорный счёт тому же специалисту.",
+        "en": "Colleagues refer each disputed invoice to the same person."
+      }
+    ]
+  ]
+}

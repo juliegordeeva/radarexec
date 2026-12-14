@@ -1,8 +1,15 @@
 import { Navigate, useParams } from 'react-router-dom';
 import { ScenarioTable } from '@/components/sections/ScenarioMap';
 import { AcquisitionCalculator, AnswerCard, InterestMatrix, ReadinessChecklist, ReviewDashboard } from '@/components/sections/PracticeTools';
+import {
+  ChannelChoice,
+  ExpertKnowledge,
+  MarketCapacity,
+  OnboardingTrial,
+} from '@/components/sections/SpbsVisuals';
 import { Seo } from '@/app/Seo';
 import { getService } from '@/content/services';
+import { spbsVisuals } from '@/content/spbsVisuals';
 import { primaryNav } from '@/content/navigation';
 import { localizedTo, useLocale } from '@/i18n';
 import { PageHero } from '@/components/ui/PageHero';
@@ -169,6 +176,12 @@ export function ServicePage() {
                 ? 'Два типичных повода: сотрудник не находит утверждённый ответ и работа зависит от одного эксперта. После диагностики можно заказать передачу экспертизы, обучение внутренних участников или редакцию базы.'
                 : 'Two typical triggers: staff cannot find an approved answer, and work depends on one expert. After diagnosis you can commission expertise transfer, internal facilitator training or knowledge-base editorial.'}
             </BodyText>
+            <ExpertKnowledge />
+            <p className="mt-6">
+              <a href="#answer-card" className="font-sans text-sm font-semibold text-accent">
+                {locale === 'ru' ? 'Открыть образец рабочего ответа →' : 'Open a worked answer example →'}
+              </a>
+            </p>
           </Container>
         </section>
       )}
@@ -216,6 +229,8 @@ export function ServicePage() {
                     <BodyText key={p}>{p}</BodyText>
                   ))}
                 </div>
+                {service.id === 'market-research' && index === 1 && <MarketCapacity />}
+                {service.id === 'strategy-facilitation' && index === 0 && <ChannelChoice />}
               </div>
             ))}
           </div>
@@ -249,7 +264,17 @@ export function ServicePage() {
           </div>
           {service.id === 'market-research' && <AcquisitionCalculator />}
           {service.id === 'strategy-facilitation' && <ReviewDashboard />}
-          {service.id === 'employee-onboarding' && <ReadinessChecklist />}
+          {service.id === 'employee-onboarding' && (
+            <>
+              <ReadinessChecklist />
+              <p className="mt-6">
+                <a href="#onboarding-trial" className="font-sans text-sm font-semibold text-accent">
+                  {spbsVisuals[locale].readinessLink} →
+                </a>
+              </p>
+              <OnboardingTrial />
+            </>
+          )}
           {service.id === 'knowledge-management' && <AnswerCard />}
           {service.id === 'market-research' && <p className="mt-6 font-sans text-sm text-ink-secondary">{service.example.note}</p>}
         </Container>

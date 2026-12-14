@@ -1,0 +1,141 @@
+.radar-figure {
+  margin: 0;
+  color: #172f30;
+}
+.radar-figure > picture,
+.radar-figure picture img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+.radar-figure figcaption {
+  font-size: 1rem;
+  line-height: 1.55;
+  margin: 0.8rem 0;
+  color: #334d49;
+}
+.radar-data,
+.radar-model {
+  font: 400 1rem / 1.55 Manrope, system-ui, sans-serif;
+  color: #172f30;
+}
+.radar-data summary,
+.radar-model summary {
+  cursor: pointer;
+  font-weight: 650;
+  padding: 0.75rem 0;
+  color: #14594c;
+  text-underline-offset: 0.2em;
+}
+.radar-data summary:hover,
+.radar-model summary:hover {
+  text-decoration: underline;
+}
+.radar-table-scroll {
+  overflow: auto;
+  max-width: 100%;
+}
+.radar-data table {
+  border-collapse: collapse;
+  width: 100%;
+  text-align: left;
+  font-size: 0.95rem;
+  line-height: 1.4;
+}
+.radar-data th,
+.radar-data td {
+  padding: 0.62em 0.55em;
+  vertical-align: top;
+  border-bottom: 1px solid #cdd6ce;
+  font-variant-numeric: tabular-nums;
+}
+.radar-data thead th {
+  color: #14594c;
+}
+.radar-data th[scope='row'] {
+  font-weight: 500;
+}
+.radar-data table caption {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+.radar-model {
+  border-top: 1px solid #cdd6ce;
+  margin-top: 0.5rem;
+}
+.radar-model .radar-controls {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1.25rem;
+}
+.radar-model label {
+  display: block;
+}
+.radar-model label b {
+  display: block;
+  font: 600 1.4rem / 1.4 Manrope, system-ui, sans-serif;
+}
+.radar-model input[type='range'] {
+  display: block;
+  width: 100%;
+  accent-color: #146050;
+  min-height: 32px;
+}
+.radar-model .radar-result {
+  padding: 1rem;
+  background: #e8f0e9;
+  margin-top: 1rem;
+}
+.radar-model .radar-result dl {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1rem 2rem;
+  margin: 0;
+}
+.radar-model .radar-result dt {
+  font-size: 0.875rem;
+}
+.radar-model .radar-result dd {
+  font-weight: 700;
+  font-size: 1.25rem;
+  margin: 0;
+}
+.radar-model .radar-result p {
+  margin: 0.5rem 0 0;
+}
+.radar-model .radar-reset {
+  border: 1px solid #8a9c92;
+  background: transparent;
+  color: #14594c;
+  border-radius: 3px;
+  padding: 0.45rem 0.7rem;
+  font: inherit;
+  cursor: pointer;
+  margin: 0.75rem 0;
+  min-height: 44px;
+}
+.radar-figure :focus-visible,
+.radar-model :focus-visible {
+  outline: 2px solid #146050;
+  outline-offset: 3px;
+}
+@media (max-width: 600px) {
+  .radar-model .radar-controls {
+    grid-template-columns: 1fr;
+  }
+}
+.radar-art-title {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+  margin: -1px;
+  border: 0;
+}
