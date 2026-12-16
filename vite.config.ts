@@ -10,4 +10,9 @@ export default defineConfig({
       '@': fileURLToPath(new URL('./src', import.meta.url)),
     },
   },
+  server: {
+    watch: {
+      ignored: ['**/Bureau_Cursor_Release/**', '**/Bureau_Cursor_Release.off/**'],
+    },
+  },
 });

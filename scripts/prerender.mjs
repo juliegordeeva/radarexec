@@ -93,8 +93,14 @@ async function prerender() {
 
   try {
     console.log('Prerender: launching headless browser…');
+    const executablePath =
+      process.env.PUPPETEER_EXECUTABLE_PATH ||
+      (process.platform === 'darwin'
+        ? '/Applications/Google Chrome.app/Contents/MacOS/Google Chrome'
+        : undefined);
     const browser = await puppeteer.launch({
       headless: true,
+      ...(executablePath ? { executablePath } : {}),
       args: ['--no-sandbox', '--disable-setuid-sandbox', '--disable-dev-shm-usage'],
     });
 

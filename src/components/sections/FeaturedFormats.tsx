@@ -1,121 +1,104 @@
 import { Link } from 'react-router-dom';
 import {
-  formatsContent,
-  featuredFormatIds,
-  featuredFormatOutcomes,
-} from '@/content/formats';
-import { homeServiceLinks, homeExampleLinks } from '@/content/homeExtras';
-import { ui } from '@/content/ui';
+  homeServiceLinks,
+  homeToolLinks,
+  homeToolsHeading,
+} from '@/content/homeExtras';
 import { servicePath } from '@/content/services';
 import { useLocale, localizedTo } from '@/i18n';
 import { Section } from '@/components/ui/Section';
 import { Heading, BodyText } from '@/components/ui/Typography';
+import { StrategyDashboard } from '@/components/sections/StrategyDashboard';
 import { trackEvent } from '@/lib/analytics';
 
 export function FeaturedFormats() {
   const locale = useLocale();
-  const c = formatsContent[locale];
   const services = homeServiceLinks[locale];
-  const examples = homeExampleLinks[locale];
-  const featured = c.items.filter((item) => featuredFormatIds.includes(item.id));
+  const tools = homeToolLinks[locale];
 
   return (
     <>
-      <Section id="directions" theme="light">
-        <div className="grid gap-10 border-t border-ink pt-8 md:grid-cols-[minmax(0,3fr)_minmax(0,8fr)] md:gap-16">
-          <Heading as="h2" className="max-w-[12ch] text-ink">
-            {services.headline}
+      <Section id="directions" theme="light" className="!pt-6 md:!pt-8">
+        <div className="mx-auto grid max-w-[1080px] items-start gap-10 max-[1080px]:flex max-[1080px]:flex-col-reverse lg:grid-cols-[480px_minmax(0,554px)] lg:gap-[46px]">
+          <div>
+            <Heading as="h2" className="max-w-[14ch] text-ink">
+              {services.headline}
+            </Heading>
+            <ul className="mt-6 list-none">
+              {services.items.map((item) => (
+                <li key={item.id} className="border-b border-line">
+                  <Link
+                    to={localizedTo(servicePath(item.id), locale)}
+                    className="grid grid-cols-[1fr_auto] gap-x-4 gap-y-1 py-[1.125rem] text-ink no-underline transition-colors duration-hover hover:text-accent"
+                  >
+                    <span className="font-display text-[1.3rem] font-medium leading-tight md:text-[1.85rem]">
+                      {item.label}
+                    </span>
+                    <span className="row-span-2 self-center text-xl text-accent" aria-hidden="true">
+                      →
+                    </span>
+                    <span className="font-sans text-[0.9375rem] text-ink-secondary">{item.outcome}</span>
+                  </Link>
+                </li>
+              ))}
+            </ul>
+            <p className="mt-6 font-sans text-sm text-ink-secondary">
+              <Link
+                to={localizedTo(services.editorialTo, locale)}
+                className="font-semibold text-accent underline-offset-2 hover:underline"
+              >
+                {services.editorialNote}
+              </Link>
+            </p>
+          </div>
+          <StrategyDashboard />
+        </div>
+      </Section>
+
+      <Section id="changes" theme="light">
+        <div className="mx-auto max-w-[1080px]">
+          <Heading as="h2" className="max-w-2xl text-ink">
+            {homeToolsHeading[locale]}
           </Heading>
-          <ul className="list-none">
-            {services.items.map((item) => (
-              <li key={item.id} className="border-b border-line">
+          <BodyText className="mt-4 max-w-prose">
+            {locale === 'ru'
+              ? 'Попробуйте инструменты на учебных примерах. Все цифры и ситуации условные.'
+              : 'Try the tools with sample data. All figures and situations are illustrative.'}
+          </BodyText>
+          <ul className="mt-10 grid gap-8">
+            {tools.map((item) => (
+              <li key={item.to} className="border-t-[3px] border-accent pt-5">
                 <Link
-                  to={localizedTo(servicePath(item.id), locale)}
-                  className="grid grid-cols-[1fr_auto] gap-x-4 gap-y-1 py-[1.125rem] text-ink no-underline transition-colors duration-hover hover:text-accent"
+                  to={localizedTo(item.to, locale)}
+                  className="block font-display text-[1.35rem] font-medium leading-snug text-ink hover:text-accent md:text-[1.6rem]"
+                  onClick={() =>
+                    trackEvent('example_open', {
+                      service_id: item.service,
+                      lang: locale,
+                      placement: 'home-changes',
+                    })
+                  }
                 >
-                  <span className="font-display text-[1.3rem] font-medium leading-tight md:text-[1.85rem]">
-                    {item.label}
-                  </span>
-                  <span className="row-span-2 self-center text-xl text-accent" aria-hidden="true">
-                    →
-                  </span>
-                  <span className="font-sans text-[0.9375rem] text-ink-secondary">{item.outcome}</span>
+                  {item.title}
+                </Link>
+                <p className="mt-2 max-w-prose font-sans text-sm text-ink-secondary">{item.description}</p>
+                <Link
+                  to={localizedTo(item.secondaryTo, locale)}
+                  className="mt-3 inline-flex min-h-[44px] items-center font-sans text-sm font-semibold text-accent"
+                  onClick={() =>
+                    trackEvent('example_open', {
+                      service_id: item.service,
+                      lang: locale,
+                      placement: 'home-changes-secondary',
+                    })
+                  }
+                >
+                  {item.secondaryLabel} →
                 </Link>
               </li>
             ))}
           </ul>
         </div>
-        <p className="mt-6 font-sans text-sm text-ink-secondary">
-          <Link
-            to={localizedTo(services.editorialTo, locale)}
-            className="font-semibold text-accent underline-offset-2 hover:underline"
-          >
-            {services.editorialNote}
-          </Link>
-        </p>
-      </Section>
-
-      <Section id="changes" theme="light">
-        <Heading as="h2" className="max-w-2xl text-ink">
-          {locale === 'ru' ? 'Инструменты для решений руководителя' : 'Tools for management decisions'}
-        </Heading>
-        <BodyText className="mt-4 max-w-prose">
-          {locale === 'ru'
-            ? 'Попробуйте инструменты на учебных примерах. Все цифры и ситуации условные.'
-            : 'Try the tools with sample data. All figures and situations are illustrative.'}
-        </BodyText>
-        <ul className="mt-10 grid gap-6 sm:grid-cols-2">
-          {examples.map((item) => (
-            <li key={item.to} className="border-t-[3px] border-accent pt-4">
-              <Link
-                to={localizedTo(item.to, locale)}
-                className="mt-2 block font-display text-[1.35rem] font-medium leading-snug text-ink hover:text-accent"
-                onClick={() =>
-                  trackEvent('example_open', {
-                    service_id: item.service,
-                    lang: locale,
-                    placement: 'home-changes',
-                  })
-                }
-              >
-                {item.title}
-              </Link>
-              <p className="mt-2 font-sans text-sm text-ink-secondary">{item.description}</p>
-            </li>
-          ))}
-        </ul>
-      </Section>
-
-      <Section id="formats" theme="light" label={ui[locale].featuredFormatsLabel}>
-        <Heading as="h2" className="max-w-2xl text-ink">
-          {c.headline}
-        </Heading>
-        <BodyText className="mt-4 max-w-prose">{c.intro}</BodyText>
-
-        <ul className="mt-10 list-none border-t border-line">
-          {featured.map((format) => (
-            <li key={format.id} className="border-b border-line">
-              <Link
-                to={localizedTo(`/practices/#format-${format.id}`, locale)}
-                className="grid gap-1 py-5 text-ink no-underline transition-colors duration-hover hover:text-accent md:grid-cols-[1fr_auto] md:items-baseline md:gap-8"
-              >
-                <span className="font-display text-[1.35rem] font-medium md:text-[1.6rem]">
-                  {format.title}
-                </span>
-                <span className="font-sans text-sm text-ink-secondary md:text-right">
-                  {featuredFormatOutcomes[format.id]?.[locale]}
-                </span>
-              </Link>
-            </li>
-          ))}
-        </ul>
-
-        <Link
-          to={localizedTo('/practices/', locale)}
-          className="mt-8 inline-flex min-h-[44px] items-center font-sans text-sm font-semibold text-accent"
-        >
-          {ui[locale].viewAllPractices} →
-        </Link>
       </Section>
     </>
   );

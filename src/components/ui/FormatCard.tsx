@@ -30,7 +30,8 @@ const labels = {
 function emailContextForFormat(id: string): EmailContext {
   if (id === 'radar-races') return 'radar-races';
   if (id === 'knowledge-management') return 'knowledge-management';
-  if (id === 'unified-top-team' || id === 'strategic-sessions') return 'strategy-facilitation';
+  if (id === 'strategic-sessions') return 'strategic-modules';
+  if (id === 'unified-top-team') return 'strategy-facilitation';
   if (id === 'redistributed-teams' || id === 'multigen-teams') return 'employee-onboarding';
   return 'general';
 }
@@ -105,8 +106,10 @@ export function FormatCard({ format, showDiagram = true }: FormatCardProps) {
           context={emailContextForFormat(format.id)}
           label={format.cta.label}
           theme="light"
-          showAddress={false}
-          showHint={false}
+          showAddress={format.id === 'strategic-sessions'}
+          showHint={format.id === 'strategic-sessions'}
+          panel={format.id === 'strategic-sessions'}
+          omitBody={format.id === 'strategic-sessions'}
           placement={`format-${format.id}`}
         />
       </div>

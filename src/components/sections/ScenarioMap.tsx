@@ -60,22 +60,84 @@ export function ScenarioCard() {
 }
 
 export function ScenarioTable() {
-  const copy = scenarioMap[useLocale()];
+  const locale = useLocale();
+  const copy = scenarioMap[locale];
+  const [active, setActive] = useState(0);
+  // Visual order L→R, T→B must be case indices 1, 3, 0, 2 (not array order).
+  const gridOrder = [1, 3, 0, 2] as const;
+
   return (
-    <section id="scenario-map" className="rad-sheet" aria-labelledby="scenario-title">
+    <section id="scenario-map" className="rad-sheet scroll-mt-[5.5rem]" aria-labelledby="scenario-title">
       <p className="rad-caption">{copy.label}</p>
       <h2 id="scenario-title">{copy.fullTitle}</h2>
       <p>{copy.thresholds}</p>
-      <table className="rad-table">
-        <caption>{copy.question}</caption>
-        <thead><tr>{copy.headings.map(h => <th scope="col" key={h}>{h}</th>)}</tr></thead>
-        <tbody>
-          {copy.cases.map(([title, detail], i) => <tr key={title}>
-            <th scope="row">{copy.demandOptions[Math.floor(i / 2)]}</th>
-            <td>{copy.responseOptions[i % 2]}</td><td><strong>{title}</strong><br />{detail}</td>
-          </tr>)}
-        </tbody>
-      </table>
+      <div
+        className="mt-6 grid gap-3 sm:grid-cols-2"
+        role="group"
+        aria-label={copy.question}
+      >
+        {gridOrder.map((caseIndex) => {
+          const [title, detail] = copy.cases[caseIndex];
+          const selected = active === caseIndex;
+          return (
+            <button
+              key={title}
+              type="button"
+              aria-pressed={selected}
+              className={`min-h-[44px] rounded-sm border p-4 text-left transition-colors ${
+                selected ? 'border-accent bg-[#F1F6F5]' : 'border-line bg-white hover:border-accent/50'
+              }`}
+              onClick={() => {
+                setActive(caseIndex);
+                trackEvent('example_open', {
+                  service_id: 'market-research',
+                  lang: locale,
+                  placement: 'scenario-map-cell',
+                });
+              }}
+            >
+              <strong className="font-display text-lg text-ink">{title}</strong>
+              <p className="mt-2 font-sans text-sm text-ink-secondary">{detail}</p>
+            </button>
+          );
+        })}
+      </div>
+      <div className="mt-4" aria-live="polite">
+        <p className="rad-caption">{copy.decision}</p>
+        <p className="font-sans text-base text-ink">
+          <strong>{copy.cases[active][0]}.</strong> {copy.cases[active][1]}
+        </p>
+      </div>
+      <details className="mt-6">
+        <summary className="cursor-pointer font-sans text-sm font-semibold text-accent">
+          {locale === 'ru' ? 'Таблица для скринридеров' : 'Accessible data table'}
+        </summary>
+        <table className="rad-table mt-3">
+          <caption>{copy.question}</caption>
+          <thead>
+            <tr>
+              {copy.headings.map((h) => (
+                <th scope="col" key={h}>
+                  {h}
+                </th>
+              ))}
+            </tr>
+          </thead>
+          <tbody>
+            {copy.cases.map(([title, detail], i) => (
+              <tr key={title}>
+                <th scope="row">{copy.demandOptions[Math.floor(i / 2)]}</th>
+                <td>{copy.responseOptions[i % 2]}</td>
+                <td>
+                  <strong>{title}</strong>
+                  <br />
+                  {detail}
+                </td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </details>
       <p className="rad-note">{copy.foot}</p>
     </section>
   );
