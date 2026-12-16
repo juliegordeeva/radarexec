@@ -1,38 +1,33 @@
-import { internationalContent } from '@/content/international';
-import { useLocale } from '@/i18n';
+import { Link } from 'react-router-dom';
+import { homeInternational } from '@/content/homeExtras';
+import { localizedTo, useLocale } from '@/i18n';
 import { Section } from '@/components/ui/Section';
 import { Heading, BodyText } from '@/components/ui/Typography';
-import { assetUrl } from '@/lib/utils';
 
 export function InternationalFlexibility() {
-  const c = internationalContent[useLocale()];
+  const locale = useLocale();
+  const c = homeInternational[locale];
 
   return (
-    <Section id={c.meta.id} theme="taupe">
-      <div className="grid gap-12 lg:grid-cols-[1fr_0.95fr] lg:items-start">
-        <div>
-          <Heading as="h2" className="max-w-2xl text-ink">
-            {c.headline}
-          </Heading>
-          <div className="mt-6 space-y-5">
-            {c.body.map((paragraph) => (
-              <BodyText key={paragraph}>{paragraph}</BodyText>
-            ))}
-          </div>
-        </div>
-
-        <div className="flex flex-col gap-6">
-          <div className="overflow-hidden border border-line bg-paper-surface">
-            <img
-              src={assetUrl('/images/international-experience.webp')}
-              alt={c.imageAlt}
-              width={960}
-              height={600}
-              className="aspect-[16/10] w-full object-cover object-[center_20%]"
-              loading="lazy"
-            />
-          </div>
-
+    <Section id="international" theme="taupe">
+      <div className="mx-auto max-w-[1080px]">
+        <Heading as="h2" className="max-w-3xl text-ink">
+          {c.headline}
+        </Heading>
+        <BodyText className="mt-5 max-w-3xl">{c.body}</BodyText>
+        <div className="mt-6 flex flex-wrap gap-x-6 gap-y-2">
+          <Link
+            to={localizedTo('/experts/', locale)}
+            className="inline-flex min-h-[44px] items-center font-sans text-sm font-semibold text-accent"
+          >
+            {locale === 'ru' ? 'Эксперты бюро' : 'Our experts'} →
+          </Link>
+          <Link
+            to={localizedTo('/forum-programs/', locale)}
+            className="inline-flex min-h-[44px] items-center font-sans text-sm font-semibold text-accent"
+          >
+            {locale === 'ru' ? 'Программы Форума' : 'Forum programmes'} →
+          </Link>
         </div>
       </div>
     </Section>

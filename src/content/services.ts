@@ -263,12 +263,12 @@ export const servicesContent: Record<Locale, Record<ServiceId, ServicePage>> = {
     'knowledge-management': {
       id: 'knowledge-management',
       path: '/practices/knowledge-management',
-      title: 'Корпоративная база знаний и передача экспертизы | РАДАР EXECUTIVE',
+      title: 'Как сохранить опыт руководителей проектов | РАДАР EXECUTIVE',
       description:
-        'Проектируем базы знаний под рабочие задачи и развиваем внутреннюю экспертизу. Отдельная услуга — автоматизация редакции базы через Telegram и ИИ.',
-      h1: 'Корпоративные базы знаний и передача экспертизы',
+        'Помогаем сохранить опыт проектных команд в корпоративной базе знаний. Разбираем ключевые решения, создаём учебные кейсы и настраиваем обновления через Telegram и ИИ.',
+      h1: 'Что останется в компании, когда уйдут руководители проектов?',
       intro:
-        'Если ответ на сложный вопрос может дать только один эксперт, работа команды зависит от его доступности. Мы проектируем базу знаний вокруг задач сотрудников: какой ответ нужен на смене, как найти актуальную версию и кто отвечает за её обновление.',
+        'Поможем сохранить то, что редко попадает в отчёты. Вместе с командой разберём, какие решения привели к успеху и как применить этот опыт в следующих проектах.',
       blocks: [
         {
           heading: 'Что мы проверяем за 30 дней и что предлагаем дальше',
@@ -449,12 +449,12 @@ export const servicesContent: Record<Locale, Record<ServiceId, ServicePage>> = {
     'knowledge-management': {
       id: 'knowledge-management',
       path: '/practices/knowledge-management',
-      title: 'Knowledge base design and expertise transfer | RADAR EXECUTIVE',
+      title: 'Retaining project knowledge | RADAR EXECUTIVE',
       description:
-        'Build a knowledge base around real work, transfer expert know-how and train internal facilitators. Commission a Telegram and AI editorial workflow as a separate service.',
-      h1: 'Corporate knowledge bases and expertise transfer',
+        'Preserve project know-how in a corporate knowledge base. We document key decisions, build training cases and set up AI-assisted updates via Telegram.',
+      h1: 'What stays with your company when project managers leave?',
       intro:
-        'When only one person can resolve an exception, the team has to wait. We design knowledge bases around the questions employees face on the job. Staff can find the approved answer, see who owns it and ask for an update when the situation changes.',
+        'We help you capture what rarely makes it into the final report. We work with your team to understand which decisions made the project a success and how others can build on that experience.',
       blocks: [
         {
           heading: 'What we check in 30 days and what happens next',

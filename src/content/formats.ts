@@ -42,7 +42,7 @@ export const formatsContent: Record<Locale, FormatsContent> = {
           'Помогаем выбрать первые действия и записать сроки. На сверке руководители сопоставляют план с фактической нагрузкой и решают, что изменить.',
         format: 'Двухнедельные стратегические модули',
         forWhom: 'Собственники, директора, топ-команды',
-        cta: discussRu,
+        cta: { label: 'Обсудить стратегические модули', variant: 'secondary' },
       },
       {
         id: 'knowledge-management',
@@ -121,7 +121,7 @@ export const formatsContent: Record<Locale, FormatsContent> = {
           'We help the team choose its first actions and set deadlines. At the review, directors compare the plan with the actual workload and decide what to change.',
         format: 'Two-week strategic modules',
         forWhom: 'Owners, directors, leadership teams',
-        cta: discussEn,
+        cta: { label: 'Discuss the strategy programme', variant: 'secondary' },
       },
       {
         id: 'knowledge-management',

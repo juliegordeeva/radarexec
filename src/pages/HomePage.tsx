@@ -2,10 +2,9 @@ import { Seo } from '@/app/Seo';
 import { seoContent } from '@/content/seo';
 import { useLocale } from '@/i18n';
 import { Hero } from '@/components/sections/Hero';
+import { Approach } from '@/components/sections/Approach';
 import { FeaturedFormats } from '@/components/sections/FeaturedFormats';
-import { Situations } from '@/components/sections/Situations';
-import { Process } from '@/components/sections/Process';
-import { TeamPreview } from '@/components/sections/TeamPreview';
+import { KnowledgeTeaser } from '@/components/sections/KnowledgeTeaser';
 import { InternationalFlexibility } from '@/components/sections/InternationalFlexibility';
 import { ContactForm } from '@/components/sections/ContactForm';
 import { JsonLd } from '@/components/seo/JsonLd';
@@ -26,10 +25,9 @@ export function HomePage() {
         }}
       />
       <Hero />
+      <Approach />
       <FeaturedFormats />
-      <Situations />
-      <Process />
-      <TeamPreview />
+      <KnowledgeTeaser />
       <InternationalFlexibility />
       <ContactForm />
     </>

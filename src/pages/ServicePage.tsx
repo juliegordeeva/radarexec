@@ -1,56 +1,83 @@
 import { Navigate, useParams } from 'react-router-dom';
 import { ScenarioTable } from '@/components/sections/ScenarioMap';
-import { AcquisitionCalculator, AnswerCard, InterestMatrix, ReadinessChecklist, ReviewDashboard } from '@/components/sections/PracticeTools';
+import {
+  AcquisitionCalculator,
+  AnswerCard,
+  InterestMatrix,
+  ReadinessChecklist,
+  ReviewDashboard,
+} from '@/components/sections/PracticeTools';
 import {
   ChannelChoice,
   ExpertKnowledge,
   MarketCapacity,
   OnboardingTrial,
 } from '@/components/sections/SpbsVisuals';
+import { OnboardingDashboard } from '@/components/sections/OnboardingDashboard';
 import { Seo } from '@/app/Seo';
 import { getService } from '@/content/services';
-import { spbsVisuals } from '@/content/spbsVisuals';
+import { practiceHeroes } from '@/content/practiceHeroes';
+import { emailChoiceLabels, type EmailContext, type EmailVariant } from '@/content/emailCta';
 import { primaryNav } from '@/content/navigation';
 import { localizedTo, useLocale } from '@/i18n';
 import { PageHero } from '@/components/ui/PageHero';
 import { Breadcrumbs } from '@/components/ui/Breadcrumbs';
 import { Container } from '@/components/ui/Container';
 import { BodyText, Heading } from '@/components/ui/Typography';
-import { ThinLine } from '@/components/ui/ThinLine';
 import { EmailCta } from '@/components/ui/EmailCta';
 import { TextLink } from '@/components/ui/TextLink';
-import { Button } from '@/components/ui/Button';
-import { buildMailto } from '@/content/emailCta';
 import { JsonLd } from '@/components/seo/JsonLd';
-import { trackEvent } from '@/lib/analytics';
 import { absoluteUrl, localizedCanonical } from '@/lib/urls';
-
+import { assetUrl } from '@/lib/utils';
 const editorialCopy = {
   ru: {
     heading: 'Обновление базы знаний через Telegram и ИИ',
-    body: [
-      'Собираем рабочие вопросы через Telegram и настраиваем подготовку обновлений базы с помощью ИИ. Для вашей системы определяем, какие материалы доступны редакции, кто проверяет предложенное изменение и как утверждённая версия попадает в базу. Услугу можно заказать для уже действующей базы.',
-    ],
+    body: 'Сотрудники задают вопросы в Telegram. ИИ готовит правки к статьям по источникам, которые вы одобрили. Ваш эксперт утверждает текст перед публикацией. Всё это можно настроить для действующей базы знаний.',
   },
   en: {
-    heading: 'AI-assisted knowledge base updates via Telegram',
-    body: [
-      'We configure a workflow to collect work questions in Telegram and use AI to draft knowledge-base updates. Together we define which materials the workflow may access, who approves a change and how the approved version is published. You can commission this service for an existing knowledge base.',
-    ],
+    heading: 'Knowledge base updates via Telegram and AI',
+    body: 'We set up a workflow for your existing knowledge base. Staff questions come in through Telegram. AI drafts updates using sources you approve. Your experts review and approve the text before publication.',
   },
 } as const;
 
-const sampleLinks = {
-  'market-research': { href: '#scenario-map', ru: 'Сравнить четыре сценария', en: 'Compare four market entry scenarios' },
-  'strategy-facilitation': { href: '#interest-matrix', ru: 'Открыть матрицу интересов', en: 'View the stakeholder table' },
-  'employee-onboarding': { href: '#readiness-check', ru: 'Проверить готовность новичка', en: 'Try the readiness checklist' },
-  'knowledge-management': { href: '#answer-card', ru: 'Открыть карточку о скидке', en: 'Open the discount approval example' },
-} as const;
-
-const modelCta = {
-  ru: 'Заказать бизнес-модель по нашим данным',
-  en: 'Commission a business model from your data',
-} as const;
+function variantsFor(serviceId: string, locale: 'ru' | 'en'): EmailVariant[] | undefined {
+  const labels = emailChoiceLabels[locale];
+  if (serviceId === 'market-research') {
+    return [
+      { id: 'market-research', label: labels['market-research'], context: 'market-research' },
+      { id: 'market-model-only', label: labels['market-model-only'], context: 'market-model-only' },
+    ];
+  }
+  if (serviceId === 'strategy-facilitation') {
+    return [
+      {
+        id: 'strategy-facilitation',
+        label: labels['strategy-facilitation'],
+        context: 'strategy-facilitation',
+      },
+      {
+        id: 'strategy-facilitator',
+        label: labels['strategy-facilitator'],
+        context: 'strategy-facilitator',
+      },
+    ];
+  }
+  if (serviceId === 'employee-onboarding') {
+    return [
+      {
+        id: 'employee-onboarding',
+        label: labels['employee-onboarding'],
+        context: 'employee-onboarding',
+      },
+      {
+        id: 'onboarding-training',
+        label: labels['onboarding-training'],
+        context: 'onboarding-training',
+      },
+    ];
+  }
+  return undefined;
+}
 
 export function ServicePage() {
   const locale = useLocale();
@@ -63,9 +90,13 @@ export function ServicePage() {
     return <Navigate to={localizedTo('/practices/', locale)} replace />;
   }
 
+  const hero = practiceHeroes[locale][service.id];
   const editorial = editorialCopy[locale];
-  const sampleLink = sampleLinks[service.id];
   const path = service.path.endsWith('/') ? service.path : `${service.path}/`;
+  const variants = variantsFor(service.id, locale);
+  const emailContext = (service.emailKey === 'knowledge-editorial'
+    ? 'knowledge-management'
+    : service.emailKey) as EmailContext;
 
   return (
     <>
@@ -75,7 +106,7 @@ export function ServicePage() {
           {
             '@context': 'https://schema.org',
             '@type': 'Service',
-            name: service.h1,
+            name: hero.h1,
             description: service.description,
             provider: {
               '@type': 'Organization',
@@ -102,7 +133,7 @@ export function ServicePage() {
               {
                 '@type': 'ListItem',
                 position: 3,
-                name: service.h1,
+                name: hero.h1,
                 item: absoluteUrl(localizedCanonical(path, locale)),
               },
             ],
@@ -110,224 +141,316 @@ export function ServicePage() {
         ]}
       />
 
-      <PageHero title={service.h1} subtitle={service.intro}>
-        <Breadcrumbs
-          items={[
-            { label: nav[0]?.label ?? (locale === 'ru' ? 'Главная' : 'Home'), to: '/' },
-            { label: practicesLabel, to: '/practices/' },
-            { label: service.h1 },
-          ]}
-        />
-        <div className="mt-8 flex flex-wrap items-center gap-x-6 gap-y-2">
-          <Button
-            variant="primary"
-            theme="light"
-            href={buildMailto(locale, service.emailKey)}
-            onClick={() =>
-              trackEvent('email_click', {
-                service_id: service.id,
-                lang: locale,
-                placement: 'service-hero',
-              })
-            }
-          >
-            {service.ctaLabel}
-          </Button>
-          <a
-            href={sampleLink.href}
-            className="inline-flex min-h-[44px] items-center font-sans text-[0.9375rem] font-semibold text-accent underline decoration-accent/40 underline-offset-[0.24em]"
-            onClick={() =>
-              trackEvent('example_open', {
-                service_id: service.id,
-                lang: locale,
-                placement: 'service-hero-sample',
-              })
-            }
-          >
-            {sampleLink[locale]}
-          </a>
-        </div>
-      </PageHero>
+      {service.id === 'knowledge-management' ? (
+        <section className="bg-paper pt-28 md:pt-32">
+          <Container className="max-w-[1248px]">
+            <Breadcrumbs
+              items={[
+                { label: nav[0]?.label ?? (locale === 'ru' ? 'Главная' : 'Home'), to: '/' },
+                { label: practicesLabel, to: '/practices/' },
+                { label: locale === 'ru' ? 'Корпоративные базы знаний' : 'Corporate knowledge bases' },
+              ]}
+            />
+            <div className="mt-8 grid items-start gap-10 lg:grid-cols-[minmax(0,1.05fr)_minmax(0,0.95fr)]">
+              <div>
+                <p className="font-sans text-sm font-semibold uppercase tracking-wide text-accent">
+                  {locale === 'ru' ? 'Корпоративные базы знаний' : 'Corporate knowledge bases'}
+                </p>
+                <h1 className="mt-3 font-display text-[clamp(2rem,4vw,3.25rem)] font-medium leading-tight text-ink">
+                  {hero.h1}
+                </h1>
+                <p className="mt-5 max-w-prose font-sans text-lg text-ink-secondary">{hero.task}</p>
+                <div className="mt-8" id="discuss">
+                  <EmailCta
+                    context="knowledge-management"
+                    label={hero.cta}
+                    omitBody
+                    placement="service-hero"
+                  />
+                </div>
+              </div>
+              <figure className="overflow-hidden border border-line">
+                <img
+                  src={assetUrl('images/cover.webp')}
+                  alt={
+                    locale === 'ru'
+                      ? 'Три бумажных профиля, фрагмент чертежа и разомкнутый золотой круг.'
+                      : 'Three paper profiles, a fragment of a technical drawing and an open gold circle.'
+                  }
+                  width={1536}
+                  height={1024}
+                  className="aspect-[3/2] w-full object-cover"
+                  fetchPriority="high"
+                />
+              </figure>
+            </div>
+          </Container>
+        </section>
+      ) : (
+        <PageHero title={hero.h1} subtitle={hero.task}>
+          <Breadcrumbs
+            items={[
+              { label: nav[0]?.label ?? (locale === 'ru' ? 'Главная' : 'Home'), to: '/' },
+              { label: practicesLabel, to: '/practices/' },
+              { label: hero.h1 },
+            ]}
+          />
+          <div className="mt-8" id="discuss">
+            <EmailCta
+              context={emailContext}
+              label={hero.cta}
+              variants={variants}
+              omitBody
+              placement="service-hero"
+            />
+          </div>
+        </PageHero>
+      )}
 
-      {service.id === 'strategy-facilitation' && (
-        <section id="preparation" className="border-b border-line bg-paper-surface py-10 md:py-12">
-          <Container className="max-w-3xl">
+      {service.id !== 'knowledge-management' && (
+        <section className="bg-paper py-section-y-sm md:py-section-y-md">
+          <Container className="max-w-[1168px]">
             <Heading as="h2" className="text-ink">
-              {locale === 'ru' ? 'Подготовка к сессии' : 'Workshop preparation'}
+              {hero.resultsHeading}
             </Heading>
-            <BodyText className="mt-4">
-              {locale === 'ru'
-                ? 'До встречи спрашиваем каждого директора, что он хочет решить и на каких условиях согласится с коллегами. Сводим ответы в одну таблицу.'
-                : 'Before the workshop, we ask each director what they need to decide and what terms they could accept. We put their answers side by side.'}
-            </BodyText>
-            <InterestMatrix />
+            <div
+              id={service.id === 'strategy-facilitation' ? 'preparation' : undefined}
+              className="mt-8 grid gap-8 md:grid-cols-3"
+            >
+              {hero.results.map((item) => (
+                <div key={item.title} className="border-t border-line pt-5">
+                  <h3 className="font-display text-xl font-medium text-ink">{item.title}</h3>
+                  <p className="mt-3 font-sans text-base text-ink-secondary">{item.body}</p>
+                </div>
+              ))}
+            </div>
           </Container>
         </section>
       )}
 
-      {service.id === 'knowledge-management' && (
-        <section id="diagnostics" className="border-b border-line bg-paper-surface py-10 md:py-12">
-          <Container className="max-w-3xl">
-            <Heading as="h2" className="text-ink">
-              {locale === 'ru' ? 'Что происходит, когда эксперт недоступен?' : 'What happens when the expert is away?'}
-            </Heading>
-            <BodyText className="mt-4">
-              {locale === 'ru'
-                ? 'Два типичных повода: сотрудник не находит утверждённый ответ и работа зависит от одного эксперта. После диагностики можно заказать передачу экспертизы, обучение внутренних участников или редакцию базы.'
-                : 'Two typical triggers: staff cannot find an approved answer, and work depends on one expert. After diagnosis you can commission expertise transfer, internal facilitator training or knowledge-base editorial.'}
-            </BodyText>
-            <ExpertKnowledge />
-            <p className="mt-6">
-              <a href="#answer-card" className="font-sans text-sm font-semibold text-accent">
-                {locale === 'ru' ? 'Открыть образец рабочего ответа →' : 'Open a worked answer example →'}
-              </a>
-            </p>
+      {service.id === 'market-research' && (
+        <section className="border-y border-line bg-paper-surface py-section-y-sm md:py-section-y-md">
+          <Container className="max-w-[1168px]">
+            <details id="business-model" className="scroll-mt-[5.5rem]">
+              <summary className="cursor-pointer font-display text-2xl font-medium text-ink">
+                {locale === 'ru' ? 'Канва бизнес-модели по запросу' : 'Business-model canvas on request'}
+              </summary>
+              <BodyText className="mt-4 max-w-3xl">
+                {locale === 'ru'
+                  ? 'По запросу разберём девять блоков модели: клиентов, каналы, доходы, ресурсы, партнёров и структуру затрат. Канва открывается после обсуждения задачи.'
+                  : 'On request we work through nine model blocks: customers, channels, revenue, resources, partners and cost structure. The canvas opens after you discuss the brief.'}
+              </BodyText>
+            </details>
+            <div className="mt-10">
+              <EmailCta
+                context="market-research"
+                variants={variants}
+                omitBody
+                label={locale === 'ru' ? 'Обсудить задачу' : 'Discuss your project'}
+                placement="market-mid"
+              />
+            </div>
+            <MarketCapacity />
+            <ScenarioTable />
+            <div id="example" className="mt-10 scroll-mt-[5.5rem]">
+              <AcquisitionCalculator />
+            </div>
+          </Container>
+        </section>
+      )}
+
+      {service.id === 'strategy-facilitation' && (
+        <section className="border-y border-line bg-paper-surface py-section-y-sm md:py-section-y-md">
+          <Container className="max-w-[1168px]">
+            <div id="team-alignment" className="scroll-mt-[5.5rem]">
+              <Heading as="h2" className="text-ink">
+                {locale === 'ru'
+                  ? 'Пример сессии · Какой проект отложить в интересах холдинга?'
+                  : 'Workshop example · Which project should the group postpone?'}
+              </Heading>
+              <BodyText className="mt-4 max-w-3xl">
+                {locale === 'ru'
+                  ? 'Два руководителя претендуют на одну команду инженеров. На сессии сравнивают последствия переноса и назначают проверку.'
+                  : 'Two directors compete for one engineering team. The workshop compares the cost of delay and sets a review date.'}
+              </BodyText>
+              <p className="mt-2 font-sans text-sm text-ink-secondary">
+                {locale === 'ru' ? 'Данные условные.' : 'Illustrative data.'}
+              </p>
+            </div>
+            <div className="mt-8" id="interest-matrix">
+              <InterestMatrix />
+            </div>
+            <div className="mt-10" id="review-dashboard">
+              <ReviewDashboard />
+            </div>
+            <ChannelChoice />
+            <div id="own-facilitator" className="mt-12 scroll-mt-[5.5rem] border-t border-line pt-10">
+              <Heading as="h2" className="text-ink">
+                {locale === 'ru' ? 'Если у вас свой ведущий' : 'Using your own facilitator?'}
+              </Heading>
+              <BodyText className="mt-4 max-w-3xl">
+                {locale === 'ru'
+                  ? 'Можно отдельно заказать сценарий сессии, бизнес-модель для обсуждения или индивидуальную модель фасилитации.'
+                  : 'You can commission a workshop agenda and script, a business model for discussion or a facilitation plan for a specific decision.'}
+              </BodyText>
+              <div className="mt-6">
+                <EmailCta
+                  context="strategy-facilitator"
+                  omitBody
+                  label={
+                    locale === 'ru' ? 'Обсудить подготовку для ведущего' : 'Discuss support for your facilitator'
+                  }
+                  placement="own-facilitator"
+                />
+              </div>
+            </div>
           </Container>
         </section>
       )}
 
       {service.id === 'employee-onboarding' && (
-        <>
-          <section id="team-route" className="border-b border-line bg-paper-surface py-10 md:py-12">
-            <Container className="max-w-3xl">
+        <section className="border-y border-line bg-paper-surface py-section-y-sm md:py-section-y-md">
+          <Container className="max-w-[1168px]">
+            <OnboardingDashboard initialDay={1} />
+            <div id="readiness-check" className="mt-12 scroll-mt-[5.5rem]">
+              <ReadinessChecklist />
+            </div>
+            <div id="internal-learning" className="mt-12 scroll-mt-[5.5rem]">
               <Heading as="h2" className="text-ink">
-                {locale === 'ru' ? 'Кто принимает работу после объединения отделов' : 'Who signs off work after departments merge?'}
+                {locale === 'ru' ? '«Лидеры учат лидеров»' : 'Leaders Teaching Leaders'}
               </Heading>
-              <BodyText className="mt-4">
+              <BodyText className="mt-4 max-w-3xl">
                 {locale === 'ru'
-                  ? 'Проверим на одном обращении клиента, кто отвечает за него после реорганизации.'
-                  : 'We use one customer request to check who is responsible after the reorganisation.'}
+                  ? 'Ваши руководители и отраслевые эксперты выберут проекты для разбора. Мы подготовим сценарии занятий и поможем руководителям провести их для коллег.'
+                  : 'We work with industry specialists and your managers to turn real projects into training sessions. We help managers lead the first discussions with their colleagues.'}
+              </BodyText>
+            </div>
+            <div id="team-route" className="mt-10 scroll-mt-[5.5rem]">
+              <Heading as="h3" className="text-ink">
+                {locale === 'ru'
+                  ? 'Ситуация после объединения отделов'
+                  : 'Handover after a merger'}
+              </Heading>
+              <BodyText className="mt-3 max-w-3xl">
+                {locale === 'ru'
+                  ? 'Например, после объединения отделов клиент второй день ждёт ответа. На занятии коллеги разберут, кто отвечает клиенту, кто согласует исключение и как проверить, что другой отдел принял задачу.'
+                  : 'For example, two departments have merged and a customer has been waiting two days for a reply. Participants work out who should respond, who can approve an exception and how to confirm the handover.'}
+              </BodyText>
+            </div>
+            <OnboardingTrial />
+          </Container>
+        </section>
+      )}
+
+      {service.id === 'knowledge-management' && (
+        <>
+          <section id="request" className="bg-[#F9F7F2] py-section-y-sm md:py-section-y-md">
+            <Container className="max-w-[1168px]">
+              <p className="font-sans text-sm font-semibold uppercase tracking-wide text-accent">
+                {locale === 'ru' ? 'Пример запроса в бюро' : 'Example client enquiry'}
+              </p>
+              <blockquote className="mt-5 max-w-4xl font-display text-[clamp(1.6rem,3vw,2.35rem)] font-medium leading-snug text-ink">
+                {locale === 'ru' ? (
+                  <>
+                    Вся наша проектная экспертиза держится на нескольких людях.{' '}
+                    <em className="text-[#00635E]">Это наш «золотой круг».</em>
+                  </>
+                ) : (
+                  <>
+                    A handful of people hold most of our project know-how.{' '}
+                    <em className="text-[#00635E]">We call them our “golden circle”.</em>
+                  </>
+                )}
+              </blockquote>
+              <BodyText className="mt-6 max-w-3xl">
+                {locale === 'ru'
+                  ? 'В отчёте одна строчка — «Линию запустили в срок». А за месяц до пуска наш руководитель проекта попросил у поставщика график сборки по узлам. Так он увидел, что поставщик опаздывает, и договорился, чтобы всё нужное для начала монтажа отгрузили отдельно.'
+                  : 'The report simply says the production line started up on time. A month earlier, our project manager had asked the supplier for an assembly schedule by component. That revealed a delay. Our manager arranged for the parts needed to start installation to ship first.'}
+              </BodyText>
+              <BodyText className="mt-4 max-w-3xl">
+                {locale === 'ru'
+                  ? 'Что мы потеряем, если завтра из этого круга уйдут хотя бы двое? Как сохранить логику таких решений и передать другим командам эти профессиональные хитрости?'
+                  : 'What would we lose if just two of those people left tomorrow? How do we preserve the thinking behind those decisions and pass on the tricks of the trade to other teams?'}
               </BodyText>
             </Container>
           </section>
-          <section id="internal-learning" className="border-b border-line bg-paper py-10 md:py-12">
-            <Container className="max-w-3xl">
+
+          <section id="diagnostics" className="bg-paper py-section-y-sm md:py-section-y-md">
+            <Container className="max-w-[1168px]">
               <Heading as="h2" className="text-ink">
-                {locale === 'ru' ? 'Внутреннее обучение' : 'Internal learning'}
+                {hero.resultsHeading}
               </Heading>
-              <BodyText className="mt-4">
-                {locale === 'ru'
-                  ? 'Наставник и сотрудник разбирают передачу задачи и договариваются, по каким признакам она завершена. При необходимости приглашаем отраслевого эксперта.'
-                  : 'The mentor and employee review a handover and agree how to tell when it is complete. We bring in a sector specialist if needed.'}
-              </BodyText>
+              <div className="mt-8 grid gap-8 md:grid-cols-3">
+                {hero.results.map((item) => (
+                  <div key={item.title} className="border-t border-line pt-5">
+                    <h3 className="font-display text-xl font-medium text-ink">{item.title}</h3>
+                    <p className="mt-3 font-sans text-base text-ink-secondary">{item.body}</p>
+                  </div>
+                ))}
+              </div>
+              <div id="ai-editorial" className="mt-12 scroll-mt-[5.5rem] rounded-sm bg-[#F9F7F2] p-6 md:p-8">
+                <p className="font-sans text-sm font-semibold text-accent">
+                  {locale === 'ru' ? 'Отдельная услуга' : 'Available separately'}
+                </p>
+                <Heading as="h3" className="mt-2 text-ink">
+                  {editorial.heading}
+                </Heading>
+                <BodyText className="mt-4">{editorial.body}</BodyText>
+                <div className="mt-6">
+                  <EmailCta
+                    context="knowledge-editorial"
+                    omitBody
+                    label={
+                      locale === 'ru' ? 'Обсудить обновление базы' : 'Discuss knowledge base updates'
+                    }
+                    placement="knowledge-editorial"
+                  />
+                </div>
+              </div>
+              <div className="mt-12 hidden" id="answer-card" aria-hidden="true">
+                <AnswerCard />
+              </div>
+              <div className="mt-12" id="expert-knowledge">
+                <ExpertKnowledge />
+              </div>
             </Container>
           </section>
         </>
       )}
 
-      <section className="bg-paper py-section-y-sm md:py-section-y-md">
-        <Container className="max-w-3xl">
-          <div className="space-y-10">
-            {service.blocks.map((block, index) => (
-              <div key={block.heading}>
-                {index > 0 && <ThinLine className="mb-10" />}
-                <Heading as="h2" className="text-ink">
-                  {block.heading}
-                </Heading>
-                <div className="mt-4 space-y-4">
-                  {block.body.map((p) => (
-                    <BodyText key={p}>{p}</BodyText>
-                  ))}
-                </div>
-                {service.id === 'market-research' && index === 1 && <MarketCapacity />}
-                {service.id === 'strategy-facilitation' && index === 0 && <ChannelChoice />}
-              </div>
-            ))}
-          </div>
-          {service.id === 'market-research' && (
-            <p className="mt-10">
-              <a
-                href={buildMailto(locale, 'market-research', locale === 'ru' ? 'Бизнес-модель по нашим данным' : 'Business model using our research')}
-                className="font-sans text-sm font-semibold text-accent"
-                onClick={() => trackEvent('email_click', { service_id: 'market-research', lang: locale, placement: 'standalone-model' })}
-              >
-                {modelCta[locale]} →
-              </a>
-            </p>
-          )}
-        </Container>
-      </section>
-
-      {service.id === 'market-research' && (
-        <div className="bg-paper pb-10"><Container className="max-w-3xl"><ScenarioTable /></Container></div>
-      )}
-      <section id="example" className="border-y border-line bg-paper-surface py-section-y-sm md:py-section-y-md">
-        <Container className="max-w-3xl">
-          <p className="font-sans text-[0.8125rem] font-semibold text-accent">{service.example.label}</p>
-          <Heading as="h2" className="mt-3 text-ink">
-            {service.example.title}
-          </Heading>
-          <div className="mt-6 space-y-4">
-            {service.example.body.map((p) => (
-              <BodyText key={p}>{p}</BodyText>
-            ))}
-          </div>
-          {service.id === 'market-research' && <AcquisitionCalculator />}
-          {service.id === 'strategy-facilitation' && <ReviewDashboard />}
-          {service.id === 'employee-onboarding' && (
-            <>
-              <ReadinessChecklist />
-              <p className="mt-6">
-                <a href="#onboarding-trial" className="font-sans text-sm font-semibold text-accent">
-                  {spbsVisuals[locale].readinessLink} →
-                </a>
-              </p>
-              <OnboardingTrial />
-            </>
-          )}
-          {service.id === 'knowledge-management' && <AnswerCard />}
-          {service.id === 'market-research' && <p className="mt-6 font-sans text-sm text-ink-secondary">{service.example.note}</p>}
-        </Container>
-      </section>
-
-      {service.secondaryCta && (
-        <section
-          id={service.secondaryCta.anchor}
-          className="border-b border-line bg-paper py-section-y-sm md:py-section-y-md"
-        >
-          <Container className="max-w-3xl">
-            <Heading as="h2" className="text-ink">
-              {editorial.heading}
-            </Heading>
-            <div className="mt-4 space-y-4">
-              {editorial.body.map((p) => (
-                <BodyText key={p}>{p}</BodyText>
-              ))}
-            </div>
-            <div className="mt-8">
-              <EmailCta
-                context={service.secondaryCta.emailKey}
-                label={service.secondaryCta.label}
-                theme="light"
-                placement="knowledge-editorial"
-              />
-            </div>
-          </Container>
-        </section>
-      )}
-
-      <section className="bg-paper py-section-y-sm md:py-section-y-md">
-        <Container className="max-w-3xl">
+      <section id="contact" className="border-t border-line bg-paper py-section-y-sm md:py-section-y-md">
+        <Container className="max-w-[1168px]">
           <Heading as="h2" className="text-ink">
-            {locale === 'ru' ? 'Связанные материалы' : 'Related'}
+            {locale === 'ru' ? 'С чего начать' : 'How to get started'}
           </Heading>
-          <ul className="mt-6 space-y-3">
+          <BodyText className="mt-4 max-w-prose">
+            {locale === 'ru'
+              ? 'Напишите, какое решение предстоит принять. Ответим в течение одного рабочего дня.'
+              : 'Tell us what decision you need to make. We’ll reply within one business day.'}
+          </BodyText>
+          <div className="mt-8">
+            <EmailCta
+              context={emailContext}
+              variants={variants}
+              omitBody
+              label={hero.cta}
+              placement="service-footer"
+            />
+          </div>
+          <ul className="mt-10 space-y-3">
             {service.related.map((item) => (
               <li key={item.to}>
-                <TextLink to={localizedTo(item.to.endsWith('/') || item.to.includes('#') ? item.to : `${item.to}/`, locale)}>
+                <TextLink
+                  to={localizedTo(
+                    item.to.endsWith('/') || item.to.includes('#') ? item.to : `${item.to}/`,
+                    locale,
+                  )}
+                >
                   {item.label} →
                 </TextLink>
               </li>
             ))}
           </ul>
-          <div className="mt-12">
-            <EmailCta
-              context={service.emailKey}
-              label={service.ctaLabel}
-              theme="light"
-              placement="service-footer"
-            />
-          </div>
         </Container>
       </section>
     </>

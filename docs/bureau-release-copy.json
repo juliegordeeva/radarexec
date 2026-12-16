@@ -1,0 +1,585 @@
+{
+  "source": "Bureau_Cursor_Release/Bureau_Cursor_Approval_RU.md",
+  "approved": "2026-12-16",
+  "hero": {
+    "headline": {
+      "ru": "Стратегический консалтинг для собственников и топ-команд",
+      "en": "Strategy consulting for business owners and leadership teams"
+    },
+    "subheadline": {
+      "ru": "Вместе с вами определяем, куда инвестировать, что изменить в работе компании и как подготовить к этому команду.",
+      "en": "We help you decide where to invest, what to change in your business and how to prepare your team."
+    },
+    "primaryLabel": {
+      "ru": "Написать в бюро",
+      "en": "Contact the bureau"
+    },
+    "secondaryLabel": {
+      "ru": "Посмотреть инструменты",
+      "en": "View the tools"
+    }
+  },
+  "approach": {
+    "h2": {
+      "ru": "Наш подход",
+      "en": "Our approach"
+    },
+    "principle": {
+      "ru": "Учитываем, как меняются ваша отрасль и технологии. Проверенные временем модели управления адаптируем к условиям вашего рынка.",
+      "en": "We adapt proven management models to your local market, taking into account changes in your industry and advances in technology."
+    },
+    "pairs": [
+      {
+        "q": {
+          "ru": "Во что стоит инвестировать?",
+          "en": "Where is it worth investing?"
+        },
+        "a": {
+          "ru": "Проверяем спрос и рассчитываем затраты на запуск и перезапуск продуктов и направлений бизнеса. Отдельно оцениваем стоимость автоматизации и цифровизации процессов.",
+          "en": "We assess demand and estimate the cost of launching or relaunching products and business lines. We also estimate what it would cost to automate and digitalise processes."
+        }
+      },
+      {
+        "q": {
+          "ru": "Кто отвечает за результат?",
+          "en": "Who is accountable for results?"
+        },
+        "a": {
+          "ru": "На стратегических сессиях помогаем директорам договориться о приоритетах. Для каждой задачи определяем, кто за неё отвечает и когда проверим результат.",
+          "en": "In strategy workshops, we help executives agree on priorities. For each task, we agree who will take responsibility and when to review progress."
+        }
+      },
+      {
+        "q": {
+          "ru": "Как сохранить опыт в компании?",
+          "en": "How do you keep expertise in the company?"
+        },
+        "a": {
+          "ru": "Вместе с вашими экспертами создаём программы адаптации, курсы и базы знаний.",
+          "en": "We work with your experts to develop onboarding programmes, courses and knowledge bases."
+        }
+      }
+    ]
+  },
+  "directions": {
+    "headline": {
+      "ru": "Направления работы",
+      "en": "What we work on"
+    },
+    "editorialNote": {
+      "ru": "Отдельная услуга — обновление базы знаний через Telegram и ИИ",
+      "en": "Separate service: knowledge base updates via Telegram and AI"
+    },
+    "items": [
+      {
+        "id": "market-research",
+        "label": {
+          "ru": "Исследование рынка и бизнес-модель",
+          "en": "Market research and business models"
+        },
+        "outcome": {
+          "ru": "Расчёт затрат на запуск, прогноз спроса и условия, при которых окупятся вложения.",
+          "en": "Launch costs, a demand forecast and the sales volume needed to recover your investment."
+        }
+      },
+      {
+        "id": "strategy-facilitation",
+        "label": {
+          "ru": "Стратегические сессии",
+          "en": "Strategy workshops"
+        },
+        "outcome": {
+          "ru": "Решения по ключевым проектам, ответственные и график контрольных встреч.",
+          "en": "Agreed priorities for key projects, who is responsible and when to review progress."
+        }
+      },
+      {
+        "id": "employee-onboarding",
+        "label": {
+          "ru": "Адаптация и обучение",
+          "en": "Onboarding and training"
+        },
+        "outcome": {
+          "ru": "Программа для конкретной должности с заданиями и критериями оценки.",
+          "en": "A role-specific programme with practical assignments and assessment criteria."
+        }
+      },
+      {
+        "id": "knowledge-management",
+        "label": {
+          "ru": "Корпоративные базы знаний",
+          "en": "Corporate knowledge bases"
+        },
+        "outcome": {
+          "ru": "Разборы проектов, решения опытных руководителей и рекомендации для следующих команд.",
+          "en": "Project reviews that explain why experienced managers made key decisions and how other teams can apply them."
+        }
+      }
+    ]
+  },
+  "toolsHeading": {
+    "ru": "Инструменты для решений руководителя",
+    "en": "Tools for executive decisions"
+  },
+  "knowledgeHome": {
+    "eyebrow": {
+      "ru": "Пример запроса в бюро",
+      "en": "Example client enquiry"
+    },
+    "quote": {
+      "ru": "Вся наша проектная экспертиза держится на нескольких людях. *Это наш «золотой круг».*",
+      "en": "A handful of people hold most of our project know-how. *We call them our “golden circle”.*"
+    },
+    "question": {
+      "ru": "Что мы потеряем, если завтра из этого круга уйдут хотя бы двое?",
+      "en": "What would we lose if just two of those people left tomorrow?"
+    },
+    "linkLabel": {
+      "ru": "Как сохранить опыт проектных команд",
+      "en": "How to retain project expertise"
+    }
+  },
+  "international": {
+    "headline": {
+      "ru": "Работа с международными командами",
+      "en": "Working with international teams"
+    },
+    "body": {
+      "ru": "Проводим сессии на русском, английском и французском языках. Работали с командами в странах СНГ, на Ближнем Востоке, в Северной Африке, Латинской Америке и Юго-Восточной Азии.",
+      "en": "We run workshops in English, Russian and French. Our team has worked across the CIS, the Middle East and North Africa, Latin America and Southeast Asia."
+    }
+  },
+  "contact": {
+    "headline": {
+      "ru": "Написать в бюро",
+      "en": "Contact the bureau"
+    },
+    "body": {
+      "ru": "Какое решение предстоит принять вашей команде? Если срок уже известен, укажите его в письме.",
+      "en": "What decision does your team need to make? If you have a deadline, please include it in your email."
+    },
+    "subject": {
+      "ru": "Задача для РАДАР EXECUTIVE",
+      "en": "Enquiry for RADAR EXECUTIVE"
+    }
+  },
+  "dashboard": {
+    "type": {
+      "ru": "Управленческий дашборд",
+      "en": "Executive dashboard"
+    },
+    "slice": {
+      "ru": "15 июня",
+      "en": "15 June"
+    },
+    "title": {
+      "ru": "Исполнение стратегии",
+      "en": "Strategy execution"
+    },
+    "center": {
+      "ru": "12 инициатив",
+      "en": "12 initiatives"
+    },
+    "legendOnTrack": {
+      "ru": "8 · По плану",
+      "en": "8 · On track"
+    },
+    "legendAtRisk": {
+      "ru": "3 · Есть риск задержки",
+      "en": "3 · At risk of delay"
+    },
+    "legendOverdue": {
+      "ru": "1 · Срок нарушен",
+      "en": "1 · Overdue"
+    },
+    "initiative": {
+      "ru": "Открытие филиала 1 июля",
+      "en": "Branch opening on 1 July"
+    },
+    "checkpoint": {
+      "ru": "Набор инженеров",
+      "en": "Engineer recruitment"
+    },
+    "status": {
+      "ru": "Задержка 5 дней",
+      "en": "5 days overdue"
+    },
+    "planScale": {
+      "ru": "План к 10 июня · 6",
+      "en": "Target by 10 June · 6"
+    },
+    "actualScale": {
+      "ru": "Факт на 15 июня · 4",
+      "en": "Actual on 15 June · 4"
+    },
+    "decisionGroupLabel": {
+      "ru": "Решение на контрольной встрече",
+      "en": "Review meeting decision"
+    },
+    "beforeLabel": {
+      "ru": "До встречи",
+      "en": "Before the review"
+    },
+    "afterLabel": {
+      "ru": "После встречи",
+      "en": "After the review"
+    },
+    "before": {
+      "ru": "Перевести двух инженеров из соседнего филиала на месяц или отложить открытие до августа?",
+      "en": "Should we transfer two engineers from a nearby branch for a month or postpone the opening until August?"
+    },
+    "after": {
+      "ru": "Открываем филиал 1 июля. На месяц переводим двух инженеров из соседнего филиала.",
+      "en": "The branch will open on 1 July. Two engineers from a nearby branch will join the team for a month."
+    },
+    "nextCheck": {
+      "ru": "22 июня операционный директор проверит, все ли смены закрыты в обоих филиалах.",
+      "en": "On 22 June, the operations director will check that every shift at both branches is covered."
+    },
+    "note": {
+      "ru": "Данные условные",
+      "en": "Illustrative data"
+    }
+  },
+  "emailSubjects": {
+    "general": {
+      "ru": "Задача для РАДАР EXECUTIVE",
+      "en": "Enquiry for RADAR EXECUTIVE"
+    },
+    "market-research": {
+      "ru": "Исследование рынка и бизнес-модель",
+      "en": "Market research and business model"
+    },
+    "market-model-only": {
+      "ru": "Бизнес-модель по нашим данным",
+      "en": "Business model using our research"
+    },
+    "strategy-facilitation": {
+      "ru": "Стратегическая сессия",
+      "en": "Strategy workshop"
+    },
+    "strategy-facilitator": {
+      "ru": "Подготовка сессии для нашего ведущего",
+      "en": "Workshop design for our facilitator"
+    },
+    "employee-onboarding": {
+      "ru": "Адаптация сотрудников",
+      "en": "Employee onboarding"
+    },
+    "onboarding-training": {
+      "ru": "Корпоративное обучение",
+      "en": "Team training"
+    },
+    "knowledge-management": {
+      "ru": "Как сохранить опыт проектных команд",
+      "en": "Retaining project knowledge"
+    },
+    "knowledge-editorial": {
+      "ru": "Обновление базы знаний через Telegram и ИИ",
+      "en": "AI-assisted knowledge base updates via Telegram"
+    },
+    "founder": {
+      "ru": "Обсудить проект с Юлией Гордеевой",
+      "en": "Discuss a project with Julia V. Gordeeva"
+    },
+    "strategic-modules": {
+      "ru": "Двухнедельные стратегические модули",
+      "en": "Two-week strategy programme"
+    }
+  },
+  "practiceHeroes": {
+    "market-research": {
+      "h1": {
+        "ru": "Исследование рынка и бизнес-модель",
+        "en": "Market research and business modelling"
+      },
+      "task": {
+        "ru": "Проверим, кто готов покупать по вашей цене, сколько будет стоить запуск и при каком объёме продаж он окупится.",
+        "en": "We test whether buyers will pay your price, estimate launch costs and calculate how much you need to sell to break even."
+      },
+      "cta": {
+        "ru": "Обсудить задачу",
+        "en": "Discuss your project"
+      },
+      "resultsHeading": {
+        "ru": "Что получит ваша команда",
+        "en": "What your team receives"
+      },
+      "results": [
+        {
+          "title": {
+            "ru": "Оценку спроса",
+            "en": "Demand assessment"
+          },
+          "body": {
+            "ru": "Кто готов покупать, как выбирает поставщика и на каких условиях работает с ним сегодня.",
+            "en": "Who is willing to buy, how they choose a supplier and what terms they have today."
+          }
+        },
+        {
+          "title": {
+            "ru": "Бизнес-модель с расчётами",
+            "en": "A working business model"
+          },
+          "body": {
+            "ru": "Меняйте цену, объём продаж или затраты в модели и сравнивайте прибыль в разных сценариях.",
+            "en": "Adjust prices, sales volumes or costs to compare profit across scenarios."
+          }
+        },
+        {
+          "title": {
+            "ru": "Рекомендации по запуску",
+            "en": "Launch recommendations"
+          },
+          "body": {
+            "ru": "Предложим, с какого сегмента начать. При необходимости проведём тестовые продажи вместе с вашей командой.",
+            "en": "We recommend which segment to approach first. If needed, we run a sales pilot with your team."
+          }
+        }
+      ]
+    },
+    "strategy-facilitation": {
+      "h1": {
+        "ru": "Стратегические сессии для топ-команд",
+        "en": "Strategy workshops for leadership teams"
+      },
+      "task": {
+        "ru": "Поможем собственникам и директорам договориться, какие проекты продолжать, какие отложить и как распределить бюджет и время команды.",
+        "en": "We help business owners and executives agree on which projects to pursue, which to put on hold and how to allocate funding and staff time."
+      },
+      "cta": {
+        "ru": "Обсудить сессию",
+        "en": "Discuss a workshop"
+      },
+      "resultsHeading": {
+        "ru": "Что получит ваша команда",
+        "en": "What your team receives"
+      },
+      "results": [
+        {
+          "title": {
+            "ru": "Записку к обсуждению",
+            "en": "A briefing note"
+          },
+          "body": {
+            "ru": "До сессии поговорим с каждым участником. Выясним, в чём расходятся оценки руководителей и какие данные стоит сверить.",
+            "en": "We speak to each participant before the workshop to identify where views differ and what evidence the team needs."
+          }
+        },
+        {
+          "title": {
+            "ru": "Протокол решений",
+            "en": "A record of decisions"
+          },
+          "body": {
+            "ru": "На сессии сравним варианты и их последствия. Для каждого решения зафиксируем ответственного, ресурсы, первый шаг и срок.",
+            "en": "We compare the options and their consequences. For each decision, we record who is responsible, the resources available, the first step and the deadline."
+          }
+        },
+        {
+          "title": {
+            "ru": "План контрольных встреч",
+            "en": "A review schedule"
+          },
+          "body": {
+            "ru": "Договоримся, когда и по каким показателям проверим результат. По вашему запросу проведём эти встречи и поможем скорректировать план.",
+            "en": "We agree when to review progress and which measures to use. We can also lead the follow-up meetings and help your team adjust the plan."
+          }
+        }
+      ]
+    },
+    "employee-onboarding": {
+      "h1": {
+        "ru": "Адаптация сотрудников и обучение команд",
+        "en": "Employee onboarding and team training"
+      },
+      "task": {
+        "ru": "Вместе с вашими экспертами разработаем программу для конкретной должности и команды. Руководитель увидит, какие задачи уже можно поручить сотруднику без помощи наставника.",
+        "en": "We work with your experts to design training for a specific role and team. Managers can see which tasks each employee is ready to handle without a mentor."
+      },
+      "cta": {
+        "ru": "Обсудить программу",
+        "en": "Discuss a programme"
+      },
+      "resultsHeading": {
+        "ru": "Что получит ваша команда",
+        "en": "What your team receives"
+      },
+      "results": [
+        {
+          "title": {
+            "ru": "Маршрут адаптации",
+            "en": "An onboarding plan"
+          },
+          "body": {
+            "ru": "Составим план первых недель. Укажем, что наставник покажет новичку, что они сделают вместе и с какой задачи сотрудник начнёт самостоятельную работу.",
+            "en": "We map out the first few weeks, from tasks the mentor demonstrates to those they practise together and the first assignment the new hire handles independently."
+          }
+        },
+        {
+          "title": {
+            "ru": "Задания и критерии оценки",
+            "en": "Practical tasks and assessment criteria"
+          },
+          "body": {
+            "ru": "Новичок получит задание, наставник — лист наблюдения, руководитель — критерии оценки. Для HR подготовим вопросы о том, где новичку нужна поддержка.",
+            "en": "New hires get a practical assignment, mentors get an observation checklist and managers get assessment criteria. We give HR questions to ask about support the new hire still needs."
+          }
+        },
+        {
+          "title": {
+            "ru": "Оценку вовлечённости",
+            "en": "An employee engagement assessment"
+          },
+          "body": {
+            "ru": "Методологи и бизнес-психологи бюро подберут российские и международные методики, проверенные в вашей отрасли. Отдельно оценим, готовы ли сотрудники рекомендовать компанию как работодателя (eNPS).",
+            "en": "Our learning designers and business psychologists choose methods tested in your industry and adapt them to your market. We use eNPS to measure how likely employees are to recommend you as an employer."
+          }
+        }
+      ]
+    },
+    "knowledge-management": {
+      "h1": {
+        "ru": "Что останется в компании, когда уйдут руководители проектов?",
+        "en": "What stays with your company when project managers leave?"
+      },
+      "task": {
+        "ru": "Поможем сохранить то, что редко попадает в отчёты. Вместе с командой разберём, какие решения привели к успеху и как применить этот опыт в следующих проектах.",
+        "en": "We help you capture what rarely makes it into the final report. We work with your team to understand which decisions made the project a success and how others can build on that experience."
+      },
+      "cta": {
+        "ru": "Обсудить проект",
+        "en": "Discuss your project"
+      },
+      "resultsHeading": {
+        "ru": "Как работает бюро",
+        "en": "How we work"
+      },
+      "results": [
+        {
+          "title": {
+            "ru": "Разбор ключевых решений",
+            "en": "Key project decisions"
+          },
+          "body": {
+            "ru": "В первые 30 дней выберем с вами проекты для разбора. Изучим документы и расспросим участников, какие варианты они рассматривали и что повлияло на выбор.",
+            "en": "In the first 30 days, we choose projects with you, review the records and talk to the people involved. We find out which options they considered and what shaped their decisions."
+          }
+        },
+        {
+          "title": {
+            "ru": "Корпоративная база знаний",
+            "en": "A knowledge base for your teams"
+          },
+          "body": {
+            "ru": "Создадим базу или доработаем вашу платформу. Для следующего запуска у команды будут образец письма поставщику и перечень признаков, по которым можно заранее заметить задержку.",
+            "en": "We build or adapt your knowledge base. For the next launch, the team will have a sample email to the supplier and a list of early warning signs to look for."
+          }
+        },
+        {
+          "title": {
+            "ru": "«Лидеры учат лидеров»",
+            "en": "Leaders Teaching Leaders"
+          },
+          "body": {
+            "ru": "Подготовим учебные кейсы и задания для оценки компетенций. Научим руководителей проводить разборы для коллег. Покажем редакторам, как обновлять материалы в базе.",
+            "en": "We use your projects to create case studies and practical assessment tasks. We train managers to lead case discussions and in-house editors to keep the material up to date."
+          }
+        }
+      ]
+    }
+  },
+  "founder": {
+    "role": {
+      "ru": "Основатель бюро РАДАР EXECUTIVE",
+      "en": "Founder of RADAR EXECUTIVE"
+    },
+    "name": {
+      "ru": "Юлия Гордеева",
+      "en": "Julia V. Gordeeva"
+    },
+    "experienceHighlight": {
+      "ru": "20 лет",
+      "en": "20 years"
+    },
+    "experienceContinuation": {
+      "ru": "опыта в руководстве международными программами развития топ-менеджеров (C-level) и в международном консалтинге.",
+      "en": "of experience leading global development programmes for C-level executives and working in international consulting."
+    },
+    "bio": {
+      "ru": "Юлия руководила программами MBA в Международной школе бизнеса РЭУ им. Г. В. Плеханова. Преподавала в бизнес-школах Франции, Китая и Японии. В ОАЭ вела тренинги по межкультурной деловой коммуникации.",
+      "en": "Julia led MBA programmes at Plekhanov International Business School and taught at business schools in France, China and Japan. In the UAE, she ran workshops on cross-cultural business communication."
+    },
+    "expertise": [
+      {
+        "ru": "Стратегическое планирование бизнес-систем",
+        "en": "Strategic planning for business systems"
+      },
+      {
+        "ru": "Бизнес-моделирование",
+        "en": "Business modelling"
+      },
+      {
+        "ru": "Стратегия личного бренда руководителей",
+        "en": "Personal brand strategy for executives"
+      }
+    ],
+    "portfolioLabel": {
+      "ru": "Международное портфолио",
+      "en": "International portfolio"
+    },
+    "contactLabel": {
+      "ru": "Написать в бюро",
+      "en": "Contact the bureau"
+    },
+    "emailSubject": {
+      "ru": "Обсудить проект с Юлией Гордеевой",
+      "en": "Discuss a project with Julia V. Gordeeva"
+    },
+    "replyNote": {
+      "ru": "Ответим в течение одного рабочего дня.",
+      "en": "We’ll reply within one business day."
+    },
+    "photoAlt": {
+      "ru": "Юлия Гордеева с микрофоном на сцене",
+      "en": "Julia V. Gordeeva on stage with a microphone"
+    }
+  },
+  "emailChoiceLabels": {
+    "market-research": {
+      "ru": "Исследование и модель",
+      "en": "Research and modelling"
+    },
+    "market-model-only": {
+      "ru": "Только бизнес-модель",
+      "en": "Business model only"
+    },
+    "strategy-facilitation": {
+      "ru": "Проведение сессии",
+      "en": "Facilitated workshop"
+    },
+    "strategy-facilitator": {
+      "ru": "У нас свой ведущий",
+      "en": "We have a facilitator"
+    },
+    "employee-onboarding": {
+      "ru": "Адаптация сотрудников",
+      "en": "Employee onboarding"
+    },
+    "onboarding-training": {
+      "ru": "Обучение команды",
+      "en": "Team training"
+    }
+  },
+  "notes": {
+    "directionsHeadlineEn": "EN directions H2 «What we work on» taken from Bureau_Home_Review.html; Approval §10 table lists practice label+outcome only, not the H2 EN.",
+    "decisionGroupLabel": "«Решение на контрольной встрече» / “Review meeting decision” from theme 3 implementation text and Bureau_Review_03.html (not a separate row in the dashboard copy table).",
+    "notIncluded": [
+      "Full founder portfolio dialog text (dialog#folio in Bureau_Founder_RU_EN.html)",
+      "Scenario map / tools section story copy",
+      "Business-model canvas block strings",
+      "Practice page secondary blocks (own facilitator, Leaders Teaching Leaders, AI editorial body beyond subject)",
+      "Catalog format CTA labels beyond strategic-modules subject"
+    ]
+  }
+}

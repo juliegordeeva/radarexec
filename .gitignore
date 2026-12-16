@@ -7,3 +7,7 @@ dist
 dist-ssr
 *.local
 .DS_Store
+
+# Design-pack HTML/PNG (hangs Vite/CSS when scanned from repo root)
+Bureau_Cursor_Release/
+Bureau_Cursor_Release.off/

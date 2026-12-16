@@ -8,6 +8,7 @@ import { Breadcrumbs } from '@/components/ui/Breadcrumbs';
 import { Container } from '@/components/ui/Container';
 import { BodyText, Heading } from '@/components/ui/Typography';
 import { ExpertCard } from '@/components/ui/ExpertCard';
+import { FounderCard } from '@/components/ui/FounderCard';
 import { EmailCta } from '@/components/ui/EmailCta';
 import { TextLink } from '@/components/ui/TextLink';
 
@@ -49,6 +50,7 @@ export function ExpertsPage() {
   const seo = seoContent[locale].experts;
   const t = copy[locale];
   const nav = primaryNav[locale];
+  const others = c.experts.filter((expert) => !expert.isFounder);
 
   return (
     <>
@@ -70,16 +72,16 @@ export function ExpertsPage() {
             </Heading>
             <BodyText className="mt-4">{t.assemblyText}</BodyText>
             <TextLink to={localizedTo('/practices/market-research/#scenario-map', locale)}>
-              {locale === 'ru' ? 'Какие данные понадобятся для решения о запуске' : 'See what evidence the directors use to decide on a launch'}
+              {locale === 'ru'
+                ? 'Какие данные понадобятся для решения о запуске'
+                : 'See what evidence the directors use to decide on a launch'}
             </TextLink>
           </div>
 
-          <div className="mb-12 max-w-3xl border-l border-line pl-6">
-            <BodyText>{c.founderNote}</BodyText>
-          </div>
+          <FounderCard />
 
-          <div className="grid gap-10 sm:grid-cols-2 lg:grid-cols-3">
-            {c.experts.map((expert) => (
+          <div className="mt-14 grid gap-10 sm:grid-cols-2 lg:grid-cols-3">
+            {others.map((expert) => (
               <ExpertCard key={expert.id} expert={expert} />
             ))}
           </div>
@@ -101,7 +103,7 @@ export function ExpertsPage() {
           </Heading>
           <BodyText className="mt-4 max-w-prose">{t.ctaText}</BodyText>
           <div className="mt-8">
-            <EmailCta context="general" theme="light" placement="experts" />
+            <EmailCta context="general" theme="light" placement="experts" omitBody />
           </div>
         </Container>
       </section>
