@@ -1,4 +1,4 @@
-import { useEffect, useId, useRef, useState, type ReactNode } from 'react';
+import { useEffect, useId, useRef, useState, type ReactElement } from 'react';
 import { founderCard, founderPortfolio } from '@/content/founder';
 import type { Locale } from '@/content/types';
 import type { PortfolioBlock } from '@/content/founderPortfolio';
@@ -53,12 +53,14 @@ export function FounderCard() {
   const [emailKey, setEmailKey] = useState(0);
   const [emailDefaultOpen, setEmailDefaultOpen] = useState(false);
   const [contactSubject, setContactSubject] = useState(card.emailSubject);
+  const [emailLocale, setEmailLocale] = useState<Locale>(pageLocale);
 
   const portfolio = founderPortfolio[dialogLang];
 
   useEffect(() => {
     setDialogLang(pageLocale);
     setContactSubject(founderCard[pageLocale].emailSubject);
+    setEmailLocale(pageLocale);
   }, [pageLocale]);
 
   const openPortfolio = () => {
@@ -80,6 +82,7 @@ export function FounderCard() {
 
   const openContactFromPortfolio = () => {
     setContactSubject(founderCard[dialogLang].emailSubject);
+    setEmailLocale(dialogLang);
     setEmailDefaultOpen(true);
     setEmailKey((k) => k + 1);
     closePortfolio(false);
@@ -97,7 +100,7 @@ export function FounderCard() {
     chapter.focus();
   };
 
-  const langButtons = (['ru', 'en'] as const).flatMap((lang, index) => {
+  const langButtons = (['ru', 'en'] as const).flatMap((lang, index): ReactElement[] => {
     const button = (
       <button
         key={lang}
@@ -119,12 +122,13 @@ export function FounderCard() {
         /
       </span>,
       button,
-    ] as ReactNode[];
+    ];
   });
 
   return (
     <article
-      className="grid grid-cols-1 gap-5 border-b border-line pb-8 md:grid-cols-[minmax(0,39fr)_minmax(0,55fr)] md:gap-x-[6%] md:gap-y-5"
+      id="yulia-gordeeva"
+      className="scroll-mt-[5.5rem] grid grid-cols-1 gap-5 border-b border-line pb-8 md:grid-cols-[minmax(0,39fr)_minmax(0,55fr)] md:gap-x-[6%] md:gap-y-5"
       aria-labelledby={titleId}
     >
       <div className="md:col-start-2 md:row-start-1">
@@ -197,11 +201,20 @@ export function FounderCard() {
               context="founder"
               label={card.contactLabel}
               subjectOverride={contactSubject}
+              localeOverride={emailLocale}
               theme="light"
               placement="founder-card"
               panel
               omitBody
+              showHint
               defaultOpen={emailDefaultOpen}
+              onOpenChange={(open) => {
+                if (!open) {
+                  setEmailDefaultOpen(false);
+                  setEmailLocale(pageLocale);
+                  setContactSubject(founderCard[pageLocale].emailSubject);
+                }
+              }}
               className="[&>button]:w-full sm:[&>button]:w-auto"
             />
           </div>

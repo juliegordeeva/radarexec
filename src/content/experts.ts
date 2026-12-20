@@ -16,7 +16,7 @@ export const expertsContent: Record<Locale, ExpertsContent> = {
     meta: { id: 'experts', label: 'Эксперты' },
     headline: 'Кто ведёт проекты бюро',
     intro:
-      'Наша команда складывается с 2006 года. Кто войдёт в проект, зависит от вопроса. Спрос проверяет исследователь, экономику рассчитывает специалист по бизнес-моделям, встречу директоров ведёт фасилитатор.',
+      'Если вы решаете, стоит ли выпускать новый продукт, начнём с анализа спроса и расчёта затрат. Если директора по-разному оценивают перспективы проекта, соберём их на стратегическую сессию.',
     founderNote:
       'Юлия Гордеева основала РАДАР EXECUTIVE и руководит разработкой практики бизнес-моделирования. Она помогает руководителям разных подразделений и стран сопоставить расчёты и договориться, кто отвечает за принятое решение.',
     experts: [
@@ -38,7 +38,9 @@ export const expertsContent: Record<Locale, ExpertsContent> = {
         id: 'oleg-emikh',
         name: 'Олег Емих',
         role: 'Директор разработки',
-        specialization: 'Управление образовательными системами',
+        specialization: 'Корпоративное образование',
+        exampleTask:
+          'Как выстроить обучение внутри компании? Олег руководил корпоративной академией и работает с системами подготовки руководителей.',
         photo: 'images/oleg-emikh.png',
         education: 'Кандидат технических наук.',
         experience: [
@@ -51,7 +53,9 @@ export const expertsContent: Record<Locale, ExpertsContent> = {
         id: 'olga-gordeeva',
         name: 'Ольга Гордеева',
         role: 'Директор разработки',
-        specialization: 'Управление продуктом и продуктовая аналитика',
+        specialization: 'Продукт и аналитика',
+        exampleTask:
+          'Какие данные о клиентах стоит проверить перед запуском продукта? Ольга руководила продуктовой аналитикой в трёх банках.',
         photo: 'images/olga-gordeeva.png',
         photoPosition: 'center',
         education:
@@ -65,7 +69,9 @@ export const expertsContent: Record<Locale, ExpertsContent> = {
         id: 'valeria-lipova',
         name: 'Валерия Липова',
         role: 'Директор разработки',
-        specialization: 'Оценка эффективности бизнеса',
+        specialization: 'Эффективность бизнеса',
+        exampleTask:
+          'Как оценить отдачу от нового канала продаж? Валерия более десяти лет занимается развитием бизнеса и электронной коммерцией.',
         photo: 'images/valeria-lipova.jpg',
         education: 'Юрист, продюсер.',
         experience: [
@@ -76,7 +82,9 @@ export const expertsContent: Record<Locale, ExpertsContent> = {
         id: 'lada-kuzminskaya',
         name: 'Лада Кузминская',
         role: 'Директор разработки',
-        specialization: 'Маркетинг, PR, GR',
+        specialization: 'Маркетинг и партнёрства',
+        exampleTask:
+          'Как привлечь к образовательному проекту компании и государственные организации? Лада более двенадцати лет работает в сфере образования и развивает такие партнёрства.',
         photo: 'images/lada-kuzminskaya.png',
         education: 'Метрология, экономика и управление, международное управление, MBA.',
         experience: [
@@ -87,7 +95,9 @@ export const expertsContent: Record<Locale, ExpertsContent> = {
         id: 'elizaveta-sarycheva',
         name: 'Елизавета Сарычева',
         role: 'Директор разработки',
-        specialization: 'Лидерская устойчивость',
+        specialization: 'Устойчивость руководителя',
+        exampleTask:
+          'Как руководителю действовать под давлением, когда у команды меняются приоритеты? В опыте Елизаветы — международный консалтинг, проекты Олимпийских игр и FIFA.',
         photo: 'images/elizaveta-sarycheva.jpg',
         education: 'Менеджмент (туризм), управление организацией (Франция, магистр), коучинг (ICF).',
         experience: [
@@ -100,7 +110,7 @@ export const expertsContent: Record<Locale, ExpertsContent> = {
     meta: { id: 'experts', label: 'Experts' },
     headline: 'Who leads our projects',
     intro:
-      'We have been building this team since 2006. Who joins a project depends on the decision. A researcher tests demand, a financial modeller works through the figures and a facilitator chairs the directors’ meeting.',
+      'For a new product, we start by assessing demand and estimating costs. If directors disagree about the project’s prospects, we bring them together for a strategy workshop.',
     founderNote:
       'Yulia Gordeeva founded RADAR EXECUTIVE and leads the development of its business modelling practice. She helps executives across functions and countries compare the figures and agree who will act on the decision.',
     experts: [
@@ -122,7 +132,9 @@ export const expertsContent: Record<Locale, ExpertsContent> = {
         id: 'oleg-emikh',
         name: 'Oleg Emikh',
         role: 'Strategic Development Director',
-        specialization: 'Management of educational systems',
+        specialization: 'Corporate education',
+        exampleTask:
+          'How can a company build its own training programmes? Oleg has led a corporate academy and works on management education.',
         photo: 'images/oleg-emikh.png',
         education: 'PhD.',
         experience: [
@@ -136,6 +148,8 @@ export const expertsContent: Record<Locale, ExpertsContent> = {
         name: 'Olga Gordeeva',
         role: 'Strategic Development Director',
         specialization: 'Product management and analytics',
+        exampleTask:
+          'What customer data should you examine before launching a product? Olga has led product analytics at three banks.',
         photo: 'images/olga-gordeeva.png',
         photoPosition: 'center',
         education:
@@ -149,7 +163,9 @@ export const expertsContent: Record<Locale, ExpertsContent> = {
         id: 'valeria-lipova',
         name: 'Valeria Lipova',
         role: 'Strategic Development Director',
-        specialization: 'Business performance assessment',
+        specialization: 'Business performance',
+        exampleTask:
+          'What return can a new sales channel deliver? Valeria has over a decade of experience in business development and e-commerce.',
         photo: 'images/valeria-lipova.jpg',
         education: 'Lawyer, producer.',
         experience: [
@@ -160,7 +176,9 @@ export const expertsContent: Record<Locale, ExpertsContent> = {
         id: 'lada-kuzminskaya',
         name: 'Lada Kuzminskaya',
         role: 'Strategic Development Director',
-        specialization: 'Marketing, PR, GR',
+        specialization: 'Marketing and partnerships',
+        exampleTask:
+          'How can an education programme bring together businesses and public institutions? Lada has worked in education and partnerships for over twelve years.',
         photo: 'images/lada-kuzminskaya.png',
         education: 'Metrology, economics and management, international management, MBA.',
         experience: [
@@ -171,7 +189,9 @@ export const expertsContent: Record<Locale, ExpertsContent> = {
         id: 'elizaveta-sarycheva',
         name: 'Elizaveta Sarycheva',
         role: 'Strategic Development Director',
-        specialization: 'Leadership resilience',
+        specialization: 'Leadership under pressure',
+        exampleTask:
+          'How can a leader respond when priorities change under pressure? Elizaveta’s experience spans international consulting, the Olympic Games and FIFA projects.',
         photo: 'images/elizaveta-sarycheva.jpg',
         education:
           'Management (tourism), organizational management (France, Master’s), coaching (ICF).',

@@ -12,14 +12,48 @@ export const scenarioMap = {
     decision: 'Решение',
     link: 'Сравнить четыре сценария',
     fullTitle: 'Четыре варианта выхода в регион',
-    thresholds: 'Для этого примера директора договорились о двух условиях. Хотя бы три из десяти опрошенных компаний должны письменно подтвердить готовность заказать обслуживание по предложенной цене. Бригада должна успеть за четыре часа на всех пяти пробных выездах.',
+    thresholds:
+      'Для этого примера директора договорились о двух условиях. Хотя бы три из десяти опрошенных компаний должны письменно подтвердить готовность заказать обслуживание по предложенной цене. Бригада должна успеть за четыре часа на всех пяти пробных выездах.',
     headings: ['Готовы заказать', 'Выезды в срок', 'Что делать'],
     foot: 'Цифры условные. Письменное подтверждение показывает интерес по указанной цене. Прогноз выручки потребует данных о заключённых договорах и затратах.',
+    rowLabels: ['5 в срок', '0–4 в срок'],
+    colLabels: ['0–2 подтверждения', '3–10 подтверждений'],
+    axisY: 'Выезды за четыре часа из пяти',
+    axisX: 'Подтверждения цены из десяти',
+    checkTitle: 'Проверить свои данные',
+    checkIntro:
+      'Для запуска нужны минимум 3 подтверждения из 10 и 5 выездов из 5 в срок. Приезд ровно за 4 часа засчитывается.',
+    confirmLabel: 'Письменные подтверждения из 10',
+    visitLabel: 'Выезды в срок из 5',
+    pick: 'Выберите число',
+    needBoth: 'Нужны результаты опроса 10 компаний и всех 5 выездов.',
+    needConfirm: 'Укажите, сколько компаний письменно подтвердили готовность заказать обслуживание.',
+    needVisits: 'Укажите, на скольких из пяти выездов бригада приехала в течение четырёх часов.',
+    basedOn: 'По вашим данным',
+    // Array order: 0=postpone, 1=revise, 2=test district, 3=open
     cases: [
-      ['Отложить выход', 'Сначала выяснить, почему покупатели отказались, и сколько стоит обеспечить выезд в срок.'],
-      ['Пересмотреть предложение', 'Бригада успевает. Коммерческому директору стоит поговорить с теми, кто отказался, и проверить условия договора.'],
-      ['Начать с одного района', 'Три компании готовы заказать. До подписания договоров операционному директору нужно проверить время выезда в выбранном районе.'],
-      ['Открыть продажи', 'Предложить договоры первым заказчикам. Операционный директор проверит сроки выезда по первым обращениям.'],
+      [
+        'Отложить запуск',
+        'Спрос ниже порога. Были опоздания. Сначала выяснить, почему покупатели отказались, и сколько стоит обеспечить выезд в срок.',
+      ],
+      [
+        'Изменить предложение',
+        'Бригада успевает, но желающих мало. Коммерческому директору стоит поговорить с теми, кто отказался, и проверить условия договора.',
+      ],
+      [
+        'Проверить один район',
+        'Спрос есть, но бригада опаздывает. До подписания договоров операционному директору нужно проверить время выезда в выбранном районе.',
+      ],
+      [
+        'Открыть продажи',
+        'Оба условия выполнены. Предложить договоры первым заказчикам. Операционный директор проверит сроки выезда по первым обращениям.',
+      ],
+    ],
+    fills: [
+      { tint: '#f5e6df', shade: '#813e2b' },
+      { tint: '#f3ecdb', shade: '#76521b' },
+      { tint: '#e1ecef', shade: '#205163' },
+      { tint: '#dfeee4', shade: '#185341' },
     ],
   },
   en: {
@@ -33,14 +67,57 @@ export const scenarioMap = {
     decision: 'Decision',
     link: 'Compare all four scenarios',
     fullTitle: 'Four options for entering the region',
-    thresholds: 'In this example, the directors set two conditions. At least three of the ten firms interviewed must confirm in writing that they would buy at the quoted price. The service team must reach the customer within four hours on all five trial visits.',
+    thresholds:
+      'In this example, the directors set two conditions. At least three of the ten firms interviewed must confirm in writing that they would buy at the quoted price. The service team must reach the customer within four hours on all five trial visits.',
     headings: ['Willing buyers', 'On-time visits', 'What to do'],
     foot: 'The figures are illustrative. Written interest tests willingness to buy at this price. A revenue forecast also needs signed contracts and cost estimates.',
+    rowLabels: ['5 on time', '0–4 on time'],
+    colLabels: ['0–2 confirmations', '3–10 confirmations'],
+    axisY: 'On-time visits out of five',
+    axisX: 'Price confirmations out of ten',
+    checkTitle: 'Check your figures',
+    checkIntro:
+      'To launch, at least 3 of 10 companies must confirm interest and all 5 visits must be on time. Arrival at exactly 4 hours counts as on time.',
+    confirmLabel: 'Written confirmations out of 10',
+    visitLabel: 'On-time visits out of 5',
+    pick: 'Select a number',
+    needBoth: 'Enter the results for all 10 companies and all 5 trial visits.',
+    needConfirm: 'Enter the number of companies that confirmed in writing they would order at the quoted price.',
+    needVisits: 'Enter the number of trial visits where the team arrived within four hours.',
+    basedOn: 'Based on your figures',
     cases: [
-      ['Postpone entry', 'Find out why buyers declined and what it would cost to meet the response time.'],
-      ['Revise the offer', 'The team can meet the deadline. The sales director should ask buyers why they declined and test revised terms.'],
-      ['Start in one district', 'Three firms are willing to order. Before signing contracts, the operations director should test response times in the proposed district.'],
-      ['Open for business', 'Offer contracts to the first buyers. The operations director will review response times on the first calls.'],
+      [
+        'Postpone the launch',
+        'Demand fell short and the team ran late. Find out why buyers declined and what it would cost to meet the response time.',
+      ],
+      [
+        'Revise the offer',
+        'On time, but demand fell short. The sales director should ask buyers why they declined and test revised terms.',
+      ],
+      [
+        'Test one district',
+        'Demand met the target, but the team ran late. Before signing contracts, the operations director should test response times in the proposed district.',
+      ],
+      [
+        'Start selling',
+        'Both conditions are met. Offer contracts to the first buyers. The operations director will review response times on the first calls.',
+      ],
+    ],
+    fills: [
+      { tint: '#f5e6df', shade: '#813e2b' },
+      { tint: '#f3ecdb', shade: '#76521b' },
+      { tint: '#e1ecef', shade: '#205163' },
+      { tint: '#dfeee4', shade: '#185341' },
     ],
   },
 } as const satisfies Record<Locale, object>;
+
+/** Map confirmations (0–10) and on-time visits (0–5) to case index. */
+export function scenarioCaseFromFigures(confirmations: number, onTimeVisits: number): number {
+  const highDemand = confirmations >= 3;
+  const onTime = onTimeVisits === 5;
+  if (onTime && !highDemand) return 1;
+  if (onTime && highDemand) return 3;
+  if (!onTime && !highDemand) return 0;
+  return 2;
+}

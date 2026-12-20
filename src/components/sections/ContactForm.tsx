@@ -6,7 +6,7 @@ import { Heading, BodyText } from '@/components/ui/Typography';
 import { EmailCta } from '@/components/ui/EmailCta';
 import { CONSENT_PAGE_URL, PRIVACY_PAGE_URL } from '@/lib/contact';
 
-/** Контактный блок главной: #contact и #final-cta. */
+/** Контактный блок главной: #contact и #final-cta — действия видны сразу. */
 export function ContactForm() {
   const locale = useLocale();
   const content = formContent[locale];
@@ -24,9 +24,11 @@ export function ContactForm() {
             context="general"
             subjectOverride={contact.subject}
             omitBody
+            inline
             theme="light"
             placement="home-contact"
             label={contact.headline}
+            showHint
           />
         </div>
         <p className="mt-8 max-w-prose font-sans text-sm text-ink-secondary">

@@ -7,6 +7,7 @@ import { PageHero } from '@/components/ui/PageHero';
 import { Breadcrumbs } from '@/components/ui/Breadcrumbs';
 import { Container } from '@/components/ui/Container';
 import { BodyText, Heading } from '@/components/ui/Typography';
+import type { EmailContext } from '@/content/emailCta';
 import { CallToAction } from '@/components/ui/CallToAction';
 import { ThinLine } from '@/components/ui/ThinLine';
 
@@ -18,20 +19,36 @@ const copy = {
       'territory-management': 'Напишите, какую территорию представляет ваша команда и какой проект вы хотите обосновать.',
       'svo-workplace': 'Напишите, для какого подразделения нужна программа и что сотрудники должны уметь после обучения.',
     },
+    ctaLabels: {
+      'corporate-mini-mba': 'Обсудить корпоративный мини-МВА',
+      'territory-management': 'Обсудить программу для администрации',
+      'svo-workplace': 'Обсудить программу для руководителей',
+    },
     miniMbaChain: 'На примере сервиса в новом регионе сравните четыре решения перед защитой своего проекта.',
     miniMbaLink: 'Сравнить сценарии выхода в регион',
   },
   en: {
-    ctaTitle: 'Let’s discuss the program',
+    ctaTitle: 'Let’s discuss the programme',
     ctaTexts: {
       'corporate-mini-mba': 'Which business line do you want to develop, and who will present the project?',
       'territory-management': 'Tell us which local authority you represent and which project your team wants to develop.',
       'svo-workplace': 'Tell us which department the programme is for and what staff should be able to do afterwards.',
     },
+    ctaLabels: {
+      'corporate-mini-mba': 'Discuss the Corporate Mini-MBA',
+      'territory-management': 'Discuss the programme for local government',
+      'svo-workplace': 'Discuss the programme for managers',
+    },
     miniMbaChain: 'Compare four ways to enter a region before presenting your own project.',
     miniMbaLink: 'Compare regional entry scenarios',
   },
 } as const;
+
+const programEmailContext: Record<string, EmailContext> = {
+  'svo-workplace': 'svo-workplace',
+  'territory-management': 'territory-management',
+  'corporate-mini-mba': 'corporate-mini-mba',
+};
 
 export function ForumProgramPage() {
   const locale = useLocale();
@@ -56,15 +73,16 @@ export function ForumProgramPage() {
         label={`${program.number} / ${hub.meta.label}`}
         title={program.title}
         subtitle={program.summary}
-      >
-        <Breadcrumbs
-          items={[
-            { label: nav[0].label, to: '/' },
-            { label: hub.meta.label, to: '/forum-programs/' },
-            { label: program.shortTitle },
-          ]}
-        />
-      </PageHero>
+        nav={
+          <Breadcrumbs
+            items={[
+              { label: nav[0].label, to: '/' },
+              { label: hub.meta.label, to: '/forum-programs/' },
+              { label: program.shortTitle },
+            ]}
+          />
+        }
+      />
 
       {program.facts && program.facts.length > 0 && (
         <section className="border-b border-line bg-paper-surface pb-12 md:pb-16">
@@ -179,7 +197,7 @@ export function ForumProgramPage() {
                   <div className="flex flex-wrap items-baseline justify-between gap-3">
                     <div className="flex flex-wrap items-baseline gap-x-4 gap-y-1">
                       <span className="font-mono text-label uppercase tracking-[0.14em] text-champagne">
-                        {module.number}
+                        {module.number}.
                       </span>
                       <Heading as="h3" className="text-graphite-deep">
                         {module.title}
@@ -198,7 +216,7 @@ export function ForumProgramPage() {
                         className="flex gap-3 font-sans text-body-mobile leading-relaxed text-graphite-deep/80 md:text-body"
                       >
                         <span className="mt-0.5 shrink-0 font-mono text-xs text-champagne/80">
-                          {module.number}.{i + 1}
+                          {i + 1})
                         </span>
                         <span>{topic}</span>
                       </li>
@@ -211,7 +229,13 @@ export function ForumProgramPage() {
         </section>
       )}
 
-      <CallToAction title={t.ctaTitle} text={t.ctaTexts[program.slug as keyof typeof t.ctaTexts] ?? hub.intro} />
+      <CallToAction
+        title={t.ctaTitle}
+        text={t.ctaTexts[program.slug as keyof typeof t.ctaTexts] ?? hub.intro}
+        label={t.ctaLabels[program.slug as keyof typeof t.ctaLabels]}
+        context={programEmailContext[program.slug] ?? 'forum'}
+        placement={`forum-program-${program.slug}`}
+      />
     </>
   );
 }

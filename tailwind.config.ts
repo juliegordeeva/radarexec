@@ -50,16 +50,18 @@ const config: Config = {
         mono: ['"IBM Plex Mono"', 'monospace'],
       },
       fontSize: {
-        'hero-desktop': ['4.25rem', { lineHeight: '1.04', letterSpacing: '-0.043em' }],
-        'hero-mobile': ['2.375rem', { lineHeight: '1.08', letterSpacing: '-0.03em' }],
-        'section-desktop': ['3rem', { lineHeight: '1.1', letterSpacing: '-0.03em' }],
-        'section-mobile': ['2rem', { lineHeight: '1.12', letterSpacing: '-0.02em' }],
+        // QA 1.4: H1 68/76 desktop; RU mobile 38/42.6
+        'hero-desktop': ['4.25rem', { lineHeight: '1.12', letterSpacing: '-0.043em' }],
+        'hero-mobile': ['2.375rem', { lineHeight: '1.12', letterSpacing: '-0.03em' }],
+        // Approach / section: 57/64 desktop, 39/44 mobile
+        'section-desktop': ['3.5625rem', { lineHeight: '1.12', letterSpacing: '-0.03em' }],
+        'section-mobile': ['2.4375rem', { lineHeight: '1.13', letterSpacing: '-0.02em' }],
         subheadline: ['1.5rem', { lineHeight: '1.35' }],
         'subheadline-mobile': ['1.25rem', { lineHeight: '1.4' }],
         body: ['1.125rem', { lineHeight: '1.55' }],
         'body-mobile': ['1rem', { lineHeight: '1.55' }],
         label: ['0.8125rem', { lineHeight: '1.5', letterSpacing: '0.02em' }],
-        cta: ['0.9375rem', { lineHeight: '1.4', letterSpacing: '0' }],
+        cta: ['1.125rem', { lineHeight: '1.4', letterSpacing: '0' }],
       },
       maxWidth: {
         content: '1240px',

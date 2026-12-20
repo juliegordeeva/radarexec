@@ -11,3 +11,4 @@ dist-ssr
 # Design-pack HTML/PNG (hangs Vite/CSS when scanned from repo root)
 Bureau_Cursor_Release/
 Bureau_Cursor_Release.off/
+.accepted-builds/

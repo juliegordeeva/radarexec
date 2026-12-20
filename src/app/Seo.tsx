@@ -10,9 +10,10 @@ interface SeoProps {
   /** Логический путь без языкового префикса, например '/practices'. */
   path: string;
   noAlternates?: boolean;
+  ogType?: 'website' | 'article';
 }
 
-export function Seo({ title, description, path, noAlternates }: SeoProps) {
+export function Seo({ title, description, path, noAlternates, ogType = 'website' }: SeoProps) {
   const locale = useLocale();
   const canonicalPath = localizedCanonical(path, locale);
   const ruPath = localizedCanonical(path, 'ru');
@@ -30,7 +31,7 @@ export function Seo({ title, description, path, noAlternates }: SeoProps) {
       {!noAlternates && <link rel="alternate" hrefLang="ru" href={ruUrl} />}
       {!noAlternates && <link rel="alternate" hrefLang="en" href={enUrl} />}
       {!noAlternates && <link rel="alternate" hrefLang="x-default" href={ruUrl} />}
-      <meta property="og:type" content="website" />
+      <meta property="og:type" content={ogType} />
       <meta property="og:title" content={title} />
       <meta property="og:description" content={description} />
       <meta property="og:url" content={canonical} />

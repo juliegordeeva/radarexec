@@ -91,7 +91,7 @@ export const svoWorkplaceProgram: Record<Locale, ForumProgram> = {
       {
         heading: 'Формат 2. Программа повышения квалификации (256 часов)',
         body: [
-          'Очно-заочная программа ДПО для директоров и HR: 6 модулей по 42 часа + защита директорского проекта.',
+          'Очно-заочная программа ДПО для директоров и HR: пять модулей по 42 часа и заключительный на 46 часов, включая четырёхчасовую защиту.',
           'Итоговая аттестация — защита проекта «Интеграция участников СВО и сотрудников с инвалидностью в корпоративную и рабочую среду».',
           'По запросу компании возможен дополнительный блок по интеграции иностранных работников.',
           'Образовательная площадка и партнёры программы: Высшая школа корпоративного управления Финансового университета при Правительстве РФ; федеральный партнёр — Агентство стратегических инициатив; партнёр по инклюзии — Медиа Группа РуФилмз.',
@@ -260,7 +260,7 @@ export const svoWorkplaceProgram: Record<Locale, ForumProgram> = {
       {
         heading: 'Format 2. Professional development program (256 hours)',
         body: [
-          'A blended PD program for directors and HR: 6 modules of 42 hours plus defense of a director project.',
+          'A blended PD programme for directors and HR: Five modules of 42 hours each and a final 46-hour module, including a four-hour project defence.',
           'Final assessment — defense of the project “Integrating veterans and employees with disabilities into the corporate work environment.”',
           'On request, a block on integrating foreign workers can be added.',
           'Academic and partner frame: Higher School of Corporate Management, Financial University under the Government of the Russian Federation; federal partner — Agency for Strategic Initiatives; inclusion partner — RuFilms Media Group.',

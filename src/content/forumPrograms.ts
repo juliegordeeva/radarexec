@@ -42,6 +42,8 @@ type ForumProgramsContent = {
   openProgram: string;
   draftNote: string;
   audienceLabel: string;
+  curriculumSummary: string;
+  discussLabels: Record<string, string>;
   programs: ForumProgram[];
 };
 
@@ -50,10 +52,16 @@ export const forumProgramsContent: Record<Locale, ForumProgramsContent> = {
     meta: { label: 'Программы Форума Новых Идей' },
     headline: 'Программы Форума Новых Идей',
     intro:
-      'Для руководителей компаний и муниципальных администраций. Выберите тему, с которой работает ваша команда.',
+      'Руководители работают над задачей своей организации. Одни готовят план изменений для подразделения, другие защищают проект развития бизнеса или территории.',
     openProgram: 'Посмотреть учебный план →',
     draftNote: 'Программа в разработке. Содержание появится здесь.',
     audienceLabel: 'Категория слушателей',
+    curriculumSummary: 'Учебный план',
+    discussLabels: {
+      'svo-workplace': 'Обсудить программу для руководителей',
+      'territory-management': 'Обсудить программу для администрации',
+      'corporate-mini-mba': 'Обсудить корпоративный мини-МВА',
+    },
     programs: [
       svoWorkplaceProgram.ru,
       territoryManagementProgram.ru,
@@ -61,13 +69,19 @@ export const forumProgramsContent: Record<Locale, ForumProgramsContent> = {
     ],
   },
   en: {
-    meta: { label: 'Forum of New Ideas Programs' },
-    headline: 'Forum of New Ideas Programs',
+    meta: { label: 'Forum of New Ideas programmes' },
+    headline: 'Forum of New Ideas programmes',
     intro:
-      'Programmes for business executives and local government leaders. Choose the subject your team is working on.',
+      'Participants tackle a question from their own organisation. They prepare an action plan for a department or present a proposal for a business or regional development project.',
     openProgram: 'View the curriculum →',
-    draftNote: 'This program is in development. Content will appear here.',
+    draftNote: 'This programme is in development. Content will appear here.',
     audienceLabel: 'Audience',
+    curriculumSummary: 'Curriculum',
+    discussLabels: {
+      'svo-workplace': 'Discuss the programme for managers',
+      'territory-management': 'Discuss the programme for local government',
+      'corporate-mini-mba': 'Discuss the Corporate Mini-MBA',
+    },
     programs: [
       svoWorkplaceProgram.en,
       territoryManagementProgram.en,

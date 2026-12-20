@@ -1,0 +1,238 @@
+{
+  "ru": {
+    "intro": "Проверим, кто готов покупать по вашей цене, сколько будет стоить запуск и при каком объёме продаж он окупится.",
+    "ask": "Напишите, какой продукт или рынок вы рассматриваете и что хотите выяснить.",
+    "get": "Что получит ваша команда",
+    "items": [
+      [
+        "Оценку спроса",
+        "Кто готов покупать, как выбирает поставщика и на каких условиях работает с ним сегодня."
+      ],
+      [
+        "Бизнес-модель с расчётами",
+        "Меняйте цену, объём продаж или затраты в модели и сравнивайте прибыль в разных сценариях."
+      ],
+      [
+        "Рекомендации по запуску",
+        "Предложим, с какого сегмента начать. При необходимости проведём тестовые продажи вместе с вашей командой."
+      ]
+    ],
+    "extra": "Если у вас уже есть исследование, бизнес-модель можно заказать отдельно.",
+    "see": "Посмотреть канву бизнес-модели",
+    "board": "Как изменится ваш бизнес",
+    "note": "Сравним, как компания зарабатывает сегодня и что изменится после запуска. Для каждого блока определим, какие данные нужны для решения.",
+    "when": [
+      "Как есть",
+      "Как будет"
+    ],
+    "return": "Обсудить свою задачу",
+    "close": "Закрыть",
+    "prompts": [
+      [
+        "Кто платит за продукт сегодня?",
+        "Кто станет первым покупателем на новом рынке?"
+      ],
+      [
+        "За что покупатели выбирают вас?",
+        "Ради чего клиент сменит поставщика?"
+      ],
+      [
+        "Как клиенты находят вас?",
+        "Через какой канал выгоднее продавать?"
+      ],
+      [
+        "Что входит в обслуживание клиента?",
+        "Что вы готовы включить в новую цену?"
+      ],
+      [
+        "За что и как часто платят клиенты?",
+        "При каком объёме продаж окупится запуск?"
+      ],
+      [
+        "Чем загружена команда?",
+        "Какие люди, технологии и деньги понадобятся?"
+      ],
+      [
+        "Какие операции занимают больше всего времени?",
+        "Что придётся изменить или автоматизировать?"
+      ],
+      [
+        "От каких партнёров вы зависите?",
+        "Какие условия нужно согласовать до запуска?"
+      ],
+      [
+        "Из чего складывается себестоимость?",
+        "Сколько нужно вложить и как изменятся затраты на единицу?"
+      ]
+    ],
+    "short": "Только бизнес-модель",
+    "full": "Исследование и модель",
+    "title": [
+      "Исследование рынка",
+      "и бизнес-модель"
+    ],
+    "cta": "Обсудить задачу",
+    "subjects": [
+      "Исследование рынка и бизнес-модель",
+      "Бизнес-модель по нашим данным"
+    ],
+    "subjectLabel": "Тема письма",
+    "open": "Открыть почту",
+    "copy": "Скопировать адрес",
+    "copied": "Адрес скопирован",
+    "fallback": "Выделите адрес и скопируйте его вручную.",
+    "sla": "Ответим в течение одного рабочего дня.",
+    "names": [
+      "Клиенты",
+      "Ценность для клиента",
+      "Каналы продаж",
+      "Работа с клиентами",
+      "Доходы",
+      "Ресурсы",
+      "Что делает компания",
+      "Партнёры",
+      "Затраты"
+    ],
+    "home": "Главная",
+    "practice": "Практики",
+    "crumb": "Исследование рынка",
+    "currentTitle": "Исследование рынка и бизнес-моделирование",
+    "currentIntro": "Изучаем покупателей, каналы продаж и возможности вашей компании. В расчёте видно, при какой цене, стоимости привлечения и доле оплаченных заказов запуск укладывается в ваш бюджет.",
+    "currentMap": "Сравнить четыре сценария",
+    "currentButton": "Обсудить исследование или бизнес-модель",
+    "currentBody": "Какое решение ждёт данных и какое допущение важнее всего проверить?",
+    "sizes": [
+      "Компьютер",
+      "Телефон"
+    ],
+    "controls": [
+      "Версия",
+      "Ширина",
+      "Язык"
+    ],
+    "views": [
+      "Версия 3",
+      "Сейчас"
+    ],
+    "live": "Открыть страницу бюро",
+    "source": "Канва Остервальдера"
+  },
+  "en": {
+    "intro": "We test whether buyers will pay your price, estimate launch costs and calculate how much you need to sell to break even.",
+    "ask": "Tell us which product or market you’re considering and what you need to find out.",
+    "get": "What your team receives",
+    "items": [
+      [
+        "Demand assessment",
+        "Who is willing to buy, how they choose a supplier and what terms they have today."
+      ],
+      [
+        "A working business model",
+        "Adjust prices, sales volumes or costs to compare profit across scenarios."
+      ],
+      [
+        "Launch recommendations",
+        "We recommend which segment to approach first. If needed, we run a sales pilot with your team."
+      ]
+    ],
+    "extra": "If you already have market research, you can commission the business model separately.",
+    "see": "View the business model canvas",
+    "board": "How your business could change",
+    "note": "We compare your current and proposed business models with your team, starting with the decision you need to make before investing.",
+    "when": [
+      "Today",
+      "Proposed"
+    ],
+    "return": "Discuss your project",
+    "close": "Close",
+    "prompts": [
+      [
+        "Who pays for the product today?",
+        "Who is likely to buy first in the new market?"
+      ],
+      [
+        "Why do customers choose you?",
+        "What would persuade a buyer to switch suppliers?"
+      ],
+      [
+        "How do customers find you?",
+        "Which channel offers the best margin?"
+      ],
+      [
+        "What support do customers receive?",
+        "Which services will the new price cover?"
+      ],
+      [
+        "What do customers pay for and how often?",
+        "What sales volume would cover the cost of launch?"
+      ],
+      [
+        "What takes up your team’s time?",
+        "What staff, technology and funding will you need?"
+      ],
+      [
+        "Which tasks take the most time?",
+        "Which processes will you change or automate?"
+      ],
+      [
+        "Which partners do you rely on?",
+        "What terms must you agree before launch?"
+      ],
+      [
+        "What drives your unit costs?",
+        "How much will you invest and how will unit costs change?"
+      ]
+    ],
+    "short": "Business model only",
+    "full": "Research and modelling",
+    "title": [
+      "Market research and",
+      "business modelling"
+    ],
+    "cta": "Discuss your project",
+    "subjects": [
+      "Market research and business model",
+      "Business model using our research"
+    ],
+    "subjectLabel": "Subject",
+    "open": "Open email app",
+    "copy": "Copy email address",
+    "copied": "Email address copied",
+    "fallback": "Select the address and copy it manually.",
+    "sla": "We’ll reply within one business day.",
+    "names": [
+      "Customers",
+      "Value proposition",
+      "Sales channels",
+      "Customer relationships",
+      "Revenue streams",
+      "Key resources",
+      "Key activities",
+      "Key partners",
+      "Cost structure"
+    ],
+    "home": "Home",
+    "practice": "Practices",
+    "crumb": "Market research",
+    "currentTitle": "Market research and business modelling",
+    "currentIntro": "We study your buyers, sales channels and operating capacity. The model shows which combinations of price, customer acquisition cost and conversion rate fit your launch budget.",
+    "currentMap": "Compare four market entry scenarios",
+    "currentButton": "Discuss market research or a business model",
+    "currentBody": "Which decision needs evidence and which assumption matters most?",
+    "sizes": [
+      "Desktop",
+      "Mobile"
+    ],
+    "controls": [
+      "Version",
+      "Width",
+      "Language"
+    ],
+    "views": [
+      "Version 3",
+      "Current"
+    ],
+    "live": "Visit the bureau website",
+    "source": "Osterwalder’s Business Model Canvas"
+  }
+}

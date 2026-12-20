@@ -1,11 +1,26 @@
 import { useEffect, useRef, useState } from 'react';
 import { Link, NavLink, useLocation } from 'react-router-dom';
 import { primaryNav } from '@/content/navigation';
-import { buildMailto } from '@/content/emailCta';
+import type { EmailContext } from '@/content/emailCta';
 import { ui } from '@/content/ui';
 import { LOCALES, localizedTo, stripLocale, useLocale, type Locale } from '@/i18n';
-import { Button } from '@/components/ui/Button';
+import { EmailCta } from '@/components/ui/EmailCta';
 import { cn, scrollToSection } from '@/lib/utils';
+
+function headerEmailContext(pathname: string): EmailContext {
+  const path = stripLocale(pathname);
+  if (path.includes('/practices/market-research')) return 'market-research';
+  if (path.includes('/practices/strategy-facilitation')) return 'strategy-facilitation';
+  if (path.includes('/practices/employee-onboarding')) return 'employee-onboarding';
+  if (path.includes('/practices/knowledge-management')) return 'knowledge-management';
+  if (path.includes('/experts')) return 'experts';
+  if (path.includes('/forum-programs/svo-workplace')) return 'svo-workplace';
+  if (path.includes('/forum-programs/territory-management')) return 'territory-management';
+  if (path.includes('/forum-programs/corporate-mini-mba')) return 'corporate-mini-mba';
+  if (path.includes('/forum-programs')) return 'forum';
+  if (path.includes('/insights')) return 'insights-change';
+  return 'general';
+}
 
 function LanguageSwitcher({ className }: { className?: string }) {
   const locale = useLocale();
@@ -136,8 +151,12 @@ export function Header() {
             className="inline-flex items-baseline gap-2 font-display text-[1.4rem] font-bold leading-none text-ink md:text-[1.55rem]"
             aria-label={locale === 'ru' ? 'РАДАР EXECUTIVE, главная' : 'RADAR EXECUTIVE, home'}
           >
-            {brandMain}{' '}
-            <small className="font-sans text-[0.7rem] font-semibold tracking-[0.12em]">EXECUTIVE</small>
+            <span>
+              {brandMain}
+              <small className="ml-2 font-sans text-[0.7rem] font-semibold tracking-[0.12em]">
+                EXECUTIVE
+              </small>
+            </span>
           </Link>
 
           <nav aria-label={navAriaLabel} className="hidden items-center gap-6 xl:gap-8 lg:flex">
@@ -148,9 +167,13 @@ export function Header() {
 
           <div className="hidden items-center gap-6 lg:flex">
             <LanguageSwitcher />
-            <Button variant="primary" theme="light" href={buildMailto(locale, 'general')}>
-              {t.headerCta}
-            </Button>
+            <EmailCta
+              context={headerEmailContext(location.pathname)}
+              label={t.headerCta}
+              omitBody
+              showHint
+              placement="header"
+            />
           </div>
 
           <button
@@ -181,15 +204,14 @@ export function Header() {
             />
           ))}
           <LanguageSwitcher className="mt-4 py-2" />
-          <Button
-            variant="primary"
-            theme="light"
-            href={buildMailto(locale, 'general')}
-            fullWidth
-            className="mt-2"
-          >
-            {t.headerCta}
-          </Button>
+          <EmailCta
+            context={headerEmailContext(location.pathname)}
+            label={t.headerCta}
+            omitBody
+            showHint
+            placement="header-mobile"
+            className="mt-2 w-full [&_button]:w-full"
+          />
         </div>
       )}
     </>

@@ -24,7 +24,7 @@ export function Button({
   ...props
 }: ButtonProps) {
   const base =
-    'inline-flex min-h-[44px] items-center justify-center px-5 py-2.5 font-sans text-cta font-semibold tracking-normal transition-colors duration-hover rounded-sm';
+    'inline-flex min-h-[56px] items-center justify-center px-5 py-3 font-sans text-cta font-semibold tracking-normal transition-colors duration-hover rounded-sm';
 
   const variants: Record<ButtonVariant, Record<ButtonTheme, string>> = {
     primary: {

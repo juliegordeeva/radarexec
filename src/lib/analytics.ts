@@ -23,7 +23,8 @@ export function trackEvent(
     lang: params.lang ?? 'ru',
     placement: params.placement ?? 'unknown',
   };
-  if (METRIKA_ID && typeof window.ym === 'function') {
+  // Call ym when present so a test stub can record goals even without a live counter ID.
+  if (typeof window.ym === 'function') {
     window.ym(METRIKA_ID, 'reachGoal', name, payload);
   }
 }

@@ -12,7 +12,18 @@ export type EmailContext =
   | 'strategy-facilitator'
   | 'onboarding-training'
   | 'founder'
-  | 'strategic-modules';
+  | 'strategic-modules'
+  | 'experts'
+  | 'format-unified-top-team'
+  | 'format-strategic-sessions'
+  | 'format-knowledge-management'
+  | 'format-redistributed-teams'
+  | 'format-multigen-teams'
+  | 'format-radar-races'
+  | 'svo-workplace'
+  | 'territory-management'
+  | 'corporate-mini-mba'
+  | 'insights-change';
 
 type EmailCopy = {
   subject: string;
@@ -66,12 +77,56 @@ const table: Record<Locale, Record<EmailContext, EmailCopy>> = {
       question: '',
     },
     forum: {
-      subject: 'Программа Форума Новых Идей',
+      subject: 'Программы Форума Новых Идей',
       question: 'Для кого планируете программу и какой результат нужен?',
     },
     'radar-races': {
-      subject: 'Формат ГОНКИ РАДАР',
+      subject: 'ГОНКИ РАДАР и стратегическая сессия',
       question: 'Для кого планируете программу и какой результат нужен?',
+    },
+    experts: {
+      subject: 'Подбор экспертов для проекта',
+      question: '',
+    },
+    'format-unified-top-team': {
+      subject: 'Стратегическая сессия топ-команды',
+      question: '',
+    },
+    'format-strategic-sessions': {
+      subject: 'Двухнедельные стратегические модули',
+      question: '',
+    },
+    'format-knowledge-management': {
+      subject: 'Диагностика системы управления знаниями',
+      question: '',
+    },
+    'format-redistributed-teams': {
+      subject: 'Работа команды после реорганизации',
+      question: '',
+    },
+    'format-multigen-teams': {
+      subject: 'Работа в команде разных поколений',
+      question: '',
+    },
+    'format-radar-races': {
+      subject: 'ГОНКИ РАДАР и стратегическая сессия',
+      question: '',
+    },
+    'svo-workplace': {
+      subject: 'Возвращение сотрудников к работе после участия в СВО',
+      question: 'Для кого планируете программу и какой результат нужен?',
+    },
+    'territory-management': {
+      subject: 'Эффективное управление территориями',
+      question: 'Для кого планируете программу и какой результат нужен?',
+    },
+    'corporate-mini-mba': {
+      subject: 'Корпоративный мини-МВА',
+      question: 'Для кого планируете программу и какой результат нужен?',
+    },
+    'insights-change': {
+      subject: 'Управление изменениями в команде',
+      question: 'Какое изменение вы внедряете и где возникли трудности?',
     },
   },
   en: {
@@ -120,12 +175,56 @@ const table: Record<Locale, Record<EmailContext, EmailCopy>> = {
       question: '',
     },
     forum: {
-      subject: 'Forum of New Ideas programme',
+      subject: 'Forum of New Ideas programmes',
       question: 'Who is the programme for and what should change afterwards?',
     },
     'radar-races': {
-      subject: 'RADAR RACES format',
+      subject: 'RADAR Races and strategy workshop',
       question: 'Who is the programme for and what should change afterwards?',
+    },
+    experts: {
+      subject: 'Selecting experts for a project',
+      question: '',
+    },
+    'format-unified-top-team': {
+      subject: 'Leadership strategy workshop',
+      question: '',
+    },
+    'format-strategic-sessions': {
+      subject: 'Two-week strategy programme',
+      question: '',
+    },
+    'format-knowledge-management': {
+      subject: 'Knowledge management assessment',
+      question: '',
+    },
+    'format-redistributed-teams': {
+      subject: 'Team responsibilities after restructuring',
+      question: '',
+    },
+    'format-multigen-teams': {
+      subject: 'Working across generations',
+      question: '',
+    },
+    'format-radar-races': {
+      subject: 'RADAR Races and strategy workshop',
+      question: '',
+    },
+    'svo-workplace': {
+      subject: 'Returning to work after military service',
+      question: 'Who is the programme for and what should change afterwards?',
+    },
+    'territory-management': {
+      subject: 'Regional and municipal management',
+      question: 'Who is the programme for and what should change afterwards?',
+    },
+    'corporate-mini-mba': {
+      subject: 'Corporate Mini-MBA',
+      question: 'Who is the programme for and what should change afterwards?',
+    },
+    'insights-change': {
+      subject: 'Leading change across teams',
+      question: 'What is changing in your organisation and where are you getting stuck?',
     },
   },
 };
@@ -167,6 +266,8 @@ export const emailChoiceLabels: Record<Locale, Record<string, string>> = {
     'strategy-facilitator': 'У нас свой ведущий',
     'employee-onboarding': 'Адаптация сотрудников',
     'onboarding-training': 'Обучение команды',
+    'knowledge-management': 'Сохранить опыт проектных команд',
+    'knowledge-editorial': 'Обновление базы через Telegram и ИИ',
   },
   en: {
     'market-research': 'Research and modelling',
@@ -175,10 +276,12 @@ export const emailChoiceLabels: Record<Locale, Record<string, string>> = {
     'strategy-facilitator': 'We have a facilitator',
     'employee-onboarding': 'Employee onboarding',
     'onboarding-training': 'Team training',
+    'knowledge-management': 'Retaining project knowledge',
+    'knowledge-editorial': 'Knowledge base updates via Telegram and AI',
   },
 };
 
-/** Mailto: subject in UTF-8; body omitted when empty or omitBody. */
+/** Mailto: subject only by default (QA 17.12 — no body). Pass omitBody:false to include question. */
 export function buildMailto(
   locale: Locale,
   context: EmailContext,
@@ -188,7 +291,8 @@ export function buildMailto(
   const copy = table[locale][context];
   const subject = subjectOverride ?? copy.subject;
   const params = [`subject=${encodeURIComponent(subject)}`];
-  if (!options?.omitBody && copy.question) {
+  const omitBody = options?.omitBody !== false;
+  if (!omitBody && copy.question) {
     params.push(`body=${encodeURIComponent(`${copy.question}\r\n\r\n`)}`);
   }
   return `mailto:${CONTACT_EMAIL}?${params.join('&')}`;

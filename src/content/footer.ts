@@ -7,6 +7,7 @@ type FooterContent = {
   description: string;
   columns: FooterColumn[];
   legal: string;
+  sla: string;
 };
 
 export const footerContent: Record<Locale, FooterContent> = {
@@ -22,6 +23,7 @@ export const footerContent: Record<Locale, FooterContent> = {
           { label: 'Исследование рынка', href: '/practices/market-research' },
           { label: 'Эксперты', href: '/experts' },
           { label: 'Программы', href: '/forum-programs' },
+          { label: 'Публикации', href: '/insights' },
         ],
       },
       {
@@ -34,13 +36,14 @@ export const footerContent: Record<Locale, FooterContent> = {
       {
         title: 'Контакт',
         links: [
-          { label: 'Написать бюро', href: buildMailto('ru', 'general'), external: true },
-          { label: CONTACT_EMAIL, href: buildMailto('ru', 'general'), external: true },
+          { label: 'Написать бюро', href: buildMailto('ru', 'general', undefined, { omitBody: true }), external: true },
+          { label: CONTACT_EMAIL, href: buildMailto('ru', 'general', undefined, { omitBody: true }), external: true },
           { label: '@Prof_jouls', href: 'https://t.me/Prof_jouls', external: true },
         ],
       },
     ],
     legal: '',
+    sla: 'Ответим в течение одного рабочего дня.',
   },
   en: {
     brand: 'RADAR EXECUTIVE',
@@ -54,6 +57,7 @@ export const footerContent: Record<Locale, FooterContent> = {
           { label: 'Market research', href: '/practices/market-research' },
           { label: 'Experts', href: '/experts' },
           { label: 'Forum programmes', href: '/forum-programs' },
+          { label: 'Insights', href: '/insights' },
         ],
       },
       {
@@ -66,12 +70,13 @@ export const footerContent: Record<Locale, FooterContent> = {
       {
         title: 'Contact',
         links: [
-          { label: 'Email the bureau', href: buildMailto('en', 'general'), external: true },
-          { label: CONTACT_EMAIL, href: buildMailto('en', 'general'), external: true },
+          { label: 'Email the bureau', href: buildMailto('en', 'general', undefined, { omitBody: true }), external: true },
+          { label: CONTACT_EMAIL, href: buildMailto('en', 'general', undefined, { omitBody: true }), external: true },
           { label: '@Prof_jouls', href: 'https://t.me/Prof_jouls', external: true },
         ],
       },
     ],
     legal: '',
+    sla: 'We’ll reply within one business day.',
   },
 };

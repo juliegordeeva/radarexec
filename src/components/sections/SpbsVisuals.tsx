@@ -1,7 +1,7 @@
-import { useMemo, useState } from 'react';
+import { useState } from 'react';
 import { spbsVisuals } from '@/content/spbsVisuals';
 import { useLocale } from '@/i18n';
-import { assetUrl } from '@/lib/utils';
+import { assetUrl, formatGroupedNumber } from '@/lib/utils';
 import './figures.css';
 
 type FigureKey = 'market' | 'channel' | 'onboarding' | 'knowledge';
@@ -93,16 +93,13 @@ export function MarketCapacity() {
   const demand = Math.floor(reach * 0.25);
   const contracts = Math.min(demand, capacity);
   const revenue = contracts * 100_000;
-  const number = useMemo(
-    () => new Intl.NumberFormat(locale === 'ru' ? 'ru-RU' : 'en-GB'),
-    [locale],
-  );
+  const format = (value: number) => formatGroupedNumber(value, locale);
 
   const limit =
     demand === capacity ? c.limitMatch : demand < capacity ? c.limitDemand : c.limitTeam;
 
   const revenueText =
-    locale === 'ru' ? `${number.format(revenue)} ₽` : `RUB ${number.format(revenue)}`;
+    locale === 'ru' ? `${format(revenue)} ₽` : `RUB ${format(revenue)}`;
 
   return (
     <div>
@@ -113,7 +110,7 @@ export function MarketCapacity() {
         <div className="radar-controls">
           <label>
             {c.reachLabel}
-            <b>{number.format(reach)}</b>
+            <b>{format(reach)}</b>
             <input
               type="range"
               min={0}
@@ -125,7 +122,7 @@ export function MarketCapacity() {
           </label>
           <label>
             {c.capacityLabel}
-            <b>{number.format(capacity)}</b>
+            <b>{format(capacity)}</b>
             <input
               type="range"
               min={0}
@@ -140,11 +137,11 @@ export function MarketCapacity() {
           <dl>
             <div>
               <dt>{c.demandLabel}</dt>
-              <dd>{number.format(demand)}</dd>
+              <dd>{format(demand)}</dd>
             </div>
             <div>
               <dt>{c.contractsLabel}</dt>
-              <dd>{number.format(contracts)}</dd>
+              <dd>{format(contracts)}</dd>
             </div>
             <div>
               <dt>{c.revenueLabel}</dt>

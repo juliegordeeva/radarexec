@@ -6,6 +6,7 @@ import { Approach } from '@/components/sections/Approach';
 import { FeaturedFormats } from '@/components/sections/FeaturedFormats';
 import { KnowledgeTeaser } from '@/components/sections/KnowledgeTeaser';
 import { InternationalFlexibility } from '@/components/sections/InternationalFlexibility';
+import { InsightsTeaser } from '@/components/sections/InsightsTeaser';
 import { ContactForm } from '@/components/sections/ContactForm';
 import { JsonLd } from '@/components/seo/JsonLd';
 
@@ -29,6 +30,7 @@ export function HomePage() {
       <FeaturedFormats />
       <KnowledgeTeaser />
       <InternationalFlexibility />
+      <InsightsTeaser />
       <ContactForm />
     </>
   );

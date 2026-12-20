@@ -1,0 +1,29 @@
+.bmc-grid {
+  display: grid;
+  grid-template-columns: repeat(10, minmax(0, 1fr));
+  grid-template-areas:
+    'k k a a v v r r c c'
+    'k k s s v v h h c c'
+    'e e e e e m m m m m';
+}
+
+@media (max-width: 1090px) {
+  .bmc-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    grid-template-areas:
+      'c v h'
+      'r s a'
+      'k e m';
+  }
+}
+
+@media (max-width: 700px) {
+  .bmc-grid {
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-areas: none;
+  }
+
+  .bmc-block {
+    grid-area: auto;
+  }
+}

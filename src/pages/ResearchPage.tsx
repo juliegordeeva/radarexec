@@ -22,17 +22,26 @@ export function ResearchPage() {
         label={page.hero.eyebrow}
         title={page.hero.headline}
         subtitle={page.hero.subheadline}
-      >
-        <Breadcrumbs
-          items={[
-            { label: 'Главная', to: '/' },
-            { label: 'Исследования' },
-          ]}
-        />
-        <div className="mt-8">
-          <EmailCta context="market-research" label={page.hero.primaryCta} theme="dark" placement="research-hero" />
-        </div>
-      </PageHero>
+        nav={
+          <Breadcrumbs
+            items={[
+              { label: 'Главная', to: '/' },
+              { label: 'Исследования' },
+            ]}
+          />
+        }
+        actions={
+          <div className="mt-8">
+            <EmailCta
+              context="market-research"
+              label={page.hero.primaryCta}
+              theme="dark"
+              showHint
+              placement="research-hero"
+            />
+          </div>
+        }
+      />
 
       <section className="bg-ivory py-section-y-sm md:py-section-y-md">
         <Container>

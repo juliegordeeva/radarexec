@@ -62,6 +62,9 @@ export function Footer() {
                   </li>
                 ))}
               </ul>
+              {column.title === (content.columns[2]?.title ?? '') && (
+                <p className="mt-3 font-sans text-sm text-ink-secondary">{content.sla}</p>
+              )}
             </div>
           ))}
         </div>
@@ -69,7 +72,10 @@ export function Footer() {
         <ThinLine className="my-8" />
 
         <div className="flex flex-col gap-2 font-sans text-sm text-ink-secondary md:flex-row md:justify-between">
-          <span>© {content.brand}</span>
+          <span>
+            ©{' '}
+            <span className="whitespace-nowrap">{content.brand}</span>
+          </span>
           {content.legal && <span>{content.legal}</span>}
         </div>
       </Container>

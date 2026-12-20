@@ -1,7 +1,6 @@
 import { heroContent } from '@/content/hero';
 import { useLocale } from '@/i18n';
 import { Container } from '@/components/ui/Container';
-import { Heading } from '@/components/ui/Typography';
 import { Button } from '@/components/ui/Button';
 import { trackEvent } from '@/lib/analytics';
 
@@ -23,13 +22,16 @@ export function Hero() {
       </div>
       <Container className="relative max-w-[1080px]">
         <div className="pb-4 md:pb-6">
-          <Heading
-            as="h1"
-            className="max-w-[22ch] text-[clamp(2.1rem,5vw,4.25rem)] leading-[1.12] text-ink lg:max-w-none"
+          <h1
+            className={`max-w-[22ch] font-display font-medium text-pretty text-ink lg:max-w-none ${
+              locale === 'en'
+                ? 'text-[2.0625rem] leading-[2.3125rem] md:text-[4.25rem] md:leading-[4.75rem]'
+                : 'text-[2.375rem] leading-[2.625rem] md:text-[4.25rem] md:leading-[4.75rem]'
+            }`}
           >
             {hero.headline}
-          </Heading>
-          <p className="mt-6 max-w-[40rem] font-sans text-[clamp(1.2rem,2.2vw,1.75rem)] leading-snug text-ink-secondary md:mt-7">
+          </h1>
+          <p className="mt-6 max-w-[40rem] font-sans text-[1.3125rem] leading-[1.43] text-ink-secondary md:mt-7 md:text-[clamp(1.2rem,2.2vw,1.75rem)] md:leading-snug">
             {hero.subheadline}
           </p>
           <div className="mt-8 flex flex-col items-stretch gap-3 sm:flex-row sm:flex-wrap sm:items-center sm:gap-x-6">
@@ -37,7 +39,7 @@ export function Hero() {
               variant="primary"
               theme="light"
               href="#contact"
-              className="w-full sm:w-auto"
+              className="w-full min-h-[56px] text-[1.125rem] sm:w-auto"
               onClick={() =>
                 trackEvent('example_open', {
                   service_id: 'general',
@@ -50,7 +52,7 @@ export function Hero() {
             </Button>
             <a
               href={hero.secondaryHref}
-              className="inline-flex min-h-[44px] items-center justify-center font-sans text-[1.125rem] font-semibold text-accent underline decoration-accent/40 underline-offset-[0.24em] transition-colors duration-hover hover:text-accent-deep sm:justify-start"
+              className="inline-flex min-h-[56px] items-center justify-center font-sans text-[1.125rem] font-semibold text-accent underline decoration-accent/40 underline-offset-[0.24em] transition-colors duration-hover hover:text-accent-deep sm:justify-start"
               onClick={() =>
                 trackEvent('example_open', {
                   service_id: 'general',

@@ -27,14 +27,18 @@ export function PracticesPage() {
   return (
     <>
       <Seo title={seo.title} description={seo.description} path="/practices/" />
-      <PageHero title={c.headline} subtitle={c.intro}>
-        <Breadcrumbs
-          items={[
-            { label: nav[0].label, to: '/' },
-            { label: c.meta.label },
-          ]}
-        />
-      </PageHero>
+      <PageHero
+        title={c.headline}
+        subtitle={c.intro}
+        nav={
+          <Breadcrumbs
+            items={[
+              { label: nav[0].label, to: '/' },
+              { label: c.meta.label },
+            ]}
+          />
+        }
+      />
 
       <section className="bg-paper py-section-y-sm md:py-section-y-md">
         <Container>
@@ -98,7 +102,7 @@ export function PracticesPage() {
 
       <section className="border-t border-line bg-paper py-section-y-sm md:py-section-y-md">
         <Container>
-          <EmailCta context="general" theme="light" placement="practices-footer" />
+          <EmailCta context="general" theme="light" placement="practices-footer" showHint />
         </Container>
       </section>
     </>

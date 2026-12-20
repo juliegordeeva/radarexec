@@ -13,9 +13,7 @@ export const corporateMiniMbaProgram: Record<Locale, ForumProgram> = {
           'Итог — защита проекта развития действующего бизнеса. Вопрос бизнеса → расчёт → решение, которое можно взять в работу.',
     status: 'published',
     facts: [
-      { label: 'Объём', value: '864 академических часа' },
-      { label: 'Контактная работа', value: '360 часов' },
-      { label: 'Самостоятельная работа', value: '504 часа' },
+      { label: 'Вид образования', value: 'Профессиональная переподготовка' },
       { label: 'Аттестация', value: 'Защита выпускной квалификационной работы' },
     ],
     audience: [
@@ -45,7 +43,6 @@ export const corporateMiniMbaProgram: Record<Locale, ForumProgram> = {
       {
         number: '01',
         title: 'Эффективное управление',
-        hours: '48 часов',
         topics: [
           'Основные роли и функции менеджера. Контур управления. Делегирование полномочий и ответственности. Управление временем',
           'Власть, политика, стиль руководства. Лидерские навыки менеджера',
@@ -61,7 +58,6 @@ export const corporateMiniMbaProgram: Record<Locale, ForumProgram> = {
       {
         number: '02',
         title: 'Управление человеческими ресурсами',
-        hours: '48 часов',
         topics: [
           'Система УЧР в организации. Особенности человеческих ресурсов. Управление ЧР как стратегическая функция. HR-стратегия',
           'Отбор и найм персонала. Подходы к закрытию вакансии, источники поиска, типичные ошибки. Адаптация новичков',
@@ -72,7 +68,6 @@ export const corporateMiniMbaProgram: Record<Locale, ForumProgram> = {
       {
         number: '03',
         title: 'Маркетинг и управление взаимоотношениями с потребителем',
-        hours: '48 часов',
         topics: [
           'Потребитель, его потребности и поведение',
           'Маркетинговые исследования',
@@ -84,7 +79,6 @@ export const corporateMiniMbaProgram: Record<Locale, ForumProgram> = {
       {
         number: '04',
         title: 'Финансовый менеджмент для нефинансистов',
-        hours: '48 часов',
         topics: [
           'Бухгалтерский и управленческий учёт для менеджеров. Формы отчётности. Налоговые системы. ЦФО. Бюджетирование',
           'Финансовый менеджмент. Методики финансового анализа. CVP-анализ. Управление задолженностями и запасами. Дисконтирование',
@@ -94,7 +88,6 @@ export const corporateMiniMbaProgram: Record<Locale, ForumProgram> = {
       {
         number: '05',
         title: 'Стратегия организации',
-        hours: '72 часа',
         topics: [
           'Стратегический анализ внешней среды: СТЭЭП-анализ, 5 сил Портера, ключевые факторы успеха, карта стратегических групп',
           'Анализ внутренней среды: ресурсы и способности организации, цепочка создания ценности',
@@ -107,7 +100,6 @@ export const corporateMiniMbaProgram: Record<Locale, ForumProgram> = {
       {
         number: '06',
         title: 'Эффективные переговоры: правила и приёмы',
-        hours: '48 часов',
         topics: [
           'Переговоры как форма деловых коммуникаций. Гарвардская модель. «Мягкие» и «жёсткие» переговоры',
           'Подготовка к переговорам. Сбор информации о партнёре. Потребности, интересы и позиции. Презентация предложения с позиции выгод партнёра',
@@ -119,7 +111,6 @@ export const corporateMiniMbaProgram: Record<Locale, ForumProgram> = {
       {
         number: '07',
         title: 'Управление бизнес-процессами',
-        hours: '48 часов',
         topics: [
           'Сущность операционного менеджмента. Цепочка создания ценности. Стратегические цели операций',
           'Проектирование процесса. Планировка и потоки. Управление мощностями, спросом, очередями и цепочкой поставок',
@@ -129,7 +120,6 @@ export const corporateMiniMbaProgram: Record<Locale, ForumProgram> = {
       {
         number: '08',
         title: 'Управление проектами',
-        hours: '36 часов',
         topics: [
           'Определение проекта и проектного управления. Ключевые характеристики. Жизненные циклы проектов',
           'Планирование содержания. Основные документы. Структурная декомпозиция работ',
@@ -141,7 +131,6 @@ export const corporateMiniMbaProgram: Record<Locale, ForumProgram> = {
       {
         number: '09',
         title: 'Правовые основы ведения бизнеса',
-        hours: '36 часов',
         topics: [
           'Понятие и признаки юридического лица',
           'Порядок создания и прекращения деятельности юридических лиц',
@@ -155,7 +144,6 @@ export const corporateMiniMbaProgram: Record<Locale, ForumProgram> = {
       {
         number: '10',
         title: 'Управление информационными системами в бизнесе',
-        hours: '24 часа',
         topics: [
           'Основы управления ИТ-инфраструктурой предприятия (ERP, системы учёта и документооборота)',
           'Применение информационных систем для регламентации деятельности',
@@ -166,7 +154,6 @@ export const corporateMiniMbaProgram: Record<Locale, ForumProgram> = {
       {
         number: '11',
         title: 'Итоговая аттестация',
-        hours: '360 часов',
         topics: [
           'Подготовка и защита выпускной квалификационной работы — проекта развития действующего направления бизнеса компании',
         ],
@@ -183,9 +170,7 @@ export const corporateMiniMbaProgram: Record<Locale, ForumProgram> = {
           'Participants defend a development proposal for an operating business — from a business question to a workable decision.',
     status: 'published',
     facts: [
-      { label: 'Workload', value: '864 academic hours' },
-      { label: 'Contact hours', value: '360 hours' },
-      { label: 'Independent study', value: '504 hours' },
+      { label: 'Education type', value: 'Professional retraining' },
       { label: 'Assessment', value: 'Final qualification project defense' },
     ],
     audience: [
@@ -215,7 +200,6 @@ export const corporateMiniMbaProgram: Record<Locale, ForumProgram> = {
       {
         number: '01',
         title: 'Effective management',
-        hours: '48 hours',
         topics: [
           'Manager roles and functions. Management loop. Delegation and time management',
           'Power, politics, leadership style. Managerial leadership skills',
@@ -231,7 +215,6 @@ export const corporateMiniMbaProgram: Record<Locale, ForumProgram> = {
       {
         number: '02',
         title: 'Human resource management',
-        hours: '48 hours',
         topics: [
           'HR system in the organization. People as a strategic resource. HR strategy',
           'Recruitment and hiring. Vacancy approaches, candidate sources, common mistakes. Onboarding',
@@ -242,7 +225,6 @@ export const corporateMiniMbaProgram: Record<Locale, ForumProgram> = {
       {
         number: '03',
         title: 'Marketing and customer relationship management',
-        hours: '48 hours',
         topics: [
           'The customer, needs, and behavior',
           'Marketing research',
@@ -254,7 +236,6 @@ export const corporateMiniMbaProgram: Record<Locale, ForumProgram> = {
       {
         number: '04',
         title: 'Finance for non-financial managers',
-        hours: '48 hours',
         topics: [
           'Accounting and management accounting for managers. Reporting forms. Tax systems. Responsibility centers. Budgeting',
           'Financial management. Analysis methods. CVP analysis. Receivables and inventory. Discounting',
@@ -264,7 +245,6 @@ export const corporateMiniMbaProgram: Record<Locale, ForumProgram> = {
       {
         number: '05',
         title: 'Organizational strategy',
-        hours: '72 hours',
         topics: [
           'External strategic analysis: STEEP, Porter’s five forces, critical success factors, strategic group map',
           'Internal analysis: resources and capabilities, value chain',
@@ -277,7 +257,6 @@ export const corporateMiniMbaProgram: Record<Locale, ForumProgram> = {
       {
         number: '06',
         title: 'Effective negotiations',
-        hours: '48 hours',
         topics: [
           'Negotiations as business communication. Harvard model. Soft and hard negotiations',
           'Preparation. Partner research. Needs, interests, and positions. Benefit-based proposals',
@@ -289,7 +268,6 @@ export const corporateMiniMbaProgram: Record<Locale, ForumProgram> = {
       {
         number: '07',
         title: 'Business process management',
-        hours: '48 hours',
         topics: [
           'Operations management. Value chain. Strategic operations goals',
           'Process design. Layout and flows. Capacity, demand, queues, and supply chain',
@@ -299,7 +277,6 @@ export const corporateMiniMbaProgram: Record<Locale, ForumProgram> = {
       {
         number: '08',
         title: 'Project management',
-        hours: '36 hours',
         topics: [
           'Project and project management definitions. Key characteristics. Project life cycles',
           'Scope planning. Core documents. Work breakdown structure',
@@ -311,7 +288,6 @@ export const corporateMiniMbaProgram: Record<Locale, ForumProgram> = {
       {
         number: '09',
         title: 'Legal foundations of business',
-        hours: '36 hours',
         topics: [
           'Legal entities: concept and features',
           'Creation and termination of legal entities',
@@ -325,7 +301,6 @@ export const corporateMiniMbaProgram: Record<Locale, ForumProgram> = {
       {
         number: '10',
         title: 'Information systems in business',
-        hours: '24 hours',
         topics: [
           'IT infrastructure management (ERP, accounting and document systems)',
           'Using information systems to regulate activity',
@@ -336,7 +311,6 @@ export const corporateMiniMbaProgram: Record<Locale, ForumProgram> = {
       {
         number: '11',
         title: 'Final assessment',
-        hours: '360 hours',
         topics: [
           'Preparation and defense of the final qualification project — a development initiative for an existing business line',
         ],

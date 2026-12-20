@@ -103,7 +103,10 @@ export interface Expert {
   id: string;
   name: string;
   role: string;
+  /** Short domain caption shown under the name (e.g. «корпоративное образование»). */
   specialization: string;
+  /** Example task / question shown before the expandable bio. */
+  exampleTask?: string;
   education?: string;
   experience?: string[];
   photo?: string;

@@ -89,7 +89,16 @@ export type OnboardingCopy = {
   sheetGo: string;
   sheetHead: string;
   sheetNote: string;
-  check: string[];
+  check: {
+    title: string;
+    caption: string;
+    prompt: string;
+    tasks: string[];
+    progress: string;
+    incomplete: string;
+    ready: string;
+    hr: string;
+  };
   observation: string | string[];
   assignment: string | string[];
   details: string;

@@ -1,16 +1,14 @@
-import { readFile, writeFile, mkdir } from 'node:fs/promises';
+import { issues } from './insights-release.mjs';
+import { readFile, writeFile, mkdir, rm } from 'node:fs/promises';
 import path from 'node:path';
-import { fileURLToPath } from 'node:url';
-import puppeteer from 'puppeteer';
-import { preview } from 'vite';
+import { pathToFileURL, fileURLToPath } from 'node:url';
+import { build as viteBuild } from 'vite';
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const rootDir = path.resolve(__dirname, '..');
 const distDir = path.join(rootDir, 'dist');
-const PORT = 4173;
-const BASE = `http://127.0.0.1:${PORT}`;
+const ssrOutDir = path.join(rootDir, 'dist-ssr');
 
-// Все публичные маршруты, которые нужно превратить в статический HTML (RU + EN).
 const PROGRAM_SLUGS = ['svo-workplace', 'territory-management', 'corporate-mini-mba'];
 const SERVICE_SLUGS = [
   'market-research',
@@ -25,95 +23,119 @@ const ROUTES = [
   '/experts',
   '/forum-programs',
   ...PROGRAM_SLUGS.map((slug) => `/forum-programs/${slug}`),
+  '/insights',
+  ...issues.map(issue => `/insights/${issue.slug}`),
   '/en',
   '/en/practices',
   ...SERVICE_SLUGS.map((slug) => `/en/practices/${slug}`),
   '/en/experts',
   '/en/forum-programs',
   ...PROGRAM_SLUGS.map((slug) => `/en/forum-programs/${slug}`),
+  '/en/insights',
+  ...issues.map(issue => `/en/insights/${issue.slug}`),
 ];
-
-async function startPreview() {
-  const server = await preview({
-    root: rootDir,
-    preview: { port: PORT, strictPort: true, host: '127.0.0.1' },
-  });
-
-  await new Promise((resolve, reject) => {
-    const httpServer = server.httpServer;
-    if (!httpServer) return reject(new Error('Preview server did not expose httpServer'));
-    if (httpServer.listening) return resolve(undefined);
-    httpServer.once('listening', resolve);
-    httpServer.once('error', reject);
-  });
-
-  return server;
-}
 
 function outputFileForRoute(route) {
   if (route === '/') return path.join(distDir, 'index.html');
   return path.join(distDir, route.replace(/^\//, ''), 'index.html');
 }
 
-async function prerenderRoute(browser, route) {
-  const page = await browser.newPage();
-  await page.setViewport({ width: 1280, height: 900 });
+function injectHtml(template, rendered, route) {
+  const { html, helmet } = rendered;
+  const lang = route === '/en' || route.startsWith('/en/') ? 'en' : 'ru';
 
-  await page.goto(`${BASE}${route}`, { waitUntil: 'networkidle0', timeout: 60000 });
+  let out = template.replace(/<html\b([^>]*)>/i, `<html lang="${lang}">`);
 
-  // Устойчивый маркер: заголовок h1 отрисован и в body есть содержательный текст.
-  await page.waitForSelector('h1', { timeout: 30000 });
-  await page.waitForFunction(() => document.body.innerText.trim().length > 500, {
-    timeout: 30000,
-  });
+  const helmetTitle = helmet?.title?.toString?.() ?? '';
+  if (helmetTitle) {
+    out = out.replace(/<title>[^<]*<\/title>/i, helmetTitle);
+  }
 
-  // Дать react-helmet-async обновить <head>.
-  await new Promise((resolve) => setTimeout(resolve, 400));
+  const noindex =
+    process.env.BUREAU_NOINDEX === '1'
+      ? '<meta name="robots" content="noindex, nofollow"/>'
+      : '';
 
-  const html = await page.content();
-  const textLength = await page.evaluate(() => document.body.innerText.trim().length);
+  const headBits = [
+    noindex,
+    helmet?.meta?.toString?.() ?? '',
+    helmet?.link?.toString?.() ?? '',
+    helmet?.script?.toString?.() ?? '',
+  ]
+    .filter(Boolean)
+    .join('\n    ');
 
-  const outFile = outputFileForRoute(route);
-  await mkdir(path.dirname(outFile), { recursive: true });
-  await writeFile(outFile, html, 'utf8');
-  console.log(
-    `Prerender: ${route} → ${path.relative(rootDir, outFile)} (${html.length} bytes, ${textLength} chars text)`,
-  );
+  if (headBits) {
+    out = out.replace('</head>', `    ${headBits}\n  </head>`);
+  }
 
-  await page.close();
+  if (out.includes('<!--app-html-->')) {
+    out = out.replace('<!--app-html-->', html);
+  } else {
+    out = out.replace(
+      /<div id="root"><\/div>/,
+      `<div id="root">${html}</div>`,
+    );
+  }
+
+  return out;
 }
 
 async function prerender() {
-  // Сохраняем исходную пустую оболочку как SPA-fallback для неизвестных маршрутов.
+  const sitemap = await readFile(path.join(rootDir,'public/sitemap.xml'),'utf8');
+  const valid = new Set(ROUTES.map(r => 'https://bureau.radarexec.ru' + (r==='/' ? '/' : r+'/')));
+  const filtered = sitemap.replace(/<url>[\s\S]*?<\/url>/g, block =>
+    valid.has(block.match(/<loc>(.*?)<\/loc>/)?.[1]) ? block : '');
+  await writeFile(path.join(distDir,'sitemap.xml'), filtered);
   const shell = await readFile(path.join(distDir, 'index.html'), 'utf8');
   await writeFile(path.join(distDir, '404.html'), shell, 'utf8');
 
-  console.log('Prerender: starting preview server…');
-  const server = await startPreview();
+  console.log('Prerender: building SSR bundle…');
+  await viteBuild({
+    configFile: path.join(rootDir, 'vite.config.ts'),
+    build: {
+      ssr: path.join(rootDir, 'src/entry-server.tsx'),
+      outDir: ssrOutDir,
+      emptyOutDir: true,
+      sourcemap: false,
+      minify: false,
+    },
+    logLevel: 'warn',
+  });
 
-  try {
-    console.log('Prerender: launching headless browser…');
-    const executablePath =
-      process.env.PUPPETEER_EXECUTABLE_PATH ||
-      (process.platform === 'darwin'
-        ? '/Applications/Google Chrome.app/Contents/MacOS/Google Chrome'
-        : undefined);
-    const browser = await puppeteer.launch({
-      headless: true,
-      ...(executablePath ? { executablePath } : {}),
-      args: ['--no-sandbox', '--disable-setuid-sandbox', '--disable-dev-shm-usage'],
-    });
+  const entryPath = path.join(ssrOutDir, 'entry-server.js');
+  const { render } = await import(pathToFileURL(entryPath).href);
+  const basename = (process.env.VITE_BASE_URL || '/').replace(/\/$/, '');
 
-    try {
-      for (const route of ROUTES) {
-        await prerenderRoute(browser, route);
-      }
-    } finally {
-      await browser.close();
-    }
-  } finally {
-    await server.close();
+  for (const route of ROUTES) {
+    const location = basename ? `${basename}${route === '/' ? '' : route}` || '/' : route;
+    const rendered = render(route, basename);
+    const html = injectHtml(shell, rendered, route);
+    const outFile = outputFileForRoute(route);
+    await mkdir(path.dirname(outFile), { recursive: true });
+    await writeFile(outFile, html, 'utf8');
+    const textGuess = html.replace(/<[^>]+>/g, ' ').replace(/\s+/g, ' ').trim().length;
+    console.log(
+      `Prerender: ${route} → ${path.relative(rootDir, outFile)} (${html.length} bytes, ~${textGuess} chars)`,
+    );
   }
+
+  if (process.env.BUREAU_NOINDEX === '1') {
+    await writeFile(
+      path.join(distDir, 'robots.txt'),
+      'User-agent: *\nDisallow: /\n',
+      'utf8',
+    );
+    await rm(path.join(distDir, 'CNAME'), { force: true });
+    await writeFile(
+      path.join(distDir, '_headers'),
+      '/*\n  X-Robots-Tag: noindex, nofollow\n',
+      'utf8',
+    );
+  }
+
+  await rm(ssrOutDir, { recursive: true, force: true });
+  console.log('Prerender: done (SSR).');
 }
 
 prerender().catch((error) => {

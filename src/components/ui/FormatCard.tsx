@@ -27,14 +27,14 @@ const labels = {
   },
 } as const;
 
-function emailContextForFormat(id: string): EmailContext {
-  if (id === 'radar-races') return 'radar-races';
-  if (id === 'knowledge-management') return 'knowledge-management';
-  if (id === 'strategic-sessions') return 'strategic-modules';
-  if (id === 'unified-top-team') return 'strategy-facilitation';
-  if (id === 'redistributed-teams' || id === 'multigen-teams') return 'employee-onboarding';
-  return 'general';
-}
+const formatEmailContext: Record<string, EmailContext> = {
+  'unified-top-team': 'format-unified-top-team',
+  'strategic-sessions': 'format-strategic-sessions',
+  'knowledge-management': 'format-knowledge-management',
+  'redistributed-teams': 'format-redistributed-teams',
+  'multigen-teams': 'format-multigen-teams',
+  'radar-races': 'format-radar-races',
+};
 
 const exampleLabels: Record<string, readonly [string, string]> = {
   'unified-top-team': ['Матрица интересов участников', 'Workshop stakeholder table'],
@@ -50,6 +50,7 @@ export function FormatCard({ format, showDiagram = true }: FormatCardProps) {
   const t = labels[locale];
   const diagram = formatDiagrams[format.id];
   const extra = formatCatalogExtras[format.id]?.[locale];
+  const emailContext = formatEmailContext[format.id] ?? 'general';
 
   return (
     <article
@@ -103,13 +104,12 @@ export function FormatCard({ format, showDiagram = true }: FormatCardProps) {
 
       <div className="mt-6 pt-2">
         <EmailCta
-          context={emailContextForFormat(format.id)}
+          context={emailContext}
           label={format.cta.label}
           theme="light"
-          showAddress={format.id === 'strategic-sessions'}
-          showHint={format.id === 'strategic-sessions'}
-          panel={format.id === 'strategic-sessions'}
-          omitBody={format.id === 'strategic-sessions'}
+          showHint
+          panel
+          omitBody
           placement={`format-${format.id}`}
         />
       </div>

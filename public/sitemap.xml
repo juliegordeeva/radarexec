@@ -133,4 +133,28 @@
     <xhtml:link rel="alternate" hreflang="en" href="https://bureau.radarexec.ru/en/forum-programs/corporate-mini-mba/" />
     <xhtml:link rel="alternate" hreflang="x-default" href="https://bureau.radarexec.ru/forum-programs/corporate-mini-mba/" />
   </url>
+  <url>
+    <loc>https://bureau.radarexec.ru/insights/</loc>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://bureau.radarexec.ru/insights/" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://bureau.radarexec.ru/en/insights/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://bureau.radarexec.ru/insights/" />
+  </url>
+  <url>
+    <loc>https://bureau.radarexec.ru/en/insights/</loc>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://bureau.radarexec.ru/insights/" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://bureau.radarexec.ru/en/insights/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://bureau.radarexec.ru/insights/" />
+  </url>
+  <url>
+    <loc>https://bureau.radarexec.ru/insights/leading-change/</loc>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://bureau.radarexec.ru/insights/leading-change/" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://bureau.radarexec.ru/en/insights/leading-change/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://bureau.radarexec.ru/insights/leading-change/" />
+  </url>
+  <url>
+    <loc>https://bureau.radarexec.ru/en/insights/leading-change/</loc>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://bureau.radarexec.ru/insights/leading-change/" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://bureau.radarexec.ru/en/insights/leading-change/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://bureau.radarexec.ru/insights/leading-change/" />
+  </url>
 </urlset>

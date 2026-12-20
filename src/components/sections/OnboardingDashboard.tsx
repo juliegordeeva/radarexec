@@ -1,4 +1,5 @@
-import { useMemo, useState } from 'react';
+import { useEffect, useMemo, useRef, useState } from 'react';
+import { useLocation } from 'react-router-dom';
 import {
   onboardingDashboardCopy,
   onboardingDashboardMetrics,
@@ -14,9 +15,17 @@ function skillTotals(dayIndex: number) {
   return [0, 1, 2, 3].map((col) => rows.reduce((sum, row) => sum + Number(row[col] === '1'), 0));
 }
 
-export function OnboardingDashboard({ initialDay = 1 }: { initialDay?: 0 | 1 | 2 }) {
+export function OnboardingDashboard({
+  initialDay = 1,
+  collapsed = true,
+}: {
+  initialDay?: 0 | 1 | 2;
+  collapsed?: boolean;
+}) {
   const locale = useLocale();
   const c = onboardingDashboardCopy[locale];
+  const { hash } = useLocation();
+  const detailsRef = useRef<HTMLDetailsElement>(null);
   const [day, setDay] = useState(initialDay);
   const [view, setView] = useState<'team' | 'person'>('team');
   const ready = readyCount(day);
@@ -25,10 +34,39 @@ export function OnboardingDashboard({ initialDay = 1 }: { initialDay?: 0 | 1 | 2
   const focusSkills = onboardingDashboardMetrics.skills[day][onboardingDashboardMetrics.focus];
   const selfSkills = onboardingDashboardMetrics.self[day];
 
-  const cells = useMemo(() => Array.from({ length: 12 }, (_, i) => i < ready), [ready]);
+  useEffect(() => {
+    if (hash === '#onboarding-dashboard') {
+      if (detailsRef.current) detailsRef.current.open = true;
+      setDay(1);
+      setView('team');
+    }
+  }, [hash]);
 
-  return (
-    <section id="onboarding-dashboard" className="mt-8 scroll-mt-[5.5rem]">
+  const chartRows = useMemo(
+    () =>
+      onboardingDashboardMetrics.days.map((_labelDay, dayIndex) => {
+        const actual = readyCount(dayIndex);
+        const planned = onboardingDashboardMetrics.plan[dayIndex];
+        const showActual = dayIndex <= day;
+        return {
+          label: c.days[dayIndex],
+          dayIndex,
+          planned,
+          actual: showActual ? actual : null,
+          cells: Array.from({ length: 12 }, (_, i) => {
+            if (i < planned) {
+              if (showActual) return i < actual ? 'actual' : 'plan';
+              return 'plan';
+            }
+            return 'empty';
+          }),
+        };
+      }),
+    [c.days, day],
+  );
+
+  const body = (
+    <>
       <p className="font-sans text-xs font-semibold uppercase tracking-wide text-ink-secondary">{c.sample}</p>
       <h3 className="mt-2 font-display text-[1.7rem] font-medium leading-tight text-ink md:text-[2rem]">
         {c.title}
@@ -59,26 +97,43 @@ export function OnboardingDashboard({ initialDay = 1 }: { initialDay?: 0 | 1 | 2
       </fieldset>
 
       {view === 'team' ? (
-        <div className="mt-6 grid gap-8 lg:grid-cols-[minmax(0,1.1fr)_minmax(0,0.9fr)]">
-          <div>
-            <p className="font-sans text-sm text-ink">
-              <strong>{c.actual}:</strong> {ready} · <strong>{c.plan}:</strong> {plan}
-            </p>
-            <p className="mt-1 font-sans text-sm text-ink-secondary">
-              {ready} {c.ready}
-            </p>
-            <div className="relative mt-4 grid grid-cols-12 gap-1" aria-hidden="true">
-              {cells.map((filled, i) => (
-                <span
-                  key={i}
-                  className={`aspect-square rounded-sm ${filled ? 'bg-[#AD7A29]' : 'bg-line'}`}
-                />
+        <div className="mt-6 flex flex-col gap-8 lg:grid lg:grid-cols-[minmax(0,1.1fr)_minmax(0,0.9fr)]">
+          <div className="order-1">
+            <div className="space-y-4" aria-hidden="true">
+              {chartRows.map((row) => (
+                <div key={row.label}>
+                  <div className="mb-1 flex items-baseline justify-between gap-3 font-sans text-sm">
+                    <span className={row.dayIndex === day ? 'font-semibold text-accent' : 'text-ink'}>
+                      {row.label}
+                    </span>
+                    <span className="text-ink-secondary">
+                      <span className="text-[#AD7A29]">{c.plan} {row.planned}</span>
+                      {row.actual !== null && (
+                        <>
+                          {' · '}
+                          <span className="text-[#205747]">
+                            {c.actual} {row.actual}
+                          </span>
+                        </>
+                      )}
+                    </span>
+                  </div>
+                  <div className="grid grid-cols-12 gap-1">
+                    {row.cells.map((kind, i) => (
+                      <span
+                        key={`${row.label}-${i}`}
+                        className={`aspect-square rounded-sm ${
+                          kind === 'actual'
+                            ? 'bg-[#205747]'
+                            : kind === 'plan'
+                              ? 'bg-[#AD7A29]/40'
+                              : 'bg-line'
+                        }`}
+                      />
+                    ))}
+                  </div>
+                </div>
               ))}
-              <span
-                className="absolute top-0 bottom-0 w-0.5 bg-[#0B2936]"
-                style={{ left: `calc(${(plan / 12) * 100}% - 1px)` }}
-                title={c.plan}
-              />
             </div>
             <p className="sr-only">
               {c.actual} {ready}, {c.plan} {plan}
@@ -97,7 +152,7 @@ export function OnboardingDashboard({ initialDay = 1 }: { initialDay?: 0 | 1 | 2
             </div>
           </div>
 
-          <div>
+          <div className="order-2">
             <h4 className="font-display text-xl text-ink">{c.decision}</h4>
             <p className="mt-3 font-sans text-base text-ink-secondary">{c.note[day]}</p>
             <p className="mt-4 font-sans text-sm font-semibold text-ink">
@@ -155,11 +210,37 @@ export function OnboardingDashboard({ initialDay = 1 }: { initialDay?: 0 | 1 | 2
           <p className="mt-2 font-sans text-sm text-ink-secondary">
             {Array.isArray(c.assignment) ? c.assignment[day] ?? c.assignment[0] : c.assignment}
           </p>
-          <a href="#readiness-check" className="mt-4 inline-flex min-h-[44px] items-center font-sans text-sm font-semibold text-accent">
+          <a
+            href="#readiness-check"
+            className="mt-4 inline-flex min-h-[44px] items-center font-sans text-sm font-semibold text-accent"
+          >
             {c.sheetGo} →
           </a>
         </div>
       )}
-    </section>
+    </>
+  );
+
+  if (!collapsed) {
+    return (
+      <section id="onboarding-dashboard" className="mt-8 scroll-mt-[5.5rem]">
+        {body}
+      </section>
+    );
+  }
+
+  return (
+    <details
+      ref={detailsRef}
+      id="onboarding-dashboard"
+      className="mt-8 scroll-mt-[5.5rem] border-y border-line py-4"
+    >
+      <summary className="cursor-pointer font-display text-xl font-medium text-ink md:text-2xl">
+        {locale === 'ru'
+          ? 'Первые 90 дней в службе поддержки. Кого можно поставить в смену без наставника?'
+          : 'First 90 days in support. Who can work a shift without a mentor?'}
+      </summary>
+      <div className="mt-6">{body}</div>
+    </details>
   );
 }

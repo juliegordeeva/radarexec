@@ -1,0 +1,126 @@
+{
+  "ru": {
+    "column": "Настрой радар. Вопрос руководителю",
+    "author": "Юлия Гордеева",
+    "heading": "Какую работу мы перестанем делать с понедельника?",
+    "description": "На совещании по запуску нового процесса я бы задала этот вопрос тому, кто утвердил проект. Обычно гораздо легче назвать человека, который возглавит изменения, чем задачу, от которой его команду готовы освободить.",
+    "related": "https://bureau.radarexec.ru/practices/strategy-facilitation/#team-alignment",
+    "chart": {
+      "title": "Когда пересматривать решение",
+      "steps": [
+        [
+          "3",
+          "Можно ли начинать пилот?"
+        ],
+        [
+          "6",
+          "Как изменилась нагрузка и сколько стоил первый цикл?"
+        ],
+        [
+          "12",
+          "Что показывают фактические сроки и расходы?"
+        ],
+        [
+          "18",
+          "Сохранился ли результат? Расширять ли проект?"
+        ]
+      ]
+    },
+    "research": {
+      "title": "Какие компетенции руководителя нужны для реализации стратегии?",
+      "summary": "В статье авторы предлагают модель управленческой компетентности. Один из способов её обсудить — посмотреть, как руководитель проверяет доводы, договаривается с коллегами, управляет своими реакциями и находит новые решения.",
+      "originalTitle": "Модель универсальной управленческой компетентности как способ достижения стратегической эффективности бизнеса",
+      "citation": "М. И. Маркова, Ю. В. Гордеева. «Инновации и инвестиции», 2024, № 8, с. 507–509.",
+      "links": [
+        "https://istina.msu.ru/publications/article/692001299/",
+        "https://repository.rudn.ru/en/records/article/record/165471/"
+      ]
+    },
+    "model": {
+      "title": "Что в вашей бизнес-модели пока держится на предположениях?",
+      "lead": "Прежде чем утверждать бюджет, выберите одно число, от которого зависит решение. Как оно попало в расчёт?",
+      "steps": [
+        [
+          "Факт",
+          "В учебном примере за прошлый год из 80 сопоставимых компаний договор подписали 20. Проверяем по реестру договоров."
+        ],
+        [
+          "Оценка",
+          "20 из 80 — это 25%. При такой же доле сделок 80 новых контактов дадут 20 договоров."
+        ],
+        [
+          "Гипотеза",
+          "Новые клиенты будут покупать так же часто. Проверить это можно на первой группе компаний из нового списка."
+        ]
+      ],
+      "credit": "Приём из гостевого курса Юлии Гордеевой «Стратегическое планирование бизнес-систем» в РЭУ им. Г. В. Плеханова. Числа условные."
+    },
+    "news": {
+      "title": "Гостевой курс Юлии Гордеевой в Плехановском университете",
+      "date": "Декабрь 2026",
+      "body": "На курсе «Стратегическое планирование бизнес-систем» в РЭУ им. Г. В. Плеханова команды сравнивают две версии своего анализа. На защите нужно назвать возражение, которое заставило перепроверить вывод, показать расчёт и объяснить, что изменилось в рекомендации заказчику."
+    }
+  },
+  "en": {
+    "column": "Tune Your Radar. A Question for Leaders",
+    "author": "Julia V. Gordeeva",
+    "heading": "What will we stop doing on Monday?",
+    "description": "At a project kick-off, I’d put that question to the executive who approved the change. It’s usually easier to name the person leading the project than to name a task their team can drop.",
+    "related": "https://bureau.radarexec.ru/en/practices/strategy-facilitation/#team-alignment",
+    "chart": {
+      "title": "When to review the decision",
+      "steps": [
+        [
+          "3",
+          "Are we ready to pilot the change?"
+        ],
+        [
+          "6",
+          "How did workloads change and what did the first cycle cost?"
+        ],
+        [
+          "12",
+          "What do actual costs and delivery times tell us?"
+        ],
+        [
+          "18",
+          "Has the change lasted? Should we extend it?"
+        ]
+      ]
+    },
+    "research": {
+      "title": "What helps an executive put a strategy into practice?",
+      "summary": "The authors propose a model of managerial competence. One way to explore it is to look at how executives test assumptions, work with colleagues, manage their own reactions and find new solutions.",
+      "originalTitle": "A model of universal managerial competence for achieving strategic effectiveness in business",
+      "citation": "M. I. Markova and J. V. Gordeeva. Innovations and Investments, 2024, issue 8, pp. 507–509. In Russian.",
+      "links": [
+        "https://istina.msu.ru/publications/article/692001299/",
+        "https://repository.rudn.ru/en/records/article/record/165471/"
+      ]
+    },
+    "model": {
+      "title": "Which figures in your business model are still assumptions?",
+      "lead": "Before you sign off the budget, choose one number that could change your decision. Where did it come from?",
+      "steps": [
+        [
+          "Fact",
+          "In this example, 20 of 80 comparable prospects signed last year. Check the figure against the contract register."
+        ],
+        [
+          "Estimate",
+          "20 out of 80 is 25%. At the same rate, 80 new prospects would yield 20 contracts."
+        ],
+        [
+          "Hypothesis",
+          "The new prospects will convert at the same rate. Test this with the first group of companies on the new list."
+        ]
+      ],
+      "credit": "A technique from Julia Gordeeva’s guest course on strategic planning for business systems at Plekhanov Russian University of Economics. Illustrative figures."
+    },
+    "news": {
+      "title": "Julia Gordeeva’s guest course at Plekhanov University",
+      "date": "December 2026",
+      "body": "In her course on strategic planning for business systems at Plekhanov Russian University of Economics, teams compare two versions of their analysis. They present the objection that prompted a closer look, show the calculation and explain what changed in their recommendation to the client."
+    }
+  }
+}

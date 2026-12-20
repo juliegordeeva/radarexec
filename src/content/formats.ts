@@ -1,10 +1,7 @@
-import type { CTA, FormatItem, Locale } from './types';
+import type { FormatItem, Locale } from './types';
 
 // Форматы работы бюро. Полный список — на странице «Практики»,
 // подмножество (featuredFormatIds) — на главной.
-
-const discussRu: CTA = { label: 'Написать об этом формате', variant: 'secondary' };
-const discussEn: CTA = { label: 'Enquire about this format', variant: 'secondary' };
 
 type FormatsContent = {
   meta: { id: string; label: string };
@@ -16,9 +13,9 @@ type FormatsContent = {
 export const formatsContent: Record<Locale, FormatsContent> = {
   ru: {
     meta: { id: 'practices', label: 'Практики' },
-    headline: 'Как мы работаем с руководителями',
+    headline: 'Консалтинговые практики бюро',
     intro:
-      'Для спорного решения между подразделениями проводим сессию. Если опыт сосредоточен у одного человека, начинаем с того, как его коллеги находят и проверяют ответы.',
+      'Одной команде нужно решить, стоит ли выходить на новый рынок. Другой — договориться, какой из двух проектов отложить. С какого вопроса начинается ваша работа?',
     items: [
       {
         id: 'unified-top-team',
@@ -30,7 +27,7 @@ export const formatsContent: Record<Locale, FormatsContent> = {
           'На сессии руководители выбирают общие приоритеты, распределяют полномочия и договариваются, когда проверят исполнение.',
         format: 'Трёхдневная стратегическая сессия',
         forWhom: 'Собственники и топ-команды',
-        cta: discussRu,
+        cta: { label: 'Обсудить сессию топ-команды', variant: 'secondary' },
       },
       {
         id: 'strategic-sessions',
@@ -54,7 +51,7 @@ export const formatsContent: Record<Locale, FormatsContent> = {
           'За 30 дней проверим, как сотрудники ищут инструкции и кто умеет разбирать исключения. Предложим, что записать в базе и чему нужно научить коллег.',
         format: 'Тридцатидневная диагностика',
         forWhom: 'Компании, которые теряют экспертизу',
-        cta: discussRu,
+        cta: { label: 'Обсудить сохранение экспертизы', variant: 'secondary' },
       },
       {
         id: 'redistributed-teams',
@@ -66,7 +63,7 @@ export const formatsContent: Record<Locale, FormatsContent> = {
           'Разбираем, какие задачи перешли между отделами, кто подтверждает результат и у кого стало слишком много работы. Вместе с руководителем меняем порядок передачи задач.',
         format: 'Практический курс',
         forWhom: 'Руководители изменившихся команд',
-        cta: discussRu,
+        cta: { label: 'Обсудить работу после реорганизации', variant: 'secondary' },
       },
       {
         id: 'multigen-teams',
@@ -78,7 +75,7 @@ export const formatsContent: Record<Locale, FormatsContent> = {
           'Коуч (ICF) разбирает с командой спорный случай. Участники договариваются, кто передаёт задачу, как коллега подтверждает приём и когда нужен руководитель.',
         format: 'Обучающий корпоративный проект',
         forWhom: 'Смешанные по возрасту команды',
-        cta: discussRu,
+        cta: { label: 'Обсудить обучение команды', variant: 'secondary' },
       },
       {
         id: 'radar-races',
@@ -95,9 +92,9 @@ export const formatsContent: Record<Locale, FormatsContent> = {
   },
   en: {
     meta: { id: 'practices', label: 'Practices' },
-    headline: 'Ways to work with us',
+    headline: 'Our consulting services',
     intro:
-      'When departments disagree on a decision, we bring them together for a workshop. When only one person knows how to handle a problem, we start by checking how colleagues find and verify answers.',
+      'One team needs to decide whether to enter a new market. Another has to choose which project to put on hold. What decision is your team facing?',
     items: [
       {
         id: 'unified-top-team',
@@ -109,7 +106,7 @@ export const formatsContent: Record<Locale, FormatsContent> = {
           'In the workshop, directors agree on priorities, decide who has authority to act and set a date to review progress.',
         format: 'Three-day strategy session',
         forWhom: 'Owners and leadership teams',
-        cta: discussEn,
+        cta: { label: 'Discuss a leadership workshop', variant: 'secondary' },
       },
       {
         id: 'strategic-sessions',
@@ -133,7 +130,7 @@ export const formatsContent: Record<Locale, FormatsContent> = {
           'Over 30 days, we check how staff find instructions and who can handle exceptions. We recommend what to document and what colleagues need to practise.',
         format: 'Thirty-day assessment',
         forWhom: 'Companies losing expertise',
-        cta: discussEn,
+        cta: { label: 'Discuss knowledge retention', variant: 'secondary' },
       },
       {
         id: 'redistributed-teams',
@@ -145,7 +142,7 @@ export const formatsContent: Record<Locale, FormatsContent> = {
           'We trace which tasks have moved between teams, who approves the work and where people are overloaded. We help the manager revise the handover.',
         format: 'Applied course',
         forWhom: 'Leaders of reshaped teams',
-        cta: discussEn,
+        cta: { label: 'Discuss the team after restructuring', variant: 'secondary' },
       },
       {
         id: 'multigen-teams',
@@ -157,7 +154,7 @@ export const formatsContent: Record<Locale, FormatsContent> = {
           'An ICF coach helps the team review a disputed handover. Colleagues agree who passes on the work, how the recipient confirms it and when to involve a manager.',
         format: 'Corporate learning project',
         forWhom: 'Age-diverse teams',
-        cta: discussEn,
+        cta: { label: 'Discuss team training', variant: 'secondary' },
       },
       {
         id: 'radar-races',
