@@ -1,7 +1,7 @@
 import { Link } from 'react-router-dom';
 import { Seo } from '@/app/Seo';
 import { formatsContent } from '@/content/formats';
-import { practicesEcosystemDiagram } from '@/content/formatDiagrams';
+import { PracticePlan } from '@/components/sections/PracticePlan';
 import { servicesCatalog, servicePath } from '@/content/services';
 import { seoContent } from '@/content/seo';
 import { primaryNav } from '@/content/navigation';
@@ -13,7 +13,6 @@ import { Container } from '@/components/ui/Container';
 import { FormatCard } from '@/components/ui/FormatCard';
 import { Heading, BodyText } from '@/components/ui/Typography';
 import { EmailCta } from '@/components/ui/EmailCta';
-import { assetUrl } from '@/lib/utils';
 
 export function PracticesPage() {
   const locale = useLocale();
@@ -22,7 +21,6 @@ export function PracticesPage() {
   const nav = primaryNav[locale];
   const services = servicesCatalog[locale];
   const extras = homeServiceLinks[locale];
-  const ecosystem = practicesEcosystemDiagram;
 
   return (
     <>
@@ -75,19 +73,7 @@ export function PracticesPage() {
 
       <section className="border-t border-line bg-paper py-section-y-sm md:py-section-y-md">
         <Container>
-          <figure className="mx-auto max-w-3xl overflow-hidden border border-line bg-paper-surface">
-            <img
-              src={assetUrl(ecosystem.src)}
-              alt={ecosystem.alt[locale]}
-              width={1200}
-              height={675}
-              className="aspect-[16/9] w-full object-cover"
-              loading="lazy"
-            />
-            <figcaption className="border-t border-line px-5 py-3 font-sans text-sm text-ink-secondary">
-              {ecosystem.caption[locale]}
-            </figcaption>
-          </figure>
+          <PracticePlan />
 
           <Heading as="h2" className="mt-12 max-w-2xl text-ink">
             {locale === 'ru' ? 'Форматы работы' : 'Engagement formats'}

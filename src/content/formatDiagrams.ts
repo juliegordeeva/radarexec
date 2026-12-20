@@ -26,15 +26,3 @@ export const formatDiagrams: Partial<
     },
   },
 };
-
-export const practicesEcosystemDiagram = {
-  src: '/images/diagrams/practices-ecosystem.webp',
-  alt: {
-    ru: 'Экосистема практик вокруг управленческой задачи клиента',
-    en: 'Practice ecosystem assembled around the client’s management task',
-  },
-  caption: {
-    ru: 'Сборка практик под конкретную управленческую задачу',
-    en: 'Practices assembled around a specific management task',
-  },
-} as const;
