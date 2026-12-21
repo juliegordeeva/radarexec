@@ -71,7 +71,7 @@ export const corporateMiniMbaProgram: Record<Locale, ForumProgram> = {
         topics: [
           'Потребитель, его потребности и поведение',
           'Маркетинговые исследования',
-          'Маркетинговый комплекс 7P. Трёхуровневый анализ товара (Т. Левитт). Жизненный цикл товара. Матрица БКГ. Стратегия «Голубого океана». Бренд и его ценность',
+          'Маркетинговый комплекс 7P. Анализ продукта — основная выгода, сам продукт и дополнительный сервис. Жизненный цикл товара. Матрица БКГ. Стратегия «Голубого океана». Бренд и его ценность',
           'Цена и ценообразование в маркетинге',
           'Коммуникации в маркетинге',
         ],
@@ -228,7 +228,7 @@ export const corporateMiniMbaProgram: Record<Locale, ForumProgram> = {
         topics: [
           'The customer, needs, and behavior',
           'Marketing research',
-          'Marketing mix 7P. Three-level product analysis (Levitt). Product life cycle. BCG matrix. Blue Ocean strategy. Brand value',
+          'Marketing mix 7P. Core benefit, actual product and augmented offering. Product life cycle. BCG matrix. Blue Ocean strategy. Brand value',
           'Pricing in marketing',
           'Marketing communications',
         ],

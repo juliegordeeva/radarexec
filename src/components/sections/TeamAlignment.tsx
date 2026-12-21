@@ -14,13 +14,28 @@ type Stage = 0 | 1 | 2;
 
 function ScoreChart({ mode }: { mode: 'pre' | 'post' }) {
   const locale = useLocale();
+  const score = (n: number) => (locale === 'ru' ? formatScore(n).replace('.', ',') : formatScore(n));
   const t = teamSessionCopy[locale];
   const beforeOnly = mode === 'pre';
 
   return (
     <section className="rounded-sm border border-line bg-white p-4 md:p-5">
       <h3 className="font-display text-xl text-ink">{t.diagnosis}</h3>
-      <p className="mt-2 font-sans text-sm text-ink-secondary">{t.unit}</p>
+      <p className="mt-2 font-sans text-sm text-ink-secondary">
+        {beforeOnly ? t.unit.split('. ').slice(0, 2).join('. ') + '.' : t.unit}
+      </p>
+      {!beforeOnly && (
+        <p className="alignment-index">
+          <b>
+            {t.index} · {score(averageTenths(teamSessionSeries.map((row) => row[0])))} →{' '}
+            {score(averageTenths(teamSessionSeries.map((row) => row[1])))}
+          </b>
+          <br />
+          {locale === 'ru'
+            ? 'Среднее шести оценок по пятибалльной шкале. Исполнение договорённостей проверяем отдельно.'
+            : 'The mean of six ratings on a five-point scale. We check delivery against commitments separately.'}
+        </p>
+      )}
       <div className="mt-4 flex flex-wrap gap-4 font-sans text-xs text-ink-secondary">
         <span className="inline-flex items-center gap-2">
           <i className="inline-block h-2.5 w-2.5 rounded-full bg-[#205747]" aria-hidden />
@@ -35,12 +50,15 @@ function ScoreChart({ mode }: { mode: 'pre' | 'post' }) {
       </div>
       <ul className="mt-5 space-y-4">
         {teamSessionSeries.map(([a, b], i) => {
-          const start = a;
-          const end = b;
+          const start = ((a - 10) / 40) * 100;
+          const end = ((b - 10) / 40) * 100;
           return (
-            <li key={t.measures[i]} className="grid gap-2 sm:grid-cols-[minmax(0,1.1fr)_minmax(0,1fr)_auto] sm:items-center">
+            <li
+              key={t.measures[i]}
+              className="grid gap-2 sm:grid-cols-[minmax(0,1.1fr)_minmax(0,1fr)_auto] sm:items-center"
+            >
               <span className="font-sans text-sm text-ink">{t.measures[i]}</span>
-              <span className="relative h-2 rounded-full bg-[#e6efe9]" aria-hidden>
+              <span className="score-scale relative h-2 rounded-full bg-[#e6efe9]" aria-hidden>
                 <span
                   className="absolute top-1/2 h-3 w-3 -translate-y-1/2 rounded-full bg-[#205747]"
                   style={{ left: `calc(${start}% - 6px)` }}
@@ -48,18 +66,21 @@ function ScoreChart({ mode }: { mode: 'pre' | 'post' }) {
                 {!beforeOnly && (
                   <span
                     className="absolute top-1/2 h-3 w-3 -translate-y-1/2 rounded-full bg-[#AD7A29]"
-                    style={{ left: `calc(${end}% - 6px)` }}
+                    style={{
+                      left: `calc(${end}% - 6px)`,
+                      ...(a === b ? { background: 'transparent', boxShadow: '0 0 0 2px #ad7a29' } : {}),
+                    }}
                   />
                 )}
               </span>
               <span className="font-sans text-sm tabular-nums text-ink">
-                <span>{formatScore(a)}</span>
+                <span>{score(a)}</span>
                 {!beforeOnly && (
                   <>
                     <span aria-hidden className="mx-1 text-ink-secondary">
                       →
                     </span>
-                    <strong>{formatScore(b)}</strong>
+                    <strong>{score(b)}</strong>
                   </>
                 )}
               </span>
@@ -73,6 +94,7 @@ function ScoreChart({ mode }: { mode: 'pre' | 'post' }) {
 
 export function TeamAlignment() {
   const locale = useLocale();
+  const score = (n: number) => (locale === 'ru' ? formatScore(n).replace('.', ',') : formatScore(n));
   const t = teamSessionCopy[locale];
   const { hash } = useLocation();
   const detailsRef = useRef<HTMLDetailsElement>(null);
@@ -88,24 +110,15 @@ export function TeamAlignment() {
   }, [hash]);
 
   const contracts = priority === 'contracts';
-  const beforeAvg = formatScore(averageTenths(teamSessionSeries.map(([a]) => a)));
-  const afterAvg = formatScore(averageTenths(teamSessionSeries.map(([, b]) => b)));
+  const beforeAvg = score(averageTenths(teamSessionSeries.map(([a]) => a)));
   const doneCount = teamSessionCases.filter((pair) => pair.every(Boolean)).length;
 
   return (
-    <details
-      ref={detailsRef}
-      id="team-alignment"
-      className="scroll-mt-[5.5rem] border-y border-line py-4"
-    >
+    <details ref={detailsRef} id="team-alignment" className="scroll-mt-[5.5rem] border-y border-line py-4">
       <summary className="cursor-pointer list-none">
-        <span className="font-display text-2xl font-medium text-ink">
-          {locale === 'ru'
-            ? 'Пример сессии · Какой проект отложить в интересах холдинга?'
-            : 'Workshop example · Which project should the group postpone?'}
+        <span className="practice-toggle">
+          {locale === 'ru' ? 'Разобрать решение топ-команды по этапам' : 'Review the decision stage by stage'}
         </span>
-        <p className="mt-2 max-w-3xl font-sans text-base text-ink-secondary">{t.lead}</p>
-        <p className="mt-1 font-sans text-sm text-ink-secondary">{t.note}</p>
       </summary>
 
       <div className="mt-8">
@@ -230,9 +243,7 @@ export function TeamAlignment() {
                   </tbody>
                 </table>
                 <h4 className="mt-5 font-display text-lg text-ink">{t.tradeOff}</h4>
-                <p className="mt-2 font-sans text-sm text-ink-secondary">
-                  {contracts ? t.riskA : t.riskB}
-                </p>
+                <p className="mt-2 font-sans text-sm text-ink-secondary">{contracts ? t.riskA : t.riskB}</p>
               </section>
 
               <section className="rounded-sm border border-line bg-[#F9F7F2] p-4 md:p-5" aria-live="polite">
@@ -256,13 +267,22 @@ export function TeamAlignment() {
                 <div className="border-l-[3px] border-accent pl-4">
                   <p className="font-sans text-xs font-semibold uppercase text-ink-secondary">{t.notice}</p>
                   <p className="mt-2 font-sans text-sm text-ink">{t.noticeBody}</p>
+                  <p className="method-note">
+                    {locale === 'ru'
+                      ? 'Сначала уточните, какие сроки клиенты готовы пересмотреть. При наличии выбора сравните денежный эффект обеих очередностей и стоимость привлечения специалистов со стороны. Проверьте, какую часть проекта можно выполнить меньшей командой без риска для качества.'
+                      : 'Check which deadlines customers are willing to change. Compare the cash impact of each sequence and the cost of bringing in outside specialists. Check whether a smaller team can deliver a reduced scope without compromising quality.'}
+                  </p>
                 </div>
                 <div>
                   <h4 className="font-sans text-sm font-semibold text-ink">
                     {contracts ? t.check : t.checkAlt}
                   </h4>
                   <p className="mt-2 font-sans text-sm text-ink-secondary">
-                    {contracts ? t.checkBody : t.altBody}
+                    {contracts
+                      ? t.checkBody
+                      : locale === 'ru'
+                        ? 'Если клиенты согласятся на перенос, на следующей встрече проверим новые сроки по каждому договору и затраты на уступки. Через три месяца в этом примере показан только исходный вариант с приоритетом поставок.'
+                        : 'If customers accept the delay, review each revised deadline and the cost of the concessions at the next meeting. The three-month follow-up only covers the original delivery-first decision.'}
                   </p>
                 </div>
                 <details>
@@ -358,13 +378,38 @@ export function TeamAlignment() {
         <details className="mt-8">
           <summary className="cursor-pointer font-sans text-sm font-semibold text-accent">{t.method}</summary>
           <p className="mt-3 font-sans text-sm text-ink-secondary">{t.basis}</p>
-          <p className="mt-3 font-sans text-sm text-ink">
-            <strong>
-              {t.index} · {beforeAvg}
-              {stage === 2 ? ` → ${afterAvg}` : ''}
-            </strong>
-          </p>
-          <p className="mt-2 font-sans text-sm text-ink-secondary">{t.indexNote}</p>
+          <ol className="rating-items">
+            {(locale === 'ru'
+              ? [
+                  'Я могу назвать общий результат квартала.',
+                  'Мы одинаково понимаем, что приоритетно при нехватке ресурсов.',
+                  'Другие подразделения вовремя сообщают об изменениях планов.',
+                  'Я могу открыто обсуждать риски своего подразделения.',
+                  'До принятия решения мы сравниваем последствия для обоих проектов.',
+                  'При конфликте целей мы учитываем интересы группы в целом.',
+                ]
+              : [
+                  'I can state the shared outcome for this quarter.',
+                  'We agree on priorities when resources are scarce.',
+                  'Other units alert us to changes in time.',
+                  'I can speak openly about risks to my division.',
+                  'We compare consequences for both projects before deciding.',
+                  'When objectives conflict, we consider the interests of the group as a whole.',
+                ]
+            ).map((item) => (
+              <li key={item}>{item}</li>
+            ))}
+          </ol>
+          {stage !== 2 && (
+            <>
+              <p className="mt-3 font-sans text-sm text-ink">
+                <strong>
+                  {t.index} · {beforeAvg}
+                </strong>
+              </p>
+              <p className="mt-2 font-sans text-sm text-ink-secondary">{t.indexNote}</p>
+            </>
+          )}
         </details>
 
         <div className="mt-6 flex flex-wrap items-center justify-between gap-3 border-t border-line pt-4">
@@ -373,7 +418,7 @@ export function TeamAlignment() {
             href="#contact"
             className="inline-flex min-h-[44px] items-center font-sans text-sm font-semibold text-accent"
           >
-            {locale === 'ru' ? 'Обсудить свою сессию ↑' : 'Discuss your workshop ↑'}
+            {locale === 'ru' ? 'Обсудить свою сессию ↓' : 'Discuss your workshop ↓'}
           </a>
         </div>
       </div>

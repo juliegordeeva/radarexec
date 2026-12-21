@@ -2,16 +2,16 @@ import type { Locale } from './types';
 
 export const scenarioMap = {
   ru: {
-    label: 'Сценарная карта · учебный пример',
+    label: 'Сценарная карта выхода на новый рынок',
     question: 'Открывать ли сервис в новом регионе?',
     brief: 'Компания обслуживает оборудование и обещает приехать за четыре часа.',
     demand: 'Готовы заказать по предложенной цене',
     demandOptions: ['1 из 10 компаний', '3 из 10 компаний'],
     response: 'Пробные выезды в пределах четырёх часов',
-    responseOptions: ['3 из 5 выездов', '5 из 5 выездов'],
+    responseOptions: ['4 из 5 выездов', '5 из 5 выездов'],
     decision: 'Решение',
     link: 'Сравнить четыре сценария',
-    fullTitle: 'Четыре варианта выхода в регион',
+    fullTitle: 'Условия пилотного запуска',
     thresholds:
       'Для этого примера директора договорились о двух условиях. Хотя бы три из десяти опрошенных компаний должны письменно подтвердить готовность заказать обслуживание по предложенной цене. Бригада должна успеть за четыре часа на всех пяти пробных выездах.',
     headings: ['Готовы заказать', 'Выезды в срок', 'Что делать'],
@@ -22,7 +22,7 @@ export const scenarioMap = {
     axisX: 'Подтверждения цены из десяти',
     checkTitle: 'Проверить свои данные',
     checkIntro:
-      'Для запуска нужны минимум 3 подтверждения из 10 и 5 выездов из 5 в срок. Приезд ровно за 4 часа засчитывается.',
+      'Для предложения первых договоров нужны минимум 3 подтверждения из 10 и 5 выездов из 5 в срок. Приезд ровно за 4 часа засчитывается.',
     confirmLabel: 'Письменные подтверждения из 10',
     visitLabel: 'Выезды в срок из 5',
     pick: 'Выберите число',
@@ -42,11 +42,11 @@ export const scenarioMap = {
       ],
       [
         'Проверить один район',
-        'Спрос есть, но бригада опаздывает. До подписания договоров операционному директору нужно проверить время выезда в выбранном районе.',
+        'Порог по цене пройден. Операционный директор проверит маршруты и затраты в одном районе. Если там срок недостижим, пересмотрим условия или остановим запуск.',
       ],
       [
-        'Открыть продажи',
-        'Оба условия выполнены. Предложить договоры первым заказчикам. Операционный директор проверит сроки выезда по первым обращениям.',
+        'Предложить первые договоры',
+        'Проверьте маржу и доступность бригады до подписания. Дальнейшее расширение зависит от оплаченных заказов и соблюдения срока в реальной работе.',
       ],
     ],
     fills: [
@@ -57,13 +57,13 @@ export const scenarioMap = {
     ],
   },
   en: {
-    label: 'Scenario map · illustrative example',
+    label: 'Decision matrix · pilot conditions',
     question: 'Should we open a regional service operation?',
     brief: 'An equipment maintenance company promises to reach the customer within four hours.',
     demand: 'Buyers willing to order at the quoted price',
     demandOptions: ['1 of 10 firms', '3 of 10 firms'],
     response: 'Trial visits within four hours',
-    responseOptions: ['3 of 5 visits', '5 of 5 visits'],
+    responseOptions: ['4 of 5 visits', '5 of 5 visits'],
     decision: 'Decision',
     link: 'Compare all four scenarios',
     fullTitle: 'Four options for entering the region',
@@ -77,7 +77,7 @@ export const scenarioMap = {
     axisX: 'Price confirmations out of ten',
     checkTitle: 'Check your figures',
     checkIntro:
-      'To launch, at least 3 of 10 companies must confirm interest and all 5 visits must be on time. Arrival at exactly 4 hours counts as on time.',
+      'To offer initial contracts, at least 3 of 10 companies must confirm interest and all 5 visits must be on time. Arrival at exactly 4 hours counts as on time.',
     confirmLabel: 'Written confirmations out of 10',
     visitLabel: 'On-time visits out of 5',
     pick: 'Select a number',
@@ -96,11 +96,11 @@ export const scenarioMap = {
       ],
       [
         'Test one district',
-        'Demand met the target, but the team ran late. Before signing contracts, the operations director should test response times in the proposed district.',
+        'Interest met the threshold. Operations will retest response times and costs in one district. Revise the offer or stop if the deadline remains out of reach.',
       ],
       [
-        'Start selling',
-        'Both conditions are met. Offer contracts to the first buyers. The operations director will review response times on the first calls.',
+        'Offer initial contracts',
+        'Check margins and crew availability before signing. Expand only after reviewing paid orders and response times in live operations.',
       ],
     ],
     fills: [

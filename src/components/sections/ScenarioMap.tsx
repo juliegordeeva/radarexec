@@ -43,7 +43,12 @@ export function ScenarioCard() {
         <p className="rad-brief">{copy.brief}</p>
       </figcaption>
       <ChoicePair label={copy.demand} options={copy.demandOptions} value={demand} onChange={setDemand} />
-      <ChoicePair label={copy.response} options={copy.responseOptions} value={response} onChange={setResponse} />
+      <ChoicePair
+        label={copy.response}
+        options={copy.responseOptions}
+        value={response}
+        onChange={setResponse}
+      />
       <div className="rad-result">
         <p className="rad-caption">{copy.decision}</p>
         <div className="rad-answers" aria-hidden="true">
@@ -88,8 +93,8 @@ export function ScenarioTable() {
   const copy = scenarioMap[locale];
   // Bottom-right cell «Проверить один район» / Test one district
   const [active, setActive] = useState(2);
-  const [confirmations, setConfirmations] = useState('');
-  const [visits, setVisits] = useState('');
+  const [confirmations, setConfirmations] = useState('3');
+  const [visits, setVisits] = useState('4');
   // Visual order L→R, T→B must be case indices 1, 3, 0, 2 (not array order).
   const gridOrder = [1, 3, 0, 2] as const;
 
@@ -97,7 +102,12 @@ export function ScenarioTable() {
   const visitNum = parseOptionalInt(visits, 0, 5);
 
   let checkMessage: string = copy.needBoth;
-  if (confNum !== null && visitNum !== null) {
+  if ((confirmations !== '' && confNum === null) || (visits !== '' && visitNum === null)) {
+    checkMessage =
+      locale === 'ru'
+        ? 'Введите целые числа от 0 до 10 и от 0 до 5.'
+        : 'Enter whole numbers from 0 to 10 and 0 to 5.';
+  } else if (confNum !== null && visitNum !== null) {
     checkMessage = `${copy.basedOn} — ${copy.cases[scenarioCaseFromFigures(confNum, visitNum)][0]}`;
   } else if (confirmations === '' && visits !== '') {
     checkMessage = copy.needConfirm;
@@ -110,9 +120,7 @@ export function ScenarioTable() {
     setVisits(nextVisits);
     const a = parseOptionalInt(nextConf, 0, 10);
     const b = parseOptionalInt(nextVisits, 0, 5);
-    if (a !== null && b !== null) {
-      setActive(scenarioCaseFromFigures(a, b));
-    }
+    setActive(a !== null && b !== null ? scenarioCaseFromFigures(a, b) : -1);
   };
 
   return (
@@ -120,7 +128,17 @@ export function ScenarioTable() {
       <p className="rad-caption">{copy.label}</p>
       <h2 id="scenario-title">{copy.fullTitle}</h2>
       <p>{copy.thresholds}</p>
+      <p className="scenario-baseline">
+        {locale === 'ru'
+          ? 'Исходный расчёт предполагал, что одна бригада обслужит весь регион. Цена устроила 3 из 10 компаний. Бригада уложилась в четыре часа в 4 из 5 случаев. Сначала проверим один район и пересчитаем затраты на его обслуживание.'
+          : 'The original model assumed that one crew could cover the entire region. Three of ten companies confirmed interest, but the crew arrived on time on only four of five visits. Test one district first and recalculate the cost of serving it.'}
+      </p>
 
+      <p className="rad-note">
+        {locale === 'ru'
+          ? 'Выбор ячейки подставит условные числа для этого сценария. Свои значения можно ввести под картой.'
+          : 'Choosing a cell loads an example for that outcome. Enter your own figures below the matrix.'}
+      </p>
       <div className="mt-6" role="group" aria-label={copy.question}>
         <p className="mb-1 font-sans text-xs font-semibold text-ink-secondary sm:hidden">
           {copy.axisY} · {copy.axisX}
@@ -130,7 +148,10 @@ export function ScenarioTable() {
             {copy.axisY}
           </span>
           {copy.colLabels.map((label) => (
-            <p key={label} className="text-center font-sans text-xs font-semibold text-ink-secondary sm:text-sm">
+            <p
+              key={label}
+              className="text-center font-sans text-xs font-semibold text-ink-secondary sm:text-sm"
+            >
               {label}
             </p>
           ))}
@@ -159,6 +180,8 @@ export function ScenarioTable() {
                     }}
                     onClick={() => {
                       setActive(caseIndex);
+                      setConfirmations(caseIndex >= 2 ? '3' : '1');
+                      setVisits(caseIndex % 2 === 1 ? '5' : '4');
                       trackEvent('example_open', {
                         service_id: 'market-research',
                         lang: locale,
@@ -186,12 +209,20 @@ export function ScenarioTable() {
       <div className="mt-4 border-l-[3px] border-accent pl-4" aria-live="polite">
         <p className="rad-caption">{copy.decision}</p>
         <p className="font-sans text-base text-ink">
-          <strong>{copy.cases[active][0]}.</strong> {copy.cases[active][1]}
+          {active < 0 ? (
+            checkMessage
+          ) : (
+            <>
+              <strong>{copy.cases[active][0]}.</strong> {copy.cases[active][1]}
+            </>
+          )}
         </p>
       </div>
 
       <details className="mt-6 border-t border-line pt-4">
-        <summary className="cursor-pointer font-sans text-sm font-semibold text-accent">{copy.checkTitle}</summary>
+        <summary className="cursor-pointer font-sans text-sm font-semibold text-accent">
+          {copy.checkTitle}
+        </summary>
         <p className="mt-3 font-sans text-sm text-ink-secondary">{copy.checkIntro}</p>
         <div className="mt-4 grid gap-4 sm:grid-cols-2">
           <label className="font-sans text-sm text-ink">

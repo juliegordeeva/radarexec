@@ -34,7 +34,6 @@ export const spbsVisuals: Record<
     capacity: CapacityCopy;
     channel: FigureCopy;
     onboarding: FigureCopy;
-    knowledge: FigureCopy;
     readinessLink: string;
   }
 > = {
@@ -45,10 +44,10 @@ export const spbsVisuals: Record<
       title: 'Сколько новых клиентов мы сможем обслужить?',
       alt: 'Потенциальный спрос — 20 клиентов за год. Команда может обслужить 12.',
       caption:
-        'При тех же 80 контактах увеличение годовой мощности с 12 до 24 клиентов даст восемь дополнительных контрактов. Дальше ограничением станет спрос.',
+        'При конверсии 25% из 80 контактов ожидаем 20 договоров. Сейчас команда может выполнить 12. Удвоение мощности до 24 даёт место ещё для восьми продаж по этому прогнозу. Четыре места останутся свободными.',
       tableSummary: 'Открыть в виде таблицы',
       afterTable:
-        'Свободное время команды ограничивает продажи. При расширении команды сначала проверьте, достаточно ли спроса на дополнительные контракты.',
+        'В этой модели TAM и SAM измеряем числом компаний. Доступный объём на год оцениваем по охвату, конверсии и мощности. Проверяем, сколько компаний купят именно по нашей цене и в какой срок.',
       wide: { w: 800, h: 632 },
       mobile: { w: 360, h: 703 },
       headers: ['Что считаем', 'Расчёт за год'],
@@ -56,7 +55,7 @@ export const spbsVisuals: Record<
         ['Весь рынок (TAM)', '2 000 компаний'],
         ['Подходящие по профилю и территории (SAM)', '400 из 2 000 компаний'],
         ['Клиенты через отдел продаж', '80 компаний × 25% = 20 клиентов'],
-        ['Возможности команды', '240 рабочих дней ÷ 20 дней на клиента = 12 клиентов'],
+        ['Возможности команды', '240 доступных человеко-дней ÷ 20 на клиента = 12 клиентов'],
         ['Достижимый объём (SOM)', 'Меньшее из 20 и 12 = 12 контрактов. 12 × 100 000 ₽ = 1 200 000 ₽.'],
         ['Если команда может принять 24 клиента', 'При том же спросе — 20 контрактов и 2 000 000 ₽.'],
       ],
@@ -64,12 +63,12 @@ export const spbsVisuals: Record<
     capacity: {
       open: 'Проверить другой объём продаж',
       intro:
-        'Поменяйте охват и возможности команды. Из каждых четырёх компаний одна покупает. Контракт стоит 100 000 ₽. Расчёт на один год, только целые контракты.',
+        'Для плана на год примем конверсию 25% и стоимость договора 100 000 ₽. Дробное число договоров округляем вниз. Меняйте охват и мощность, чтобы увидеть ограничение.',
       reachLabel: 'Со сколькими компаниями свяжемся',
       capacityLabel: 'Сколько клиентов сможем обслужить',
       demandLabel: 'Ожидаемый спрос',
       contractsLabel: 'Контракты за год',
-      revenueLabel: 'Выручка за год',
+      revenueLabel: 'Стоимость договоров',
       reset: 'Вернуть исходные условия',
       limitTeam: 'Объём ограничивает время команды.',
       limitDemand: 'Объём ограничивает спрос.',
@@ -78,12 +77,12 @@ export const spbsVisuals: Record<
     channel: {
       id: 'channel-choice',
       title: 'Продавать самим или через партнёра?',
-      alt: 'С текущей оценкой маржи выигрывает партнёр. Если он повысит комиссию, вперёд выйдут прямые продажи.',
+      alt: 'Партнёр лидирует с 3,60 против 3,40. При оценке маржи в 2 балла его итог составит 3,15.',
       caption:
-        'Выбор зависит от одного условия договора. Получите ставку комиссии и пересчитайте маржу с заказа.',
+        'Сравниваем каналы после проверки обязательных условий. Приоритеты и оценки условны. Если из-за комиссии балл партнёра за маржу снизится с 3 до 2, вперёд выйдут прямые продажи.',
       tableSummary: 'Открыть в виде таблицы',
       afterTable:
-        'Умножьте каждую оценку на вес критерия и сложите результаты. При большей комиссии оценка маржи партнёра снижается с 3 до 2. Итог партнёра падает с 3,60 до 3,15. До решения запросите ставку комиссии и рассчитайте маржу с заказа.',
+        'Умножьте каждую оценку на вес критерия и сложите результаты. В выбранном сценарии повышение комиссии снижает оценку маржи партнёра с 3 до 2. Итог партнёра падает с 3,60 до 3,15. До решения запросите ставку комиссии и рассчитайте маржу с заказа.',
       wide: { w: 800, h: 568 },
       mobile: { w: 360, h: 682 },
       headers: ['Критерий', 'Вес', 'Своя команда', 'Партнёр', 'Партнёр при большей комиссии'],
@@ -97,9 +96,9 @@ export const spbsVisuals: Record<
     onboarding: {
       id: 'onboarding-trial',
       title: 'Можно ли перевести следующую группу на новый маршрут?',
-      alt: 'На новом маршруте новичок работает самостоятельно через 11 дней вместо 15. Ошибок стало три на 100 ответов при пороге два.',
+      alt: 'Медиана времени до первого принятого самостоятельного ответа составила 11 рабочих дней вместо 15. Ошибок стало три на 100 ответов при пороге два.',
       caption:
-        'Попросите наставника разобрать три ответа с ошибкой. Повторите проверку на следующей сопоставимой группе.',
+        'Новички начали отвечать самостоятельно на четыре рабочих дня раньше по медиане. В 100 ответах нашли три с ошибкой при допустимых двух. Перед следующим набором разберём их с наставником и повторим проверку на сопоставимой группе.',
       tableSummary: 'Открыть в виде таблицы',
       afterTable:
         'В примере для расширения программы допустимы до двух ответов с ошибкой на 100. В новой группе их три. Разберите эти ответы и повторите проверку на сопоставимой группе. Сравнение двух потоков само по себе не устанавливает причину разницы.',
@@ -116,35 +115,6 @@ export const spbsVisuals: Record<
         ['Ответы с ошибкой из 100 проверенных в каждой группе', '2', '3'],
       ],
     },
-    knowledge: {
-      id: 'expert-knowledge',
-      title: 'Кто разберёт спорный счёт без эксперта?',
-      alt: 'Четыре вопроса VRIO показывают, что спорные счета умеет разбирать только один специалист.',
-      caption:
-        'Коллега получает новый спорный счёт. Эксперт проверяет его решение и дополняет инструкцию там, где потребовалась подсказка.',
-      tableSummary: 'Открыть в виде таблицы',
-      afterTable:
-        'Один специалист умеет закрывать спорные счета. Запишите ход разбора, дайте коллеге новый счёт и попросите эксперта сверить вывод. Редкость метода оценена только относительно двух команд в примере.',
-      wide: { w: 800, h: 622 },
-      mobile: { w: 360, h: 755 },
-      headers: ['Критерий', 'Вопрос', 'Ответ', 'Основание в примере'],
-      rows: [
-        ['V', 'Есть ли польза?', 'Да', 'Спорные счета закрывают за одну проверку.'],
-        [
-          'R',
-          'Насколько редок метод?',
-          'Редок',
-          'У двух сопоставимых команд такие счета проходят повторную проверку.',
-        ],
-        [
-          'I',
-          'Трудно ли его повторить?',
-          'Да',
-          'Для разбора нужен архив прежних решений с пояснениями эксперта.',
-        ],
-        ['O', 'Кто ещё им владеет?', 'Только эксперт', 'Коллеги передают спорный счёт тому же специалисту.'],
-      ],
-    },
   },
   en: {
     readinessLink: 'Compare two groups on the new route',
@@ -153,10 +123,10 @@ export const spbsVisuals: Record<
       title: 'How many new clients can we serve?',
       alt: 'Expected demand is 20 clients a year. The team can serve 12.',
       caption:
-        'With outreach still at 80 companies, raising capacity from 12 to 24 brings eight more contracts. Beyond that point, demand limits sales.',
+        'At 25% conversion, 80 prospects translate into 20 expected contracts. Capacity is 12. Doubling it to 24 would allow eight more sales under this forecast, with four slots unused.',
       tableSummary: 'View as a table',
       afterTable:
-        'Delivery capacity limits sales. Before adding staff, check whether demand will cover the extra contracts.',
+        'TAM and SAM count companies. The one-year estimate uses reach, conversion and delivery capacity. Test which firms will pay our price and when.',
       wide: { w: 800, h: 588 },
       mobile: { w: 360, h: 651 },
       headers: ['Measure', 'Annual calculation'],
@@ -175,12 +145,12 @@ export const spbsVisuals: Record<
     capacity: {
       open: 'Try a different sales scenario',
       intro:
-        'Change outreach and delivery capacity. One in four companies buys and each contract is worth RUB 100,000. The model counts whole contracts over one year.',
+        'Assume a 25% conversion rate and RUB 100,000 per contract for the year. Round down to whole contracts. Change reach and capacity to see what constrains sales.',
       reachLabel: 'Companies the sales team will contact',
       capacityLabel: 'Clients the delivery team can serve',
       demandLabel: 'Expected demand',
       contractsLabel: 'Annual contracts',
-      revenueLabel: 'Annual revenue',
+      revenueLabel: 'Contract value',
       reset: 'Reset to the example',
       limitTeam: 'Delivery capacity limits sales.',
       limitDemand: 'Demand limits sales.',
@@ -189,11 +159,11 @@ export const spbsVisuals: Record<
     channel: {
       id: 'channel-choice',
       title: 'Sell directly or through a partner?',
-      alt: 'With the current margin score the partner leads. If the partner raises its fee, direct sales come first.',
-      caption: 'The choice turns on one contract term. Confirm the fee rate and recalculate margin per order.',
+      alt: 'The partner leads 3.60 to 3.40. A margin score of 2 lowers the partner’s total to 3.15.',
+      caption: 'First check the terms both channels must meet. These weights and ratings are illustrative. If commission cuts the partner’s margin score from 3 to 2, direct sales take the lead.',
       tableSummary: 'View as a table',
       afterTable:
-        'Multiply each score by the criterion weight and add the products. If the partner raises its fee, the margin score falls from 3 to 2 and the partner total falls from 3.60 to 3.15. Before deciding, request the fee rate and calculate margin per order.',
+        'Multiply each score by the criterion weight and add the products. In this sensitivity test, a higher fee lowers the margin score from 3 to 2 and the partner total falls from 3.60 to 3.15. Before deciding, request the fee rate and calculate margin per order.',
       wide: { w: 800, h: 528 },
       mobile: { w: 360, h: 640 },
       headers: ['Criterion', 'Weight', 'Own team', 'Partner', 'Partner with a higher fee'],
@@ -207,9 +177,9 @@ export const spbsVisuals: Record<
     onboarding: {
       id: 'onboarding-trial',
       title: 'Can the next cohort move to the new route?',
-      alt: 'On the new route a new hire works independently after 11 days instead of 15. Errors rose to three in 100 answers against a threshold of two.',
+      alt: 'Median time to the first accepted reply was 11 working days rather than 15. Errors rose to three in 100 answers against a threshold of two.',
       caption:
-        'Ask the mentor to review the three incorrect answers. Repeat the check with the next comparable cohort.',
+        'Median time to the first accepted reply fell by four working days. Three of the 100 replies contained an error, above the limit of two. Review those replies with the mentor and repeat the trial with a comparable group before expanding.',
       tableSummary: 'View as a table',
       afterTable:
         'In this example the expansion rule allows up to two incorrect answers in 100. The new group has three. Review those answers and retest on a comparable cohort. Comparing two cohorts alone does not prove what caused the difference.',
@@ -224,40 +194,6 @@ export const spbsVisuals: Record<
         ],
         ['Mentor hours per new hire over four weeks (median)', '8', '6'],
         ['Incorrect answers in 100 checked answers per group', '2', '3'],
-      ],
-    },
-    knowledge: {
-      id: 'expert-knowledge',
-      title: 'Who can settle a disputed invoice without the expert?',
-      alt: 'Four VRIO questions show that only one specialist can settle disputed invoices.',
-      caption:
-        'A colleague receives a new disputed invoice. The expert checks the answer and updates the guide where help was needed.',
-      tableSummary: 'View as a table',
-      afterTable:
-        'Only one specialist can close disputed invoices. Record the review steps, give a colleague a new invoice, and ask the expert to check the result. Rarity is judged only against the two teams in the example.',
-      wide: { w: 800, h: 580 },
-      mobile: { w: 360, h: 700 },
-      headers: ['Criterion', 'Question', 'Answer', 'Evidence in the example'],
-      rows: [
-        ['V', 'Does it add value?', 'Yes', 'Disputed invoices can be settled in one review.'],
-        [
-          'R',
-          'Is the method rare?',
-          'Yes',
-          'In two comparable teams such invoices still need a second review.',
-        ],
-        [
-          'I',
-          'Is it hard to copy?',
-          'Yes',
-          'The review needs an archive of past decisions with the expert’s notes.',
-        ],
-        [
-          'O',
-          'Who else can apply it?',
-          'Only the expert',
-          'Colleagues pass disputed invoices to the same specialist.',
-        ],
       ],
     },
   },

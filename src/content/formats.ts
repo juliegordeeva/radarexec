@@ -188,36 +188,36 @@ export const formatCatalogExtras: Record<
   'unified-top-team': {
     ru: {
       example:
-        'Что важно продажам и операциям, чем они обоснуют свои позиции и кто вправе решить спор.',
+        'Как ответить покупателю до конца дня и сохранить маржу? Продажи, финансы и операционный директор согласуют правила.',
       serviceAnchor: '/practices/strategy-facilitation/#interest-matrix',
     },
     en: {
       example:
-        'What sales and operations need, the evidence each will bring and who can settle the disagreement.',
+        'How can staff respond by the end of the day and protect margin? Sales, finance and operations agree on the rules.',
       serviceAnchor: '/practices/strategy-facilitation/#interest-matrix',
     },
   },
   'strategic-sessions': {
     ru: {
       example:
-        'Директора сравнивают план с загрузкой сотрудников и решают, что отложить.',
+        'Можно ли передать филиалам право согласовывать скидки? Директора проверяют полномочия и разбирают две заявки.',
       serviceAnchor: '/practices/strategy-facilitation/#review-dashboard',
     },
     en: {
       example:
-        'Directors compare the plan with staff capacity and decide what to defer.',
+        'Can branches approve discounts? Directors check their authority and review two requests.',
       serviceAnchor: '/practices/strategy-facilitation/#review-dashboard',
     },
   },
   'knowledge-management': {
     ru: {
       example:
-        'Два повода: поиск утверждённого ответа и зависимость от конкретного человека. Что можно заказать после диагностики.',
+        'Клиент просит нестандартную скидку. Где заканчиваются полномочия менеджера и кто утверждает исключение?',
       serviceAnchor: '/practices/knowledge-management/#answer-card',
     },
     en: {
       example:
-        'Two triggers: finding an approved answer and dependency on one person. What to commission after diagnosis.',
+        'A customer wants a non-standard discount. What can the account manager approve, and who decides on an exception?',
       serviceAnchor: '/practices/knowledge-management/#answer-card',
     },
   },
@@ -236,23 +236,23 @@ export const formatCatalogExtras: Record<
   'multigen-teams': {
     ru: {
       example: 'Две команды по-разному понимают, когда задача передана. Согласуем правило и проверим его на следующем запросе.',
-      serviceAnchor: '/practices/employee-onboarding/#internal-learning',
+      serviceAnchor: '/practices/employee-onboarding/#handover-learning',
     },
     en: {
       example: 'Two teams disagree on when a handover is complete. Agree a rule and test it on the next request.',
-      serviceAnchor: '/practices/employee-onboarding/#internal-learning',
+      serviceAnchor: '/practices/employee-onboarding/#handover-learning',
     },
   },
   'radar-races': {
     ru: {
       example:
         'День 1 — наблюдение под давлением. День 2 — какое правило принятия решений команда пересмотрела.',
-      serviceAnchor: '/practices/strategy-facilitation/#preparation',
+      serviceAnchor: '/practices/strategy-facilitation/#race-review',
     },
     en: {
       example:
         'Day 1 — observation under pressure. Day 2 — which decision rule the team revised.',
-      serviceAnchor: '/practices/strategy-facilitation/#preparation',
+      serviceAnchor: '/practices/strategy-facilitation/#race-review',
     },
   },
 };

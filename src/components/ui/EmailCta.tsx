@@ -28,6 +28,7 @@ type EmailCtaProps = {
   panel?: boolean;
   /** Always show address, actions and SLA (home #contact). */
   inline?: boolean;
+  showQuestion?: boolean;
   /** Omit body in mailto (subject only). Default true via buildMailto. */
   omitBody?: boolean;
   /** Optional subject choices inside the panel. */
@@ -50,6 +51,7 @@ export function EmailCta({
   placement,
   panel = true,
   inline = false,
+  showQuestion = true,
   omitBody = true,
   variants,
   defaultVariantId,
@@ -106,6 +108,28 @@ export function EmailCta({
     return () => window.removeEventListener('keydown', onKey);
   }, [open, triggerId, inline, setPanelOpen]);
 
+  useEffect(() => {
+    if (!open || placement !== 'header') return;
+    const trigger = document.getElementById(triggerId);
+    const panel = document.getElementById(panelId);
+    const dismissOutside = (event: Event) => {
+      const target = event.target;
+      if (target instanceof Node && !trigger?.contains(target) && !panel?.contains(target)) {
+        setPanelOpen(false);
+      }
+    };
+    const breakpoint = window.matchMedia('(min-width: 1024px)');
+    const closeOnResize = () => setPanelOpen(false);
+    breakpoint.addEventListener('change', closeOnResize);
+    document.addEventListener('pointerdown', dismissOutside);
+    document.addEventListener('focusin', dismissOutside);
+    return () => {
+      breakpoint.removeEventListener('change', closeOnResize);
+      document.removeEventListener('pointerdown', dismissOutside);
+      document.removeEventListener('focusin', dismissOutside);
+    };
+  }, [open, placement, triggerId, panelId, setPanelOpen]);
+
   const handleCopy = async () => {
     try {
       await navigator.clipboard.writeText(CONTACT_EMAIL);
@@ -136,11 +160,13 @@ export function EmailCta({
       className={cn(
         'w-full max-w-md rounded-sm border border-line bg-[#F1F6F5] p-4',
         inline && 'mt-0',
+        placement === 'header' &&
+          'absolute right-0 top-full mt-3 max-h-[calc(100dvh-6rem)] min-w-[28rem] overflow-y-auto shadow-md',
       )}
       role="region"
       aria-label={buttonLabel}
     >
-      {inline && question && (
+      {inline && showQuestion && question && (
         <p className="mb-3 font-sans text-sm text-ink-secondary">{question}</p>
       )}
       {showAddress && (

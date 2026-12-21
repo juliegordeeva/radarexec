@@ -14,31 +14,48 @@ export function AcquisitionCalculator() {
   const targetCost = Math.ceil(100 / conversion) * 2_000;
   const amount = formatGroupedNumber(targetCost, ru ? 'ru' : 'en');
   return (
-    <section id="acquisition-calculator" className="rad-sheet scroll-mt-[5.5rem]" aria-labelledby="calc-title">
+    <section
+      id="acquisition-calculator"
+      className="rad-sheet scroll-mt-[5.5rem]"
+      aria-labelledby="calc-title"
+    >
       <h3 id="calc-title">
         {ru ? 'Сколько заказов даст прежний бюджет?' : 'How many orders can the original budget cover?'}
       </h3>
+      <p className="rad-caption">
+        {ru ? 'Отдельный пример · экономика рекламной кампании' : 'Separate example · campaign economics'}
+      </p>
       <p>
         {ru
           ? 'На привлечение выделен 1 млн ₽. Одно квалифицированное обращение стоит 2 000 ₽. Этого хватает на 500 обращений.'
           : 'The acquisition budget is RUB 1 million. At RUB 2,000 per qualified enquiry, it covers 500 enquiries.'}
       </p>
       <ChoicePair
-        label={ru ? 'Доля обращений, которые завершатся оплатой' : 'Share of enquiries that become paid orders'}
+        label={
+          ru ? 'Доля обращений, которые завершатся оплатой' : 'Share of enquiries that become paid orders'
+        }
         options={['10%', '20%']}
         value={choice}
         onChange={setChoice}
       />
       <div className="rad-result" role="status">
-        <strong>
-          {ru ? `Ожидаемое число заказов — ${orders}` : `Expected paid orders: ${orders}`}
-        </strong>
+        <strong>{ru ? `Ожидаемое число заказов — ${orders}` : `Expected paid orders: ${orders}`}</strong>
+        <p>
+          {ru
+            ? 'Расходы на оплаченный заказ — ' + formatGroupedNumber(1_000_000 / orders, locale) + ' ₽.'
+            : 'Campaign cost per paid order is RUB ' + formatGroupedNumber(1_000_000 / orders, locale) + '.'}
+        </p>
         <p>
           {ru
             ? `Для 100 заказов при тех же условиях потребуется ${amount} ₽.`
             : `At this rate, 100 orders would cost RUB ${amount}.`}
         </p>
       </div>
+      <p className="rad-note">
+        {ru
+          ? 'Если маржа заказа до рекламы составляет 15 000 ₽, при конверсии 10% компания теряет 5 000 ₽ на заказе. При 20% остаётся 5 000 ₽ на покрытие постоянных расходов. Для полной стоимости привлечения нового клиента отдельно учтите расходы продаж и число уникальных новых покупателей.'
+          : 'Assume a contribution of RUB 15,000 per order before advertising. At 10% conversion the company loses RUB 5,000 per order. At 20%, RUB 5,000 remains to cover fixed costs. To calculate customer acquisition cost, include sales costs and count distinct new customers.'}
+      </p>
     </section>
   );
 }

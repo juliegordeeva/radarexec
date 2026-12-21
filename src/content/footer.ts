@@ -36,7 +36,7 @@ export const footerContent: Record<Locale, FooterContent> = {
       {
         title: 'Контакт',
         links: [
-          { label: 'Написать бюро', href: buildMailto('ru', 'general', undefined, { omitBody: true }), external: true },
+          { label: 'Написать в бюро', href: buildMailto('ru', 'general', undefined, { omitBody: true }), external: true },
           { label: CONTACT_EMAIL, href: buildMailto('ru', 'general', undefined, { omitBody: true }), external: true },
           { label: '@Prof_jouls', href: 'https://t.me/Prof_jouls', external: true },
         ],

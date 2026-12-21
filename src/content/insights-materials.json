@@ -18,7 +18,7 @@
         ],
         [
           "12",
-          "Что показывают фактические сроки и расходы?"
+          "Какой эффект дают изменения с учётом фактических затрат?"
         ],
         [
           "18",
@@ -42,15 +42,15 @@
       "steps": [
         [
           "Факт",
-          "В учебном примере за прошлый год из 80 сопоставимых компаний договор подписали 20. Проверяем по реестру договоров."
+          "В условном примере за прошлый год отдел продаж связался с 80 компаниями. Договор подписали 20. Охват проверяем по CRM, сделки — по реестру договоров."
         ],
         [
-          "Оценка",
-          "20 из 80 — это 25%. При такой же доле сделок 80 новых контактов дадут 20 договоров."
+          "Расчёт",
+          "20 из 80 — это 25%. При такой конверсии ещё 80 сопоставимых контактов могут дать 20 договоров. При 15% ожидаем только 12."
         ],
         [
           "Гипотеза",
-          "Новые клиенты будут покупать так же часто. Проверить это можно на первой группе компаний из нового списка."
+          "Новый сегмент покупает на тех же условиях. Прежде чем нанимать людей, проверим это на первой группе компаний и уточним, сколько заказов команда сможет выполнить."
         ]
       ],
       "credit": "Приём из гостевого курса Юлии Гордеевой «Стратегическое планирование бизнес-систем» в РЭУ им. Г. В. Плеханова. Числа условные."
@@ -80,7 +80,7 @@
         ],
         [
           "12",
-          "What do actual costs and delivery times tell us?"
+          "What benefits are we seeing after actual costs?"
         ],
         [
           "18",
@@ -104,15 +104,15 @@
       "steps": [
         [
           "Fact",
-          "In this example, 20 of 80 comparable prospects signed last year. Check the figure against the contract register."
+          "In this illustration, sales contacted 80 companies last year. Twenty signed. Verify reach in the CRM and sales in the contract register."
         ],
         [
-          "Estimate",
-          "20 out of 80 is 25%. At the same rate, 80 new prospects would yield 20 contracts."
+          "Calculation",
+          "20 out of 80 is 25%. At this rate, another 80 comparable prospects could generate 20 contracts. At 15%, the estimate drops to 12."
         ],
         [
           "Hypothesis",
-          "The new prospects will convert at the same rate. Test this with the first group of companies on the new list."
+          "Buyers in the new segment will accept the same terms. Before hiring, test this with the first group and check how many contracts the team can fulfil."
         ]
       ],
       "credit": "A technique from Julia Gordeeva’s guest course on strategic planning for business systems at Plekhanov Russian University of Economics. Illustrative figures."

@@ -25,6 +25,7 @@ export function ContactForm() {
             subjectOverride={contact.subject}
             omitBody
             inline
+            showQuestion={false}
             theme="light"
             placement="home-contact"
             label={contact.headline}

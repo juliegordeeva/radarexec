@@ -29,14 +29,14 @@ export const marketBasis = {
   ru: {
     heading: 'На чём основан расчёт',
     market:
-      'Изучим, что и на каких условиях покупают клиенты в каждом регионе. Сравним цены конкурентов и оценим, как на спрос влияют импорт, отраслевые требования и новые технологии.',
+      'Разберём, кто определяет цену в вашей отрасли и чем покупатели могут заменить продукт. Сопоставим условия поставщиков и каналы продаж. Оценим конкуренцию по регионам и то, насколько легко новым игрокам войти на рынок. Проверим, как на спрос и затраты влияют импорт, регулирование и новые технологии.',
     economics:
       'Сопоставим эти данные с вашими затратами и загрузкой команды. Например, если вы выбираете между наймом и автоматизацией, рассчитаем, при каком объёме заказов выгоден каждый вариант.',
   },
   en: {
     heading: 'What goes into the model',
     market:
-      'For markets in MENA and the CIS, we assess demand, pricing and purchasing terms country by country. We check how imports, regulatory changes and competing products could affect sales.',
+      'In MENA and the CIS, we assess demand and pricing country by country. We examine buyer and supplier bargaining power, rivalry, barriers to entry, substitutes, sales channels and the impact of imports, technology and regulation.',
     economics:
       'We compare these findings with your costs and available capacity. If you’re weighing hiring against automation, we calculate the order volume at which each option makes financial sense.',
   },
@@ -69,11 +69,11 @@ export const marketToolLinks = {
   ru: [
     { label: 'Выход в новый регион', hash: '#scenario-map' },
     { label: 'Загрузка команды', hash: '#market-capacity' },
-    { label: 'Стоимость привлечения клиента', hash: '#acquisition-calculator' },
+    { label: 'Расходы на оплаченный заказ', hash: '#acquisition-calculator' },
   ],
   en: [
     { label: 'Entering a new region', hash: '#scenario-map' },
     { label: 'Team capacity', hash: '#market-capacity' },
-    { label: 'Customer acquisition costs', hash: '#acquisition-calculator' },
+    { label: 'Cost per paid order', hash: '#acquisition-calculator' },
   ],
 } as const;

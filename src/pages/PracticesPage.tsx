@@ -1,3 +1,4 @@
+import {practiceHeroes} from '@/content/practiceHeroes';
 import { Link } from 'react-router-dom';
 import { Seo } from '@/app/Seo';
 import { formatsContent } from '@/content/formats';
@@ -48,9 +49,9 @@ export function PracticesPage() {
             {services.cards.map((card) => (
               <article key={card.id} className="border-t border-line pt-5">
                 <h3 className="font-display text-subheadline-mobile font-medium text-ink">
-                  {card.title}
+                  {(card.id==='knowledge-management'?extras.items[3].label:practiceHeroes[locale][card.id].h1)}
                 </h3>
-                <BodyText className="mt-3">{card.situation}</BodyText>
+                <BodyText className="mt-3">{practiceHeroes[locale][card.id].task}</BodyText>
                 <Link
                   to={localizedTo(`${servicePath(card.id)}/`, locale)}
                   className="mt-5 inline-flex min-h-[44px] items-center font-sans text-sm font-semibold text-accent"

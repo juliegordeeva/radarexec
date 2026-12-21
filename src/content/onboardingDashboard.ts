@@ -143,7 +143,7 @@ export const onboardingDashboardCopy: Record<Locale, OnboardingCopy> = {
   ],
   "hr": [
     "HR предложит каждому короткую встречу. Первый вопрос — что оказалось сложнее, чем ожидали при найме.",
-    "Двое пока сомневаются. На личных встречах HR уточнит, как сотрудники справляются с нагрузкой и когда им доступен наставник.",
+    "На личных встречах HR уточнит, как сотрудники справляются с нагрузкой и когда им доступен наставник.",
     "На встрече по итогам трёх месяцев HR уточнит, что помогло освоиться и какая поддержка ещё нужна."
   ],
   "back": "Вернуться к группе",
@@ -224,7 +224,7 @@ export const onboardingDashboardCopy: Record<Locale, OnboardingCopy> = {
   ],
   "hr": [
     "HR will offer everyone a private conversation and ask what turned out to be harder than they expected when they joined.",
-    "Two people are unsure. In individual conversations, HR will ask about workloads and access to a mentor.",
+    "HR will ask about workloads and access to a mentor in individual conversations.",
     "At the three-month review, HR will ask what helped people settle in and what support they still need."
   ],
   "back": "Back to the team",

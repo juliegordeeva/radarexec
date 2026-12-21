@@ -24,7 +24,6 @@ export function BusinessModelCanvas() {
 
   return (
     <div className="mt-2">
-      <p className="mb-4 max-w-3xl font-sans text-base text-ink-secondary">{copy.extra}</p>
 
       <details
         ref={detailsRef}
@@ -82,8 +81,10 @@ export function BusinessModelCanvas() {
 
       <div className="mt-10 max-w-3xl">
         <h3 className="font-display text-2xl font-medium text-ink">{basis.heading}</h3>
+        <p className="mt-4 font-sans text-base text-ink-secondary">{locale==='ru'?'Оценим спрос и затраты на запуск или перезапуск продукта, автоматизацию и цифровизацию направления. Сначала разберём, что меняется в отрасли, затем проверим, как это скажется на вашей марже.':'We assess demand and costs for a launch, a relaunch or an investment in automation or digitalisation. We examine industry trends and calculate their impact on your margins.'}</p>
         <p className="mt-4 font-sans text-base text-ink-secondary">{basis.market}</p>
         <p className="mt-4 font-sans text-base text-ink-secondary">{basis.economics}</p>
+        <p className="method-note">{locale==='ru'?'Операционная безубыточность показывает, сколько продаж за период покроют постоянные расходы. Для окупаемости запуска отдельно считаем первоначальные вложения, оборотный капитал и денежный поток по месяцам.':'Operating break-even tells us how many sales cover fixed costs for the period. To estimate when the investment pays back, we model upfront spending, working capital and monthly cash flows.'}</p>
       </div>
     </div>
   );

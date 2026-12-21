@@ -62,7 +62,7 @@
     "size": "Ширина",
     "loc": "Язык",
     "tag": "Стратегическая сессия · Топ-команда холдинга",
-    "note": "Условный пример",
+    "note": "Условный пример отдельной двухдневной сессии",
     "head": "Какой проект отложить в интересах холдинга?",
     "lead": "Два дивизиона рассчитывают на одну команду инженеров. От их работы зависят и поставки по действующим контрактам, и запуск новой линии.",
     "stages": [
@@ -72,7 +72,7 @@
     ],
     "nav": "Этап работы",
     "diagnosis": "Диагностика топ-команды",
-    "unit": "Средние оценки по шкале от 1 до 5. Чем выше балл, тем лучше.",
+    "unit": "Средние оценки по шкале от 1 до 5. Выше — лучше. Совпадающие отметки показаны кольцом.",
     "before": "До сессии",
     "after": "Через 3 месяца",
     "change": "Изменение",
@@ -98,7 +98,7 @@
     "quote": "«Если я передам инженеров другому дивизиону, кто пересмотрит мой срок запуска?»",
     "qrole": "Вопрос директора дивизиона",
     "input": "До встречи",
-    "inputBody": "Каждый директор оценивает последствия переноса своего проекта на квартал. Финансовый директор сверяет допущения по обоим проектам.",
+    "inputBody": "Оба директора оценивают денежный эффект переноса на квартал. Финансовый директор сравнивает потери маржи, стоимость отсрочки и возможные компенсации на одном горизонте. Отдельно проверяет, можно ли привлечь внешнюю команду.",
     "gaps": "Где расходятся оценки",
     "preText": "Ясность цели оценили в 4,5 балла, а приоритет интересов холдинга — в 2,4. На сессии директора разберут, что мешает передать людей между подразделениями.",
     "day1": "День 1 · Аукцион ресурсов",
@@ -129,9 +129,9 @@
     ],
     "check": "Как проверим договорённость",
     "checkBody": "Каждый месяц руководитель проектного офиса сверяет протоколы с планами дивизионов. Через три месяца топ-команда разбирает каждое расхождение.",
-    "monitor": "Исполнение меморандума",
+    "monitor": "Переводы с пересмотром плана",
     "count": "4 из 6",
-    "noun": "решений",
+    "noun": "решений выполнены полностью",
     "facts": "В четырёх случаях директора пересмотрели сроки вместе с передачей сотрудников. Ещё дважды людей перевели, а сроки оставили прежними.",
     "amend": "Что меняем в правилах",
     "amendBody": "До передачи людей оба директора подписывают обновлённый график. Руководитель проектного офиса проверяет его на ближайшей встрече.",
@@ -155,9 +155,9 @@
     "insight": "Что обсудить на повторной встрече",
     "postText": "Сильнее всего выросла оценка согласованности приоритетов — с 2,6 до 3,8. Доверие осталось на уровне 3,1. Почему в двух случаях директора передали людей, но сохранили прежние сроки?",
     "method": "Как читать оценки",
-    "basis": "Для примера взяли шесть средних оценок по пятибалльной шкале. Оба замера предполагают одни и те же вопросы и сопоставимый состав участников. Если высокий исходный балл означает защиту интересов своего подразделения, пересчитываем его по формуле «6 минус балл». На графике все шкалы направлены одинаково.",
+    "basis": "Сравниваем ответы сопоставимых групп на одинаковые утверждения до сессии и через три месяца. 1 — полностью не согласен, 5 — полностью согласен. Шесть средних имеют равный вес. Вопросы интервью поясняют оценки. Значения условны. По двум замерам нельзя установить причину изменения.",
     "index": "Индекс слаженности",
-    "indexNote": "По желанию команды можно добавить сводный показатель. В этом примере он равен среднему шести оценок с одинаковыми весами. Отдельно проверяем, как директора выполнили договорённости.",
+    "indexNote": "Внутренний показатель этого примера. Каждая из шести оценок имеет одинаковый вес.",
     "draft": "Проекты, оценки и решения в примере условные.",
     "ownTitle": "Сравнить оценки своей команды",
     "ownLead": "Введите средние баллы по одним и тем же вопросам до сессии и через три месяца. Укажите числа от 1 до 5, при необходимости округлите их до десятых.",
@@ -227,19 +227,19 @@
     "agreementAlt": [
       [
         "Условие передачи",
-        "Коммерческий директор получает письменное согласие заказчиков до начала квартала."
+        "До распределения команды коммерческий директор получает письменное согласие заказчиков на перенос. Финансовый директор сверяет эффект раннего запуска с ценой уступок."
       ],
       [
         "Кто меняет план",
-        "После согласования генеральный директор утверждает новый график поставок и направляет инженеров на запуск линии."
+        "Если оба условия выполнены, генеральный директор утверждает график и направляет команду на запуск. Иначе приоритет сохраняют действующие контракты."
       ],
       [
-        "Если заказчики откажутся",
-        "Приоритет сохраняют действующие контракты. Директор, отвечающий за запуск, переносит его на квартал."
+        "Что меняем в прогнозе",
+        "Директора обоих дивизионов представляют совету обновлённые планы поставок, запуска и продаж."
       ]
     ],
     "checkAlt": "Как сравнить варианты",
-    "altBody": "Сколько выручки даст ранний запуск и во что обойдётся перенос поставок? Через три месяца в примере проверяем исходное решение — сохранить сроки поставок."
+    "altBody": "Альтернативу с ранним запуском не реализовывали. Ниже проверяем базовое решение и ещё пять переводов сотрудников. Сроки поставок по действующим контрактам сохранили."
   },
   "en": {
     "lang": "en",
@@ -252,7 +252,7 @@
     "size": "Display size",
     "loc": "Language",
     "tag": "Strategy workshop · Group executive team",
-    "note": "Illustrative example",
+    "note": "Illustration of a two-day workshop",
     "head": "Which project should the group postpone?",
     "lead": "Two divisions need the same engineering team. Both existing customer orders and the launch of a new production line depend on their work.",
     "stages": [
@@ -262,7 +262,7 @@
     ],
     "nav": "Stage",
     "diagnosis": "Executive team assessment",
-    "unit": "Average scores on a scale of 1 to 5. Higher scores are better.",
+    "unit": "Mean ratings from 1 to 5. Higher is better. A ring marks identical ratings.",
     "before": "Before",
     "after": "After 3 months",
     "change": "Change",
@@ -288,7 +288,7 @@
     "quote": "“If I release my engineers to another division, who will change my launch deadline?”",
     "qrole": "A division director asks",
     "input": "Before the meeting",
-    "inputBody": "Each director assesses what a one-quarter delay would cost the group. The finance director checks the assumptions behind both estimates.",
+    "inputBody": "Each director estimates the cash impact of a one-quarter delay. Finance compares lost contribution, timing effects and compensation over the same period, then checks whether an external team is feasible.",
     "gaps": "Where the scores diverge",
     "preText": "Clarity of the shared goal scored 4.5, while putting the group first scored 2.4. The directors will examine why it is difficult to move people across divisions.",
     "day1": "Day 1 · Resource auction",
@@ -319,9 +319,9 @@
     ],
     "check": "How we will follow up",
     "checkBody": "The head of the project office checks the minutes against divisional plans each month. After three months, the executive team examines every discrepancy.",
-    "monitor": "Following through on the agreement",
+    "monitor": "Staff transfers with a revised plan",
     "count": "4 of 6",
-    "noun": "decisions",
+    "noun": "decisions implemented in full",
     "facts": "In four cases, the division revised its plan when it released staff. In two cases, people had already moved but the original deadlines still stood.",
     "amend": "A change to the rule",
     "amendBody": "Both directors must sign a revised schedule before staff move. The head of the project office will check it at the next meeting.",
@@ -343,11 +343,11 @@
     "yes": "Yes",
     "no": "No",
     "insight": "A question for the follow-up",
-    "postText": "Agreement on priorities improved the most, from 2.6 to 3.8. Trust remained at 3.1. In the two cases where deadlines stayed fixed, when did the directors first realise they could not meet them?",
+    "postText": "Agreement on priorities rose the most, from 2.6 to 3.8. Trust held at 3.1. Why did the directors transfer staff without revising deadlines in two cases?",
     "method": "How to read the scores",
-    "basis": "The example uses six mean scores on a five-point scale. Both rounds use the same questions and comparable groups of respondents. If a high original score indicates a bias towards one’s own division, subtract that score from 6. Higher scores then have the same meaning on every scale.",
+    "basis": "Comparable groups rate the same statements before the workshop and three months later, from 1 (strongly disagree) to 5 (strongly agree). Each of the six averages carries equal weight. Interviews help interpret the scores. Two illustrative readings cannot establish causation.",
     "index": "Team alignment index",
-    "indexNote": "The team can opt to add a single measure. In this example, it is the equally weighted average of all six scores. We also check whether the directors followed through on the agreement.",
+    "indexNote": "An illustrative internal measure with equal weights for all six dimensions.",
     "draft": "All projects, scores and decisions are illustrative.",
     "ownTitle": "Compare your team’s scores",
     "ownLead": "Enter average scores for the same questions before the workshop and three months later. Use values from 1 to 5 with up to one decimal place.",
@@ -417,18 +417,18 @@
     "agreementAlt": [
       [
         "Condition for reassignment",
-        "The commercial director secures written approval from customers before the quarter starts."
+        "Before allocating engineers, sales obtains written customer consent. Finance checks whether the benefit of launching earlier covers the cost of the concessions."
       ],
       [
         "Who revises the plan",
-        "Once customers agree, the CEO approves a revised delivery schedule and assigns the engineers to the launch."
+        "If both conditions hold, the CEO approves the schedule and assigns the team to the launch. Otherwise existing orders take priority."
       ],
       [
-        "If customers decline",
-        "Existing contracts take priority. The other division director postpones the launch by one quarter."
+        "Revised forecast",
+        "Both division heads present the revised delivery, launch and sales plans to the board."
       ]
     ],
     "checkAlt": "Comparing the options",
-    "altBody": "How much revenue would an earlier launch generate, and what would it cost to delay deliveries? The three-month review covers the original decision to honour existing delivery dates."
+    "altBody": "The early launch was an alternative only. The review below covers the original decision to keep delivery dates, plus five other staff transfers."
   }
 }

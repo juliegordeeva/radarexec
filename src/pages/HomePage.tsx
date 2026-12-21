@@ -4,7 +4,6 @@ import { useLocale } from '@/i18n';
 import { Hero } from '@/components/sections/Hero';
 import { Approach } from '@/components/sections/Approach';
 import { FeaturedFormats } from '@/components/sections/FeaturedFormats';
-import { KnowledgeTeaser } from '@/components/sections/KnowledgeTeaser';
 import { InternationalFlexibility } from '@/components/sections/InternationalFlexibility';
 import { InsightsTeaser } from '@/components/sections/InsightsTeaser';
 import { ContactForm } from '@/components/sections/ContactForm';
@@ -28,7 +27,6 @@ export function HomePage() {
       <Hero />
       <Approach />
       <FeaturedFormats />
-      <KnowledgeTeaser />
       <InternationalFlexibility />
       <InsightsTeaser />
       <ContactForm />

@@ -118,6 +118,11 @@ export function Header() {
   useEffect(() => {
     if (!menuOpen) return;
 
+    const desktop = window.matchMedia('(min-width: 1024px)');
+    const onResize = () => {
+      if (desktop.matches) setMenuOpen(false);
+    };
+    desktop.addEventListener('change', onResize);
     document.body.style.overflow = 'hidden';
     firstLinkRef.current?.focus();
 
@@ -130,6 +135,7 @@ export function Header() {
     document.addEventListener('keydown', onKeyDown);
 
     return () => {
+      desktop.removeEventListener('change', onResize);
       document.body.style.overflow = '';
       document.removeEventListener('keydown', onKeyDown);
     };
@@ -159,20 +165,22 @@ export function Header() {
             </span>
           </Link>
 
-          <nav aria-label={navAriaLabel} className="hidden items-center gap-6 xl:gap-8 lg:flex">
+          <nav aria-label={navAriaLabel} className="hidden items-center gap-4 xl:gap-8 lg:flex">
             {nav.map((item) => (
               <HeaderNavItem key={item.to} to={item.to} label={item.label} className={desktopClass} />
             ))}
           </nav>
 
-          <div className="hidden items-center gap-6 lg:flex">
+          <div className="hidden items-center gap-3 lg:flex xl:gap-6">
             <LanguageSwitcher />
             <EmailCta
               context={headerEmailContext(location.pathname)}
               label={t.headerCta}
               omitBody
               showHint
+              key={location.pathname + location.hash}
               placement="header"
+              className="relative"
             />
           </div>
 
@@ -192,7 +200,7 @@ export function Header() {
       {menuOpen && (
         <div
           id="mobile-menu"
-          className="fixed inset-x-0 bottom-0 top-[57px] z-40 flex flex-col gap-2 overflow-y-auto border-t border-line bg-paper px-8 py-10 text-ink lg:hidden"
+          className="fixed inset-x-0 bottom-0 top-[69px] z-40 flex flex-col gap-2 overflow-y-auto border-t border-line bg-paper px-8 py-10 text-ink lg:hidden"
         >
           {nav.map((item, i) => (
             <HeaderNavItem
@@ -210,7 +218,7 @@ export function Header() {
             omitBody
             showHint
             placement="header-mobile"
-            className="mt-2 w-full [&_button]:w-full"
+            className="mt-2 w-full [&>button]:w-full"
           />
         </div>
       )}

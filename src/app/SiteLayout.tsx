@@ -1,3 +1,4 @@
+import '@/styles/practices.css';
 import { Outlet } from 'react-router-dom';
 import { LocaleProvider, useLocale } from '@/i18n';
 import { ui } from '@/content/ui';

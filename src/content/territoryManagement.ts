@@ -69,7 +69,7 @@ export const territoryManagementProgram: Record<Locale, ForumProgram> = {
         hours: '100 часов',
         topics: [
           'Стратегическая сессия: приоритеты развития территории и национальные цели до 2036 года',
-          'Современные задачи МСУ: изменения ФЗ-131, Указ № 68, разграничение полномочий, одноуровневая модель',
+          'Организация местного самоуправления, разграничение полномочий и модели территориального устройства',
           'KPI муниципалитета, «Муниципальный диалог», оценка социально-экономической эффективности решений',
           'Правовые основы МСУ и градостроительное зонирование: от генплана до ПЗЗ, антикоррупционная экспертиза',
           'Управление на основе данных: статистика, ведомственный мониторинг, ГИС, цифровой профиль территории',
@@ -211,7 +211,7 @@ export const territoryManagementProgram: Record<Locale, ForumProgram> = {
         hours: '100 hours',
         topics: [
           'Strategy session: development priorities and national goals to 2036',
-          'Current local self-government tasks: legal updates, powers, single-tier models',
+          'Local government, the allocation of powers and models of territorial organisation',
           'Municipal KPIs and socio-economic effectiveness of decisions',
           'Legal foundations and zoning: from general plan to land-use rules',
           'Data-driven management: statistics, monitoring, GIS, digital territory profile',

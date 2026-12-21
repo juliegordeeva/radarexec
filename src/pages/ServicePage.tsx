@@ -1,3 +1,5 @@
+import { Story } from '@/Examples';
+import { PracticeIntro, PracticeLinks } from '@/PracticeIntro';
 import { useEffect, useState } from 'react';
 import { Navigate, useLocation, useParams } from 'react-router-dom';
 import { ScenarioTable } from '@/components/sections/ScenarioMap';
@@ -49,7 +51,6 @@ const leadersCopy = {
     heading: '«Лидеры учат лидеров»',
     paragraphs: [
       'Ваши руководители и отраслевые эксперты выберут проекты для разбора. Мы подготовим сценарии занятий и поможем руководителям провести их для коллег.',
-      'Например, после объединения отделов клиент второй день ждёт ответа. На занятии коллеги разберут, кто отвечает клиенту, кто согласует исключение и как проверить, что другой отдел принял задачу.',
       'Создадим курсы в вашей системе обучения (LMS) или настроим готовую платформу. Ваша команда сможет сама обновлять материалы.',
     ],
     cta: 'Обсудить обучение команды',
@@ -58,7 +59,6 @@ const leadersCopy = {
     heading: 'Leaders Teaching Leaders',
     paragraphs: [
       'We work with industry specialists and your managers to turn real projects into training sessions. We help managers lead the first discussions with their colleagues.',
-      'For example, two departments have merged and a customer has been waiting two days for a reply. Participants work out who should respond, who can approve an exception and how to confirm the handover.',
       'We build courses in your learning management system (LMS) or adapt an off-the-shelf platform. Your team can update the materials independently.',
     ],
     cta: 'Discuss team training',
@@ -177,9 +177,9 @@ export function ServicePage() {
   const leaders = leadersCopy[locale];
   const path = service.path.endsWith('/') ? service.path : `${service.path}/`;
   const variants = variantsFor(service.id, locale);
-  const emailContext = (service.emailKey === 'knowledge-editorial'
-    ? 'knowledge-management'
-    : service.emailKey) as EmailContext;
+  const emailContext = (
+    service.emailKey === 'knowledge-editorial' ? 'knowledge-management' : service.emailKey
+  ) as EmailContext;
   const contactPrompt =
     practiceContactPrompts[locale][service.id as ServiceId] ??
     (locale === 'ru'
@@ -198,9 +198,6 @@ export function ServicePage() {
 
   const heroCta = (
     <div className="mt-8" id="discuss">
-      {service.id === 'employee-onboarding' && (
-        <p className="mb-3 max-w-prose font-sans text-sm text-ink-secondary">{contactPrompt}</p>
-      )}
       <EmailCta
         context={emailContext}
         label={hero.cta}
@@ -209,22 +206,6 @@ export function ServicePage() {
         showHint
         placement="service-hero"
       />
-    </div>
-  );
-
-  const resultsBlock = (
-    <div id={service.id === 'strategy-facilitation' ? 'preparation' : undefined}>
-      <Heading as="h2" className="text-ink">
-        {hero.resultsHeading}
-      </Heading>
-      <div className="mt-8 grid gap-8 md:grid-cols-3">
-        {hero.results.map((item) => (
-          <div key={item.title} className="border-t border-line pt-5">
-            <h3 className="font-display text-xl font-medium text-ink">{item.title}</h3>
-            <p className="mt-3 font-sans text-base text-ink-secondary">{item.body}</p>
-          </div>
-        ))}
-      </div>
     </div>
   );
 
@@ -315,24 +296,11 @@ export function ServicePage() {
                 />
               </figure>
             </div>
+            <PracticeLinks id={service.id} />
           </Container>
         </section>
       ) : (
-        <section className="border-b border-line bg-paper pt-28 pb-12 text-ink md:pt-32 md:pb-16">
-          <Container className="max-w-[1168px]">
-            <div className="grid items-start gap-10 lg:grid-cols-[minmax(0,1.05fr)_minmax(0,0.95fr)]">
-              <div>
-                {breadcrumbs}
-                <Heading as="h1" className="mt-6 max-w-3xl text-ink">
-                  {hero.h1}
-                </Heading>
-                <BodyText className="mt-6 max-w-prose text-ink-secondary">{hero.task}</BodyText>
-                {heroCta}
-              </div>
-              <div className="max-lg:mt-4">{resultsBlock}</div>
-            </div>
-          </Container>
-        </section>
+        <PracticeIntro id={service.id} crumbs={breadcrumbs} cta={heroCta} />
       )}
 
       {service.id === 'market-research' && (
@@ -350,6 +318,7 @@ export function ServicePage() {
               />
             </div>
             <MarketCapacity />
+            <Story index={0} detail />
             <ScenarioTable />
             <div id="example" className="mt-10 scroll-mt-[5.5rem]">
               <AcquisitionCalculator />
@@ -361,12 +330,30 @@ export function ServicePage() {
       {service.id === 'strategy-facilitation' && (
         <section className="border-y border-line bg-paper-surface py-section-y-sm md:py-section-y-md">
           <Container className="max-w-[1168px]">
+            <Story index={1} detail />
             <TeamAlignment />
             <InterestMatrix />
             <div className="mt-10">
               <ReviewDashboard />
             </div>
             <ChannelChoice />
+            <details id="race-review" className="choice-brief">
+              <summary>
+                {locale === 'ru'
+                  ? 'Как разбираем решения после «Гонок РАДАР»'
+                  : 'How we review decisions after RADAR Races'}
+              </summary>
+              <p>
+                {locale === 'ru'
+                  ? 'В первый день ведущий фиксирует один эпизод. Кто принял решение, какие сведения у него были и в какой момент о решении узнала команда?'
+                  : 'On day one the facilitator records a single incident. Who made the decision, what did they know and when did the team hear about it?'}
+              </p>
+              <p>
+                {locale === 'ru'
+                  ? 'На второй день руководители выбирают правило для проверки в работе. Например, в конце совещания тот, кто принял решение, называет ответственного и срок. На следующей встрече ведущий сверит запись с тем, как её поняли участники.'
+                  : 'On day two the team picks one rule to test at work. For instance, before closing a meeting the decision maker names an owner and a deadline. At the next meeting the chair compares the record with what participants understood.'}
+              </p>
+            </details>
             <div id="own-facilitator" className="mt-12 scroll-mt-[5.5rem] border-t border-line pt-10">
               <Heading as="h2" className="text-ink">
                 {locale === 'ru' ? 'Если у вас свой ведущий' : 'Using your own facilitator?'}
@@ -387,7 +374,9 @@ export function ServicePage() {
                   omitBody
                   showHint
                   label={
-                    locale === 'ru' ? 'Обсудить подготовку для ведущего' : 'Discuss support for your facilitator'
+                    locale === 'ru'
+                      ? 'Обсудить подготовку для ведущего'
+                      : 'Discuss support for your facilitator'
                   }
                   placement="own-facilitator"
                 />
@@ -400,6 +389,7 @@ export function ServicePage() {
       {service.id === 'employee-onboarding' && (
         <section className="border-y border-line bg-paper-surface py-section-y-sm md:py-section-y-md">
           <Container className="max-w-[1168px]">
+            <Story index={2} detail />
             <OnboardingDashboard initialDay={1} collapsed />
             <div className="mt-12">
               <ReadinessChecklist collapsed />
@@ -431,16 +421,26 @@ export function ServicePage() {
                 />
               </div>
             </div>
+            <details id="handover-learning" className="choice-brief">
+              <summary>
+                {locale === 'ru'
+                  ? 'Когда коллега принял задачу в работу?'
+                  : 'When has a colleague accepted a task?'}
+              </summary>
+              <p>
+                {locale === 'ru'
+                  ? 'Один сотрудник считает, что передал задачу сообщением в чате. Второй ждёт подтверждения. На занятии они меняются ролями и договариваются, как подтвердить приём, до какого срока и к кому обратиться, если ответа нет. На следующей заявке руководитель проверяет, помогло ли правило.'
+                  : 'One colleague thinks a chat message completes a handover. The other is waiting for confirmation. They swap roles and agree how to acknowledge a task, by when and who steps in if there is no reply. Their manager checks the next request.'}
+              </p>
+            </details>
             <div id="team-route" className="mt-10 scroll-mt-[5.5rem]">
               <Heading as="h3" className="text-ink">
-                {locale === 'ru'
-                  ? 'Ситуация после объединения отделов'
-                  : 'Handover after a merger'}
+                {locale === 'ru' ? 'Ситуация после объединения отделов' : 'Handover after a merger'}
               </Heading>
               <BodyText className="mt-3 max-w-3xl">
                 {locale === 'ru'
-                  ? 'Например, после объединения отделов клиент второй день ждёт ответа. На занятии коллеги разберут, кто отвечает клиенту, кто согласует исключение и как проверить, что другой отдел принял задачу.'
-                  : 'For example, two departments have merged and a customer has been waiting two days for a reply. Participants work out who should respond, who can approve an exception and how to confirm the handover.'}
+                  ? 'Например, после объединения отделов клиент второй день ждёт ответа. На занятии коллеги разберут, кто отвечает клиенту, кто согласует исключение и как проверить, что другой отдел принял задачу. На следующем обращении руководитель сверит время передачи и ответа клиенту.'
+                  : 'For example, two departments have merged and a customer has been waiting two days for a reply. Participants work out who should respond, who can approve an exception and how to confirm the handover. The manager checks the time of handover and the reply time on the next enquiry.'}
               </BodyText>
             </div>
           </Container>
@@ -489,9 +489,32 @@ export function ServicePage() {
                 {hero.results.map((item) => (
                   <div key={item.title} className="border-t border-line pt-5">
                     <h3 className="font-display text-xl font-medium text-ink">{item.title}</h3>
-                    <p className="mt-3 font-sans text-base text-ink-secondary">{item.body}</p>
+                    <p className="mt-3 font-sans text-base text-ink-secondary">
+                      {item === hero.results[2]
+                        ? locale === 'ru'
+                          ? 'Подготовим учебные кейсы и задания для оценки компетенций. Научим руководителей и внутренних ведущих проводить разборы проектов, а редакторов — обновлять материалы в базе.'
+                          : 'We turn projects into case studies and practical assessment tasks. We train managers and in-house facilitators to lead project reviews and show editors how to keep the knowledge base up to date.'
+                        : item.body}
+                    </p>
                   </div>
                 ))}
+              </div>
+              <div className="choice-brief">
+                <h4>
+                  {locale === 'ru'
+                    ? 'Когда стоит просить поставщика о раздельной отгрузке?'
+                    : 'When is a split delivery worth the extra cost?'}
+                </h4>
+                <p>
+                  {locale === 'ru'
+                    ? 'Вместе с руководителем проекта разбираем, какие узлы нужны для начала монтажа. Если без остальных деталей работа всё равно встанет, отдельная отгрузка лишь увеличит расходы. Если монтаж можно начать, сравниваем доплату за перевозку с потерями от простоя, которого удастся избежать.'
+                    : 'The project lead identifies which parts the installers need first. If work would still stop without the remaining parts, a split delivery only adds cost. Otherwise compare the extra freight charge with the cost of the downtime it would prevent.'}
+                </p>
+                <p>
+                  {locale === 'ru'
+                    ? 'В карточке решения сохраняем график, ранний признак задержки и условия, при которых этот приём сработал. Сохраняем письмо поставщику, альтернативы и причины выбора. На следующем проекте его руководитель отмечает, что оказалось применимо и почему.'
+                    : 'The decision record includes the schedule, the first warning sign and the conditions that made the approach viable. It includes the supplier email and explains why other options were ruled out. The next project lead records what applied in their case and why.'}
+                </p>
               </div>
               <div id="ai-editorial" className="mt-12 scroll-mt-[5.5rem] rounded-sm bg-[#F9F7F2] p-6 md:p-8">
                 <p className="font-sans text-sm font-semibold text-accent">
@@ -501,26 +524,20 @@ export function ServicePage() {
                   {editorial.heading}
                 </Heading>
                 <BodyText className="mt-4">{editorial.body}</BodyText>
+                <p className="method-note">
+                  {locale === 'ru'
+                    ? 'Редактор указывает источник, версию и дату проверки. Если две версии противоречат друг другу, эксперт решает, какую утвердить. До этого в базе остаётся последняя согласованная версия.'
+                    : 'The editor records the source, version and review date. If sources conflict, the expert decides which version to approve. The last approved version stays in use until then.'}
+                </p>
                 <div className="mt-6">
                   <EmailCta
                     context="knowledge-editorial"
                     omitBody
                     showHint
-                    label={
-                      locale === 'ru' ? 'Обсудить обновление базы' : 'Discuss knowledge base updates'
-                    }
+                    label={locale === 'ru' ? 'Обсудить обновление базы' : 'Discuss knowledge base updates'}
                     placement="knowledge-editorial"
                   />
                 </div>
-              </div>
-              <div className="mt-8">
-                <EmailCta
-                  context="knowledge-management"
-                  omitBody
-                  showHint
-                  label={locale === 'ru' ? 'Связаться с бюро' : 'Contact the bureau'}
-                  placement="knowledge-after-editorial"
-                />
               </div>
               <KnowledgeLegacyPanels />
             </Container>
@@ -533,7 +550,13 @@ export function ServicePage() {
           <Heading as="h2" className="text-ink">
             {locale === 'ru' ? 'С чего начать' : 'How to get started'}
           </Heading>
-          <BodyText className="mt-4 max-w-prose">{contactPrompt}</BodyText>
+          <BodyText className="mt-4 max-w-prose">
+            {service.id === 'knowledge-management'
+              ? locale === 'ru'
+                ? 'Какие решения сегодня умеют принимать всего несколько человек в компании?'
+                : 'Which decisions can only a handful of people in your company make today?'
+              : contactPrompt}
+          </BodyText>
           <div className="mt-8">
             <EmailCta
               context={emailContext}
@@ -560,20 +583,19 @@ export function ServicePage() {
           )}
           {service.id === 'strategy-facilitation' && (
             <ul className="mt-10 space-y-3">
-              {(
-                locale === 'ru'
-                  ? [
-                      ['#team-alignment', 'Пример сессии · Какой проект отложить в интересах холдинга?'],
-                      ['#interest-matrix', 'Матрица интересов'],
-                      ['#review-dashboard', 'Контрольная встреча'],
-                      ['#channel-choice', 'Выбор канала продаж'],
-                    ]
-                  : [
-                      ['#team-alignment', 'Workshop example · Which project should the group postpone?'],
-                      ['#interest-matrix', 'Stakeholder matrix'],
-                      ['#review-dashboard', 'Milestone review'],
-                      ['#channel-choice', 'Sales channel choice'],
-                    ]
+              {(locale === 'ru'
+                ? [
+                    ['#team-alignment', 'Пример сессии · Какой проект отложить в интересах холдинга?'],
+                    ['#interest-matrix', 'Матрица интересов'],
+                    ['#review-dashboard', 'Контрольная встреча'],
+                    ['#channel-choice', 'Выбор канала продаж'],
+                  ]
+                : [
+                    ['#team-alignment', 'Workshop example · Which project should the group postpone?'],
+                    ['#interest-matrix', 'Stakeholder matrix'],
+                    ['#review-dashboard', 'Milestone review'],
+                    ['#channel-choice', 'Sales channel choice'],
+                  ]
               ).map(([href, label]) => (
                 <li key={href}>
                   <a

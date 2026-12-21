@@ -12,7 +12,7 @@ export const managementTools = {
         ['Финансовый директор', 'Сохранить согласованную маржу. Готов делегировать скидки в пределах утверждённого лимита.', 'Лимиты скидок и порядок разбора исключений.'],
         ['Операционный директор', 'Обеспечить согласование, когда директора филиала нет.', 'Список филиалов и полномочия заместителей.'],
       ],
-      decision: 'На сессии генеральный директор утверждает, в каких пределах филиалы решают сами и кому передают исключения.',
+      decision: 'Продажи предлагают условия. Финансовый директор согласует минимальную маржу. Генеральный директор утверждает правило и решает спорные случаи. Операционный директор проверяет, кому в каждом филиале переданы полномочия.',
     },
     dashboard: {
       title: 'Можно ли распространить новый порядок на три филиала?',
@@ -20,12 +20,12 @@ export const managementTools = {
       period: 'Когда смотрим', options: ['На сессии', 'На первой сверке'],
       headings: ['Что проверяем', 'Условие расширения', 'Что известно'],
       measures: ['Полномочия заместителей', 'Заявки по новому порядку'],
-      targets: ['Подтверждены в 3 из 3 филиалов', 'Разобраны 2 заявки'],
+      targets: ['Подтверждены в 3 из 3 филиалов', 'Два теста — в пределах лимита и с исключением. Оба решения приняты в срок и с нужным согласованием'],
       periods: [
         { values: ['Предстоит проверить', 'Работа ещё не началась'], decision: 'До запуска операционный директор проверит, кто может одобрить скидку в каждом филиале.' },
-        { values: ['Подтверждены в 1 из 3 филиалов', 'Пока 0 из 2'], decision: 'Начать в одном филиале. Операционный директор оформит полномочия в двух остальных. К расширению вернутся после двух разобранных заявок и подтверждения полномочий.' },
+        { values: ['Подтверждены в 1 из 3 филиалов', 'Пока 0 из 2'], decision: 'Проверить порядок в одном филиале. Для перехода к ограниченному запуску во всех трёх нужны оформленные полномочия и успешная проверка обоих типов заявок. При нарушении лимита или срока расширение приостанавливаем.' },
       ],
-      owner: 'Ответственный за проверку — операционный директор.',
+      owner: 'Операционный директор покажет результаты после двух тестов. При расширении он отслеживает маржу, срок ответа до конца дня и долю исключений. Решение принимает генеральный директор.',
     },
     onboarding: {
       title: 'Когда специалисту поддержки можно передать следующий запрос?',
@@ -41,7 +41,7 @@ export const managementTools = {
       label: 'Что нашёл сотрудник', options: ['Правило подходит', 'Случай не описан'],
       paths: [
         ['Проверить полномочия', 'Сотрудник проверяет в инструкции, какую скидку может одобрить сам. Если клиент просит больше, сотрудник передаёт запрос руководителю, указанному в инструкции.'],
-        ['Передать запрос руководителю продаж', 'Сотрудник описывает, чем запрос отличается от инструкции. Руководитель продаж согласует ответ с финансовым отделом и указывает, когда проверить обновлённую инструкцию.'],
+        ['Передать запрос руководителю продаж', 'Сотрудник описывает, чем запрос отличается от инструкции. Руководитель продаж сверяет условия с финансовым директором. Спорные случаи решает генеральный директор. Владелец инструкции назначает дату пересмотра.'],
       ],
       status: 'Владелец — руководитель продаж. Источник — утверждённый порядок скидок. Редактор отмечает, кто и когда одобрил изменение.',
     },
@@ -57,7 +57,7 @@ export const managementTools = {
         ['Finance director', 'Protect the agreed margin. Delegate approval for discounts within the agreed limit.', 'Discount limits and the process for exceptions.'],
         ['Operations director', 'Keep approvals moving when a branch manager is away.', 'A list of branches and the authority delegated to deputies.'],
       ],
-      decision: 'At the workshop, the chief executive agrees which discounts branches can approve and who decides exceptions.',
+      decision: 'Sales proposes the terms. Finance signs off the margin floor. The CEO approves the rule and settles disputes. Operations verifies delegated authority at each branch.',
     },
     dashboard: {
       title: 'Can all three branches use the new approval process?',
@@ -65,12 +65,12 @@ export const managementTools = {
       period: 'Review point', options: ['At the workshop', 'At the first review'],
       headings: ['What to check', 'Before expanding', 'Current position'],
       measures: ['Authority delegated to deputies', 'Requests handled under the new rule'],
-      targets: ['Confirmed at all 3 branches', '2 requests reviewed'],
+      targets: ['Confirmed at all 3 branches', 'Two tests, one standard and one exception. Both must be timely and correctly authorised'],
       periods: [
         { values: ['To be checked', 'Work has yet to start'], decision: 'Before launch, the operations director will verify who can approve a discount at each branch.' },
-        { values: ['Confirmed at 1 of 3 branches', '0 of 2 so far'], decision: 'Start at one branch. The operations director will arrange delegated authority at the other two. Review expansion once two requests have been handled and all deputies have authority.' },
+        { values: ['Confirmed at 1 of 3 branches', '0 of 2 so far'], decision: 'Test at one branch. A limited rollout across all three requires confirmed authority at every branch and both tests to pass. Pause expansion if any decision breaches the margin floor or misses its deadline.' },
       ],
-      owner: 'The operations director is responsible for the review.',
+      owner: 'The operations director reports after both tests, then tracks margin, same-day replies and exceptions. The CEO decides whether to expand.',
     },
     onboarding: {
       title: 'Is the support specialist ready for the next request?',
@@ -86,7 +86,7 @@ export const managementTools = {
       label: 'What did the employee find?', options: ['The rule applies', 'The case is new'],
       paths: [
         ['Check approval authority', 'The employee checks the size of discount they can approve. If the customer wants more, the employee refers the request to the manager named in the procedure.'],
-        ['Refer the request to the head of sales', 'The employee explains how the request differs from the procedure. The head of sales agrees the answer with finance and sets a date to review the updated procedure.'],
+        ['Refer the request to the head of sales', 'The employee explains how the request differs from the procedure. The head of sales checks the terms with finance. The CEO resolves disputes. The owner sets a review date.'],
       ],
       status: 'Owner: head of sales. Source: approved discount procedure. The editor records who approved each change and when.',
     },

@@ -236,9 +236,7 @@ export function OnboardingDashboard({
       className="mt-8 scroll-mt-[5.5rem] border-y border-line py-4"
     >
       <summary className="cursor-pointer font-display text-xl font-medium text-ink md:text-2xl">
-        {locale === 'ru'
-          ? 'Первые 90 дней в службе поддержки. Кого можно поставить в смену без наставника?'
-          : 'First 90 days in support. Who can work a shift without a mentor?'}
+        <span className="practice-toggle">{locale==='ru'?'Посмотреть план адаптации на 90 дней':'Explore the 90-day onboarding plan'}</span>
       </summary>
       <div className="mt-6">{body}</div>
     </details>

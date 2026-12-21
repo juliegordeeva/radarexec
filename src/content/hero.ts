@@ -13,7 +13,7 @@ export const heroContent: Record<Locale, HeroContent> = {
   ru: {
     meta: { id: 'hero' },
     headline: "Стратегический консалтинг для собственников и топ-команд",
-    subheadline: "Вместе с вами определяем, куда инвестировать, что изменить в работе компании и как подготовить к этому команду.",
+    subheadline: "Работаем с собственниками небольших компаний и руководителями международных групп. Вместе решаем, куда инвестировать, какие направления развивать и как подготовить компанию к следующему этапу роста.",
     primaryLabel: "Написать в бюро",
     secondaryLabel: "Посмотреть инструменты",
     secondaryHref: '#changes',
@@ -21,7 +21,7 @@ export const heroContent: Record<Locale, HeroContent> = {
   en: {
     meta: { id: 'hero' },
     headline: "Strategy consulting for business owners and leadership teams",
-    subheadline: "We help you decide where to invest, what to change in your business and how to prepare your team.",
+    subheadline: "We work with owners of small businesses and leaders of multinational groups to decide where to invest, which opportunities to pursue and how to prepare their organisations for the next stage of growth.",
     primaryLabel: "Contact the bureau",
     secondaryLabel: "View the tools",
     secondaryHref: '#changes',

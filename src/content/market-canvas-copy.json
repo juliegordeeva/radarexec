@@ -20,7 +20,7 @@
     "extra": "Если у вас уже есть исследование, бизнес-модель можно заказать отдельно.",
     "see": "Посмотреть канву бизнес-модели",
     "board": "Как изменится ваш бизнес",
-    "note": "Сравним, как компания зарабатывает сегодня и что изменится после запуска. Для каждого блока определим, какие данные нужны для решения.",
+    "note": "Сравним две версии бизнеса. Если меняется покупатель, проверим цену, каналы, нагрузку и затраты. Какие допущения могут изменить решение об инвестициях?",
     "when": [
       "Как есть",
       "Как будет"
@@ -41,12 +41,12 @@
         "Через какой канал выгоднее продавать?"
       ],
       [
-        "Что входит в обслуживание клиента?",
-        "Что вы готовы включить в новую цену?"
+        "Как вы привлекаете и удерживаете клиентов?",
+        "Какая поддержка нужна новому сегменту и сколько она стоит?"
       ],
       [
         "За что и как часто платят клиенты?",
-        "При каком объёме продаж окупится запуск?"
+        "За что будет платить новый клиент — разово, по подписке или за объём?"
       ],
       [
         "Чем загружена команда?",
@@ -115,7 +115,7 @@
       "Сейчас"
     ],
     "live": "Открыть страницу бюро",
-    "source": "Канва Остервальдера"
+    "source": "Канва бизнес-модели · А. Остервальдер и И. Пинье"
   },
   "en": {
     "intro": "We test whether buyers will pay your price, estimate launch costs and calculate how much you need to sell to break even.",
@@ -138,7 +138,7 @@
     "extra": "If you already have market research, you can commission the business model separately.",
     "see": "View the business model canvas",
     "board": "How your business could change",
-    "note": "We compare your current and proposed business models with your team, starting with the decision you need to make before investing.",
+    "note": "Compare the business today with the proposed model. If the buyer changes, revisit pricing, channels, workload and costs. Which assumptions could change the investment decision?",
     "when": [
       "Today",
       "Proposed"
@@ -159,12 +159,12 @@
         "Which channel offers the best margin?"
       ],
       [
-        "What support do customers receive?",
-        "Which services will the new price cover?"
+        "How do you acquire and retain customers?",
+        "What support will the new segment need and what will it cost?"
       ],
       [
         "What do customers pay for and how often?",
-        "What sales volume would cover the cost of launch?"
+        "Will new customers pay once, subscribe or pay for usage?"
       ],
       [
         "What takes up your team’s time?",
@@ -233,6 +233,6 @@
       "Current"
     ],
     "live": "Visit the bureau website",
-    "source": "Osterwalder’s Business Model Canvas"
+    "source": "Business Model Canvas · A. Osterwalder and Y. Pigneur"
   }
 }

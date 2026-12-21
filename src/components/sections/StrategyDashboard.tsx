@@ -157,7 +157,7 @@ export function StrategyDashboard() {
             )}
           </div>
 
-          <p className="mt-4 font-sans text-xs text-ink-secondary">{c.sampleNote}</p>
+          <p className="mt-4 font-sans text-sm leading-relaxed text-ink-secondary">{c.sampleNote}</p>
         </div>
       </div>
     </aside>

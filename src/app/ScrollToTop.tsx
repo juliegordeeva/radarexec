@@ -2,7 +2,7 @@ import { useEffect } from 'react';
 import { useLocation } from 'react-router-dom';
 
 function openHashTarget(id: string) {
-  const el = document.getElementById(id);
+  const el = id === 'changes' ? document.querySelector<HTMLElement>('#changes h2') : document.getElementById(id);
   if (!el) return null;
 
   let node: HTMLElement | null = el;
@@ -11,10 +11,6 @@ function openHashTarget(id: string) {
       node.open = true;
     }
     node = node.parentElement;
-  }
-
-  if (el instanceof HTMLDetailsElement) {
-    el.open = true;
   }
 
   el.dispatchEvent(new CustomEvent('bureau:hash-open', { bubbles: true, detail: { id } }));
@@ -27,7 +23,7 @@ function openHashTarget(id: string) {
     focusEl.setAttribute('tabindex', '-1');
   }
   focusEl.focus({ preventScroll: true });
-  el.scrollIntoView({ behavior: 'auto', block: 'start' });
+  el.scrollIntoView({ behavior: 'instant', block: 'start' });
   return el;
 }
 
@@ -39,15 +35,16 @@ export function ScrollToTop() {
     if (hash) {
       const id = hash.replace(/^#/, '');
       let frames = 0;
+      let frame: number;
       const tick = () => {
         const el = openHashTarget(id);
         if (el) return;
-        if (frames++ < 10) requestAnimationFrame(tick);
+        if (frames++ < 10) frame = requestAnimationFrame(tick);
       };
-      requestAnimationFrame(tick);
-      return;
+      frame = requestAnimationFrame(tick);
+      return () => cancelAnimationFrame(frame);
     }
-    window.scrollTo({ top: 0, left: 0, behavior: 'auto' });
+    window.scrollTo({ top: 0, left: 0, behavior: 'instant' });
   }, [pathname, hash]);
 
   return null;
